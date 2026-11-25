@@ -3,84 +3,96 @@
     "locale": "en-US",
     "asset": "store/listings/en-US/images/phoneScreenshots/01-home.png",
     "source": "store/raw/en-US/01-home.png",
-    "alt": "Parking makes sense. Six short lessons. One clear next step."
+    "alt": "One neighborhood at a time. Fresh parking challenges. A clear next step."
   },
   {
     "locale": "en-US",
     "asset": "store/listings/en-US/images/phoneScreenshots/02-guided.png",
     "source": "store/raw/en-US/02-guided.png",
-    "alt": "Know when to turn the wheel. Follow the path, one step at a time."
+    "alt": "See the wheel. Understand the turn. Full turns, tire angles and easy pedals."
   },
   {
     "locale": "en-US",
-    "asset": "store/listings/en-US/images/phoneScreenshots/03-demonstration.png",
-    "source": "store/raw/en-US/03-demonstration.png",
-    "alt": "Watch it. Then try it. Pause and explore every maneuver."
+    "asset": "store/listings/en-US/images/phoneScreenshots/03-editor.png",
+    "source": "store/raw/en-US/03-editor.png",
+    "alt": "Your parking spot. Your rehearsal. Move cars, walls and the space. Set dimensions."
   },
   {
     "locale": "en-US",
-    "asset": "store/listings/en-US/images/phoneScreenshots/04-success.png",
-    "source": "store/raw/en-US/04-success.png",
-    "alt": "Your first park. Your first win. Practice with hints, then go without."
+    "asset": "store/listings/en-US/images/phoneScreenshots/04-plan.png",
+    "source": "store/raw/en-US/04-plan.png",
+    "alt": "Find one way in. Watch it first. Try a maneuver in your approximate layout."
   },
   {
     "locale": "en-US",
-    "asset": "store/listings/en-US/images/phoneScreenshots/05-progress.png",
-    "source": "store/raw/en-US/05-progress.png",
-    "alt": "See your progress. Saved results. Practice at your pace."
+    "asset": "store/listings/en-US/images/phoneScreenshots/05-success.png",
+    "source": "store/raw/en-US/05-success.png",
+    "alt": "Your first park. Your first win. Earn stars. Build experience. Try again."
   },
   {
     "locale": "en-US",
-    "asset": "store/listings/en-US/images/phoneScreenshots/06-practice.png",
-    "source": "store/raw/en-US/06-practice.png",
-    "alt": "A little practice. A new starting point. Daily exercises. Every lesson is free."
+    "asset": "store/listings/en-US/images/phoneScreenshots/06-progress.png",
+    "source": "store/raw/en-US/06-progress.png",
+    "alt": "Small steps. Visible progress. Your results stay with you, offline."
   },
   {
     "locale": "en-US",
-    "asset": "store/listings/en-US/images/phoneScreenshots/07-contact.png",
-    "source": "store/raw/en-US/07-contact.png",
-    "alt": "A mistake? Rewind and retry. See the contact. Adjust your approach."
+    "asset": "store/listings/en-US/images/phoneScreenshots/07-checkpoint.png",
+    "source": "store/raw/en-US/07-checkpoint.png",
+    "alt": "A whole block. You did it! A checkpoint reveals ten new challenges."
+  },
+  {
+    "locale": "en-US",
+    "asset": "store/listings/en-US/images/phoneScreenshots/08-journal.png",
+    "source": "store/raw/en-US/08-journal.png",
+    "alt": "Keep your journey. Discover more. Revisit every completed neighborhood."
   },
   {
     "locale": "ru-RU",
     "asset": "store/listings/ru-RU/images/phoneScreenshots/01-home.png",
     "source": "store/raw/ru-RU/01-home.png",
-    "alt": "Парковка станет понятнее. Шесть коротких уроков. Понятный первый шаг."
+    "alt": "Квартал за кварталом. Новые задачи парковки. Понятный следующий шаг."
   },
   {
     "locale": "ru-RU",
     "asset": "store/listings/ru-RU/images/phoneScreenshots/02-guided.png",
     "source": "store/raw/ru-RU/02-guided.png",
-    "alt": "Пойми, когда крутить руль. Траектории и подсказки на каждом шаге."
+    "alt": "Видишь руль — понимаешь поворот. Обороты, положение колёс и удобные педали."
   },
   {
     "locale": "ru-RU",
-    "asset": "store/listings/ru-RU/images/phoneScreenshots/03-demonstration.png",
-    "source": "store/raw/ru-RU/03-demonstration.png",
-    "alt": "Посмотри манёвр. Попробуй сам. Пауза и просмотр любого момента."
+    "asset": "store/listings/ru-RU/images/phoneScreenshots/03-editor.png",
+    "source": "store/raw/ru-RU/03-editor.png",
+    "alt": "Твоё место. Твоя репетиция. Расставь машины и препятствия. Задай размеры."
   },
   {
     "locale": "ru-RU",
-    "asset": "store/listings/ru-RU/images/phoneScreenshots/04-success.png",
-    "source": "store/raw/ru-RU/04-success.png",
-    "alt": "Первая парковка — уже получилось. Сначала с подсказками, затем самостоятельно."
+    "asset": "store/listings/ru-RU/images/phoneScreenshots/04-plan.png",
+    "source": "store/raw/ru-RU/04-plan.png",
+    "alt": "Найди вариант. Сначала посмотри. Попробуй манёвр в своей примерной схеме."
   },
   {
     "locale": "ru-RU",
-    "asset": "store/listings/ru-RU/images/phoneScreenshots/05-progress.png",
-    "source": "store/raw/ru-RU/05-progress.png",
-    "alt": "Замечай свой прогресс. Результаты сохраняются. Занимайся без спешки."
+    "asset": "store/listings/ru-RU/images/phoneScreenshots/05-success.png",
+    "source": "store/raw/ru-RU/05-success.png",
+    "alt": "Первая парковка — первая победа. Зарабатывай звёзды и опыт. Пробуй ещё."
   },
   {
     "locale": "ru-RU",
-    "asset": "store/listings/ru-RU/images/phoneScreenshots/06-practice.png",
-    "source": "store/raw/ru-RU/06-practice.png",
-    "alt": "Немного практики. Новый манёвр. Парковка дня. Все уроки бесплатны."
+    "asset": "store/listings/ru-RU/images/phoneScreenshots/06-progress.png",
+    "source": "store/raw/ru-RU/06-progress.png",
+    "alt": "Маленькие шаги. Заметный прогресс. Результаты сохраняются. Даже без интернета."
   },
   {
     "locale": "ru-RU",
-    "asset": "store/listings/ru-RU/images/phoneScreenshots/07-contact.png",
-    "source": "store/raw/ru-RU/07-contact.png",
-    "alt": "Ошибся? Откати и попробуй. Увидь место касания и измени траекторию."
+    "asset": "store/listings/ru-RU/images/phoneScreenshots/07-checkpoint.png",
+    "source": "store/raw/ru-RU/07-checkpoint.png",
+    "alt": "Целый квартал. Ты справился! На чекпоинте откроются десять новых задач."
+  },
+  {
+    "locale": "ru-RU",
+    "asset": "store/listings/ru-RU/images/phoneScreenshots/08-journal.png",
+    "source": "store/raw/ru-RU/08-journal.png",
+    "alt": "Сохраняй свой путь. Открывай новое. Возвращайся в каждый пройденный квартал."
   }
 ]

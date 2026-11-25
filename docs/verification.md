@@ -1,57 +1,56 @@
-# Verification — 25 November 2026
+# Verification — Parking Coach 0.3.0, 25 November 2026
 
-## Build and automated checks
+## Build
 
-Final source builds with JDK 17, Gradle 8.13 and AGP 8.10.1. Android target/compile API is 36; min API remains 24. Kotlin and Compose versions are retained from the original project. The Gradle wrapper was moved to a locally available compatible release and AGP was upgraded to support API 36.
-
-Successful command:
+JDK 17, Gradle 8.13, Android Gradle Plugin 8.10.1. Android minSdk 24, compile/target API 36. Kotlin 2.1.21 and Compose 1.7.3 remain pinned. Version name 0.3.0, versionCode 6. The existing application ID is unchanged.
 
 ```sh
-./scripts/build.sh :composeApp:compileKotlinIosSimulatorArm64 :composeApp:testDebugUnitTest :composeApp:lintDebug :composeApp:assembleDebug :composeApp:bundleRelease
+./scripts/build.sh :composeApp:testDebugUnitTest :composeApp:compileKotlinIosSimulatorArm64 :composeApp:lintDebug :composeApp:assembleDebug :composeApp:assembleDebugAndroidTest :composeApp:bundleRelease
 ```
 
-- **11 unit tests passed**: six geometry/progress tests and five session tests.
-- All six lesson demonstration routes and 31 daily scenario samples stay inside their maps, avoid every obstacle and finish with the complete body inside the target.
-- Straight and turning integration are reversible; a quarter turn matches the configured turning radius.
-- Collision checks include rotated corners; target checks reject partial parking or an incorrect heading.
-- Demonstrations cannot award lesson completion. Releasing the drive control is required for success, and success is recorded once.
-- Guided turning points stop the car before the next steering action. Rewind clears the immediate contact state while keeping the attempt's contact count.
-- Progress serialization, best-score preservation and stable/day-varying daily exercises are checked.
-- Android debug lint: **0 errors, 13 warnings**, limited to available dependency/tool upgrades and a SharedPreferences KTX style suggestion. No runtime or policy warnings are suppressed.
-- Shared Kotlin source compilation for **iOS Simulator ARM64 passed**. An iOS simulator/device run and signed iOS app archive were not performed.
-- Android APK zip alignment check with `zipalign -c -P 16 -v 4` passed. All bundled 64-bit ELF load segments are checked for at least 16 KB alignment by `scripts/check_release.py`. A 16 KB system-image runtime test was not performed.
-- The merged Android release manifest contains no internet, camera, microphone, contacts or location permissions. Its sole permission is the app-specific AndroidX dynamic-receiver permission.
-- The release AAB is intentionally unsigned pending the existing upload-key credentials; the review APK uses a development signature.
+The Android APK/AAB and shared iOS Simulator ARM64 Kotlin code compile. This is not an iOS UI run or a signed iOS archive. Android lint has 0 errors; remaining warnings concern available dependency/tool versions and style/catalog suggestions, not suppressed runtime errors.
 
-## Actual Android UI checks
+## 20 automated tests
 
-A dedicated Pixel 5 / Android 15 API 35 ARM64 emulator was created under `.local/avd`. The app was exercised using Android input events, not a separately implemented mockup.
+- 1000 distinct procedural campaign scenes: every reference pose avoids obstacles, stays inside the map, and finishes with the entire car inside the target. Initial poses are not already complete.
+- All first-block levels also complete through the actual guided-control state machine, including narrow targets. Assisted turning points clamp physical travel at the reference segment boundary instead of teleporting.
+- A new chapter unlocks only after all ten tasks. Prior results remain; replaying an equal/worse result does not farm experience.
+- Original progress format migrates without losing lessons, practice counts or days. Current progress and custom drafts round-trip; invalid numeric data is rejected.
+- Rotated obstacles, different vehicle dimensions, whole-body goal checks, reversible motion and quarter-turn radius are checked.
+- Custom parallel/reverse-bay/forward-bay layouts have collision-free found plans. Moving the start and changing the vehicle are tested. An overlapping start is rejected. Bounded search failure is not interpreted as impossibility.
+- Camera world/screen conversion and steering drag across the angular seam are checked.
+- Demonstrations never award completion. Independent play requires stopping; completion is recorded once. Contact recovery preserves the attempt's contact count.
 
-Both English and Russian passed:
+The generator and planner are sampled mathematical models, not evidence that real driving improves or that the approximate entered scene matches reality.
 
-1. Start the parallel-parking demonstration without earning progress.
-2. Complete the first lesson with actual reverse-button input.
-3. Force-stop and reopen; the completed lesson and practice count remain.
-4. Steer into an obstacle; contact location and feedback appear.
-5. Rewind from contact; controls become usable again.
-6. Android system Back returns from a lesson to the learning screen.
+## Actual Android device/emulator tests
 
-Machine-readable evidence: `android-smoke.json`. Screenshot 04 was recaptured after enlarging the next-lesson action; source behavior is otherwise unchanged. The capture script reproduces the same scenarios.
+A dedicated API 35 ARM64 emulator runs the real APK. `scripts/capture_v3.py` exercises both English and Russian:
 
-Additional layout inspection covers portrait, landscape, and a small phone with increased system font size. The final landscape layout separates the hint/map column from the control column so movement controls remain visible. Raw inspection captures are retained locally in `store/raw/`.
+1. Current ten-stop chapter appears without a catalog-total counter.
+2. A full handwheel input shows its signed angle and full-turn count.
+3. Drag a personal layout object, save, force-stop and reopen.
+4. Find a path for that edited layout; play and scrub its demonstration.
+5. Complete the first campaign task with actual accelerator input, then restart and read saved progress.
+6. Run `JourneyDeviceTest` on the emulator: it drives the production motion model through all ten reference maneuvers, records only actual successful sessions, persists the chapter, and verifies the round-trip.
+7. Capture the checkpoint celebration, acknowledge it, reveal the next ten tasks and inspect the retained journal.
 
-## Store assets
+Checkpoint screenshots use this explicit automated physics-driven QA fixture. They do not claim a human user's achievement or mark a score map complete without driving the model. Evidence: `android-smoke-v3.json`; device test source is in `androidInstrumentedTest`.
 
-`scripts/check_release.py` validates all localized title/description/release-note limits, 14 phone screenshot dimensions, both feature graphics and both icons, both video dimensions/duration/codecs, plus ELF alignment. All 42 checks passed. Results: `asset-validation.json`.
+## Phone layouts
 
-- Phone images: **14**, seven per language, 1080×1920 PNG.
-- Feature graphics: **2**, 1024×500 PNG.
-- Store icons: **2**, 512×512 PNG; one shared SVG source and platform icon assets.
-- Silent promo videos: **2**, 1280×720 H.264, derived from an actual Android screen recording.
-- English/Russian listing text, release notes, alt text/provenance manifest and privacy policy source.
+`check_phone_layouts.py` inspects actual visible controls and map bounds in 12 combinations: driving and editor on 320×568, 360×640, 393×851, 412×915 dp, a 360×640 phone at font scale 1.3, and 640×360 landscape. Screenshots are retained locally in `store/raw/layout-checks`. `phone-layouts.json` records each size and visible map height. This is an emulator configuration matrix, not testing every hardware model.
 
-Screenshots show real controls and real earned results. Surrounding marketing headlines are separate artwork. `git diff --check` and Python syntax compilation of helper scripts also pass.
+The minimum observed map height is 148 dp in landscape driving; the smallest portrait driving layout retains 154 dp, with zoom available. Secondary driving controls move into the overflow menu on compact screens. The editor switches to map/tools columns in landscape.
 
-## Limits
+## Store and release assets
 
-These checks establish buildability and the tested educational flow, not better retention or improved driving on real roads. No physical Android device, API 24 runtime, iOS UI session, Google Play pre-launch report, actual store experiment or post-release cohort measurement has been performed. Signing, public privacy-policy hosting, any video upload and store publication remain external release steps described in `release.md`.
+There are 16 promotional phone PNGs (eight per locale), two feature graphics, two store icons, two silent 1280×720 H.264 promos, localized titles/descriptions/release notes and a privacy policy source. App UI comes from actual captures. Marketing frames/headlines are separate artwork. The feature graphic crops the actual map using its recorded on-screen bounds. Video uses an actual app recording, slowed and labeled for clarity; no third-party audio is included.
+
+`scripts/check_release.py` checks localized text limits, 4–8 screenshots per locale, image sizes, video size/codec/duration, and 64-bit ELF load-segment alignment. Machine-readable results are in `asset-validation.json`. Android zip alignment is checked with `zipalign -c -P 16 -v 4`. A 16 KB system-image runtime test was not performed.
+
+The release manifest contains no internet, camera, microphone, contacts or location permission. The app-specific AndroidX dynamic-receiver permission remains. Test-runner dependencies are confined to the instrumented-test source set.
+
+The review APK uses a development signature. The release AAB is unsigned because existing upload-key credentials were not supplied. No keystore was changed. Signing, public privacy-policy hosting, optional YouTube upload and Google Play publication remain external release steps; none has been performed automatically.
+
+Physical Android hardware, API 24 runtime, iOS UI, Play pre-launch reports, human usability studies and post-release acquisition/retention measurements have not been completed. No retention uplift is claimed before real measurement.

@@ -13,7 +13,7 @@ for locale in ('en-US', 'ru-RU'):
         check(0 < len(text) <= limit, f'{locale}/{name}: {len(text)}/{limit} characters')
     images = ROOT / 'store/listings' / locale / 'images'
     shots = list((images / 'phoneScreenshots').glob('*.png'))
-    check(len(shots) >= 4, f'{locale}: at least 4 phone screenshots')
+    check(4 <= len(shots) <= 8, f'{locale}: 4–8 phone screenshots')
     for p in shots + list(images.glob('*.png')):
         w, h = map(int, subprocess.check_output(['magick', 'identify', '-format', '%w %h', str(p)]).decode().split())
         if p.name == 'featureGraphic.png': ok = (w, h) == (1024, 500)

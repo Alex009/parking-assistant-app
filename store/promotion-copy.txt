@@ -1,15 +1,12 @@
-Use after the new release is available. These are drafts; nothing has been posted or sent.
+Drafts for use after the new release is published. Nothing has been posted or sent.
 
 RU · Обновление
-Когда крутить руль при парковке и почему перед машины уходит в сторону? В новой версии бесплатного Parking Coach можно увидеть траекторию, посмотреть манёвр, попробовать самому и откатить ошибку. Шесть уроков, парковка дня и сохранение прогресса. Без рекламы и интернета.
+В Parking Coach теперь можно создать схему своей парковки и сначала попробовать манёвр виртуально: расставить машины, место и препятствия, задать размеры авто и подобрать один из вариантов пути. А для регулярной практики — маршрут по кварталам: десять задач, чекпоинт, поздравление и новый район. Видимый руль с оборотами, передачи и педали. Всё бесплатно, офлайн и без рекламы.
 https://play.google.com/store/apps/details?id=dev.icerock.parking.assistant
 
-RU · Подпись к ролику
-Почему при движении назад нужно следить и за передним углом? Посмотри на траекторию в тренажёре. Затем попробуй повторить манёвр — приложение бесплатное, без рекламы. Приёмы для реальной машины отрабатывай с инструктором.
+RU · Ролик
+Куда смотрят колёса, когда руль повернут на полтора оборота? В тренажёре это видно сразу. Создай схему своего места и попробуй манёвр до начала движения. Схема использует примерные размеры и не проверяет реальное пространство вокруг автомобиля.
 
 EN · Release announcement
-When should you turn the wheel while parking? Parking Coach lets you see the path, watch a maneuver, try it yourself and rewind mistakes. Six guided lessons, daily practice and saved progress. Free, offline and ad-free.
+Parking Coach now lets you sketch your own parking situation, set approximate car dimensions and rehearse a possible maneuver. Regular practice becomes a journey: ten stops, a checkpoint celebration and a new neighborhood. A visible multi-turn wheel, gears and pedals replace the old slider. Free, offline and ad-free.
 https://play.google.com/store/apps/details?id=dev.icerock.parking.assistant
-
-EN · Video caption
-Reversing? Watch the front corner too. See how the whole car moves in Parking Coach, then try the maneuver yourself. Free and ad-free. Practice real-world techniques with your instructor.

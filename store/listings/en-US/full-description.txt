@@ -1,27 +1,28 @@
-When should you turn the wheel? Why does the front of the car swing out when you reverse? Parking Coach helps you see how a parking maneuver works — then try it yourself.
+When should you turn the wheel? How does the front of the car swing out in reverse? Parking Coach makes the geometry visible — and gives you room to try.
 
-Start with a simple reverse park. Watch a demonstration, follow short instructions, and practice again without hints. A clear top-down view makes the movement easier to understand.
+A JOURNEY, TEN STOPS AT A TIME
+Explore a growing route through different parking situations. Complete a block of ten challenges to celebrate a checkpoint and reveal the next neighborhood. Every completed block remains in your travel journal. Earn stars and experience, revisit past stops and improve your result. Repeating the same score does not farm extra experience.
 
-SIX SHORT LESSONS
-• Your first parking: reverse straight into a marked space.
-• Parallel parking: learn the turn and countersteer.
-• Reverse bay parking: turn in, then straighten up.
-• Forward bay parking: watch the front corners as you enter.
-• A tighter space: repeat the maneuver with smaller margins.
-• Leaving a space: see how the front of the car swings out.
+FRESH SITUATIONS TO PRACTICE
+Procedural layouts vary the vehicle, approach, parking space, nearby cars, curbs, columns and orientation. Practice parallel, reverse-bay, forward-bay and angled parking, tighter spaces and pulling out. Levels are built around a checked reference maneuver. There is no overwhelming catalog counter on the home screen.
 
-SEE WHAT THE CAR WILL DO
-Visible front-corner paths and a rear-axle reference path help explain the geometry. Change the steering angle and see the predicted paths change. All scenes use consistent dimensions in metres.
+REHEARSE YOUR OWN PARKING SPOT
+Start with a layout, then drag your car, the target space, other cars, posts or walls into position. Rotate objects and adjust dimensions. Set approximate car length, width, wheelbase, turning radius and steering-wheel travel. Your latest layout is saved locally.
 
-WATCH, TRY, ADJUST
-Play, pause or scrub through each demonstration. Guided practice pauses at turning points so you can adjust the wheel. If you touch an obstacle, rewind the attempt and try a different approach. Turn hints off whenever you are ready.
+Try the maneuver yourself or ask the app to find one possible path in the model. Watch, pause and scrub through a found maneuver, then rehearse it. If the bounded search finds no route, adjust the layout or practice manually; this does not establish that parking is impossible.
 
-A LITTLE PRACTICE, AT YOUR PACE
-Try a daily parking exercise with a changing starting position. Revisit any lesson, improve your best result, and see your successful practice days. Missing a day never resets your progress.
+A WHEEL YOU CAN UNDERSTAND
+Rotate a visible steering wheel. A center stripe, angle readout, full-turn counter and front-wheel diagram show its position. Choose R or D, then hold the accelerator pedal to move. Release it or use STOP to stop. Precision pace helps with small adjustments. The wheel keeps its position until you turn it back.
 
-COMPLETELY FREE
-Every lesson and feature is included. No ads, purchases, subscriptions or account. Works offline. Your progress is saved locally. English and Russian are available in settings.
+WATCH, TRY, IMPROVE
+Guided practice includes checkpoints for steering changes and a button to apply the indicated gear and steering. See corner trajectories, identify a contact and rewind a mistake. Turn hints off for independent practice. Six basic lessons and a daily exercise are also included.
 
-Parking Coach is an educational simulation for understanding low-speed car movement. It does not reproduce the view from a real driver's seat or replace practical lessons with an instructor. It does not find or book parking spaces.
+MADE FOR PHONE PRACTICE
+Portrait and landscape layouts, zoomable maps, large controls and offline use. Rehearse while safely parked, before beginning a real maneuver.
 
-Questions or feedback: parking-assistant@icerock.dev
+FREE, OFFLINE, AD-FREE
+No purchases, subscriptions, account or advertising. English and Russian. Progress, settings and your layout are saved on this device; no remote analytics are collected.
+
+Parking Coach is an educational low-speed model using approximate measurements. It does not reproduce the view from a real driver's seat, verify the actual space around a real car, or replace practical instruction. It does not find or reserve parking spaces.
+
+Feedback: parking-assistant@icerock.dev

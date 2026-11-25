@@ -7,7 +7,7 @@ data class Pose(val x: Float, val y: Float, val heading: Float = 0f)
 data class Point(val x: Float, val y: Float)
 data class Vehicle(val width: Float = 1.8f, val length: Float = 4.4f,
                    val wheelbase: Float = 2.6f, val rearOverhang: Float = .8f,
-                   val maxRoadWheelAngle: Float = 35f) {
+                   val maxRoadWheelAngle: Float = 35f, val maxHandwheelAngle: Float = 540f) {
     val front: Float get() = length - rearOverhang
     val radius: Float get() = wheelbase / tan(maxRoadWheelAngle * PI.toFloat() / 180f)
 }
@@ -34,22 +34,30 @@ fun footprint(pose: Pose, vehicle: Vehicle = trainingCar): List<Point> = listOf(
 
 /** Separating axis theorem, including rotated cars and narrow corner contacts. */
 fun overlaps(a: List<Point>, b: List<Point>): Boolean {
+    if (a.maxOf { it.x } <= b.minOf { it.x } || b.maxOf { it.x } <= a.minOf { it.x } ||
+        a.maxOf { it.y } <= b.minOf { it.y } || b.maxOf { it.y } <= a.minOf { it.y }) return false
     for (polygon in listOf(a, b)) for (i in polygon.indices) {
         val p = polygon[i]; val q = polygon[(i + 1) % polygon.size]
         val nx = -(q.y - p.y); val ny = q.x - p.x
-        val aa = a.map { it.x * nx + it.y * ny }; val bb = b.map { it.x * nx + it.y * ny }
-        if (aa.max() <= bb.min() + .00001f || bb.max() <= aa.min() + .00001f) return false
+        var aMin=Float.POSITIVE_INFINITY; var aMax=Float.NEGATIVE_INFINITY
+        var bMin=Float.POSITIVE_INFINITY; var bMax=Float.NEGATIVE_INFINITY
+        for (point in a) { val v=point.x*nx+point.y*ny; aMin=min(aMin,v); aMax=max(aMax,v) }
+        for (point in b) { val v=point.x*nx+point.y*ny; bMin=min(bMin,v); bMax=max(bMax,v) }
+        if (aMax <= bMin + .00001f || bMax <= aMin + .00001f) return false
+    }; return true
+}
+data class Barrier(val x: Float, val y: Float, val width: Float, val height: Float, val car: Boolean = false, val angle: Float = 0f) {
+    val polygon: List<Point> by lazy {
+        val center = Pose(x + width / 2, y + height / 2, angle)
+        listOf(center.local(-width / 2, height / 2), center.local(width / 2, height / 2),
+            center.local(width / 2, -height / 2), center.local(-width / 2, -height / 2))
     }
-    return true
 }
-data class Barrier(val x: Float, val y: Float, val width: Float, val height: Float, val car: Boolean = false) {
-    val polygon: List<Point> get() = listOf(Point(x, y), Point(x + width, y), Point(x + width, y + height), Point(x, y + height))
-}
-data class ParkingGoal(val pose: Pose, val width: Float = 2.6f, val length: Float = 5.5f) {
-    val center: Point get() = pose.local(0f, (trainingCar.front - trainingCar.rearOverhang) / 2)
+data class ParkingGoal(val pose: Pose, val width: Float = 2.6f, val length: Float = 5.5f, val vehicle: Vehicle = trainingCar) {
+    val center: Point get() = pose.local(0f, (vehicle.front - vehicle.rearOverhang) / 2)
     fun contains(p: Pose): Boolean {
         if (abs(angleDifference(p.heading, pose.heading)) > radians(9f)) return false
-        return footprint(p).all {
+        return footprint(p, vehicle).all {
             val dx = it.x - center.x; val dy = it.y - center.y
             abs(dx * cos(pose.heading) + dy * sin(pose.heading)) <= width / 2 &&
                 abs(dx * sin(pose.heading) - dy * cos(pose.heading)) <= length / 2
@@ -62,17 +70,18 @@ data class ContactInfo(val point: Point, val corner: Int, val car: Boolean)
 data class Lesson(val id: String, val number: Int, val en: String, val ru: String,
     val detailEn: String, val detailRu: String, val initial: Pose, val goal: ParkingGoal,
     val barriers: List<Barrier>, val steps: List<Maneuver>,
-    val minX: Float, val minY: Float, val maxX: Float, val maxY: Float) {
+    val minX: Float, val minY: Float, val maxX: Float, val maxY: Float,
+    val vehicle: Vehicle = trainingCar, val custom: Boolean = false) {
     val route: List<RoutePoint> by lazy {
         val result = mutableListOf(RoutePoint(initial, 0)); var p = initial
         steps.forEachIndexed { index, step ->
             val count = ceil(abs(step.distance) / .035f).toInt().coerceAtLeast(1)
-            repeat(count) { p = advance(p, step.distance / count, step.steering); result += RoutePoint(p, index) }
+            repeat(count) { p = advance(p, step.distance / count, step.steering, vehicle); result += RoutePoint(p, index) }
         }; result
     }
-    fun contact(p: Pose): Boolean = barriers.any { overlaps(footprint(p), it.polygon) }
+    fun contact(p: Pose): Boolean = barriers.any { overlaps(footprint(p, vehicle), it.polygon) }
     fun contactInfo(p: Pose): ContactInfo? {
-        val body = footprint(p)
+        val body = footprint(p, vehicle)
         val barrier = barriers.firstOrNull { overlaps(body, it.polygon) } ?: return null
         val corner = body.indices.minBy { i ->
             val point = body[i]
@@ -84,7 +93,7 @@ data class Lesson(val id: String, val number: Int, val en: String, val ru: Strin
         return ContactInfo(Point(point.x.coerceIn(barrier.x, barrier.x + barrier.width),
             point.y.coerceIn(barrier.y, barrier.y + barrier.height)), corner, barrier.car)
     }
-    fun inBounds(p: Pose): Boolean = footprint(p).all { it.x >= minX && it.x <= maxX && it.y >= minY && it.y <= maxY }
+    fun inBounds(p: Pose): Boolean = custom || footprint(p, vehicle).all { it.x >= minX && it.x <= maxX && it.y >= minY && it.y <= maxY }
     fun nearestStage(p: Pose): Int = route.minBy { val dx = it.pose.x - p.x; val dy = it.pose.y - p.y
         dx * dx + dy * dy + abs(angleDifference(p.heading, it.pose.heading)) }.stage
 }
@@ -152,11 +161,11 @@ fun dailyLesson(day: String): Lesson {
         minY = min(base.minY, initialBody.minOf { it.y } - .5f), maxY = max(base.maxY, initialBody.maxOf { it.y } + .5f),
         detailEn = "A fresh starting point. Can you park without hints?", detailRu = "Новая стартовая позиция. Справишься без подсказок?")
 }
-private fun Lesson.mirrored(): Lesson {
+fun Lesson.mirrored(): Lesson {
     fun mirror(p: Pose) = p.copy(x = -p.x, heading = -p.heading)
     fun directions(s: String, left: String, right: String) = s.replace(left, "{side}").replace(right, left).replace("{side}", right)
     return copy(initial = mirror(initial), goal = goal.copy(pose = mirror(goal.pose)),
-        barriers = barriers.map { it.copy(x = -it.x - it.width) },
+        barriers = barriers.map { it.copy(x = -it.x - it.width, angle = -it.angle) },
         steps = steps.map { it.copy(steering = -it.steering, en = directions(it.en, "left", "right"), ru = directions(it.ru, "влево", "вправо")) },
         minX = -maxX, maxX = -minX)
 }

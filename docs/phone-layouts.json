@@ -1,0 +1,134 @@
+[
+  {
+    "phone": "small",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1,
+    "screen": "driving",
+    "mapHeightDp": 154.0,
+    "controlsVisible": true
+  },
+  {
+    "phone": "small",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1,
+    "screen": "editor",
+    "mapHeightDp": 180.7,
+    "controlsVisible": true
+  },
+  {
+    "phone": "compact",
+    "dp": [
+      360.0,
+      640.0
+    ],
+    "fontScale": 1,
+    "screen": "driving",
+    "mapHeightDp": 221.7,
+    "controlsVisible": true
+  },
+  {
+    "phone": "compact",
+    "dp": [
+      360.0,
+      640.0
+    ],
+    "fontScale": 1,
+    "screen": "editor",
+    "mapHeightDp": 272.7,
+    "controlsVisible": true
+  },
+  {
+    "phone": "medium",
+    "dp": [
+      393.0,
+      851.0
+    ],
+    "fontScale": 1,
+    "screen": "driving",
+    "mapHeightDp": 341.7,
+    "controlsVisible": true
+  },
+  {
+    "phone": "medium",
+    "dp": [
+      393.0,
+      851.0
+    ],
+    "fontScale": 1,
+    "screen": "editor",
+    "mapHeightDp": 471.7,
+    "controlsVisible": true
+  },
+  {
+    "phone": "large",
+    "dp": [
+      412.0,
+      915.0
+    ],
+    "fontScale": 1,
+    "screen": "driving",
+    "mapHeightDp": 403.0,
+    "controlsVisible": true
+  },
+  {
+    "phone": "large",
+    "dp": [
+      412.0,
+      915.0
+    ],
+    "fontScale": 1,
+    "screen": "editor",
+    "mapHeightDp": 533.0,
+    "controlsVisible": true
+  },
+  {
+    "phone": "large-font",
+    "dp": [
+      360.0,
+      640.0
+    ],
+    "fontScale": 1.3,
+    "screen": "driving",
+    "mapHeightDp": 180.7,
+    "controlsVisible": true
+  },
+  {
+    "phone": "large-font",
+    "dp": [
+      360.0,
+      640.0
+    ],
+    "fontScale": 1.3,
+    "screen": "editor",
+    "mapHeightDp": 214.3,
+    "controlsVisible": true
+  },
+  {
+    "phone": "landscape",
+    "dp": [
+      640.0,
+      360.0
+    ],
+    "fontScale": 1,
+    "screen": "driving",
+    "mapHeightDp": 148.0,
+    "controlsVisible": true
+  },
+  {
+    "phone": "landscape",
+    "dp": [
+      640.0,
+      360.0
+    ],
+    "fontScale": 1,
+    "screen": "editor",
+    "mapHeightDp": 181.0,
+    "controlsVisible": true
+  }
+]

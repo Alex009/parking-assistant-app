@@ -20,25 +20,28 @@ def fit(text,size,width):
     return size
 COPY={
 'en-US':[
-('01-home','Parking makes\nsense.','Six short lessons. One clear next step.'),
-('02-guided','Know when to\nturn the wheel.','Follow the path, one step at a time.'),
-('03-demonstration','Watch it.\nThen try it.','Pause and explore every maneuver.'),
-('04-success','Your first park.\nYour first win.','Practice with hints, then go without.'),
-('05-progress','See your\nprogress.','Saved results. Practice at your pace.'),
-('06-practice','A little practice.\nA new starting point.','Daily exercises. Every lesson is free.'),
-('07-contact','A mistake?\nRewind and retry.','See the contact. Adjust your approach.')],
+('01-home','One neighborhood\nat a time.','Fresh parking challenges. A clear next step.'),
+('02-guided','See the wheel.\nUnderstand the turn.','Full turns, tire angles and easy pedals.'),
+('03-editor','Your parking spot.\nYour rehearsal.','Move cars, walls and the space. Set dimensions.'),
+('04-plan','Find one way in.\nWatch it first.','Try a maneuver in your approximate layout.'),
+('05-success','Your first park.\nYour first win.','Earn stars. Build experience. Try again.'),
+('06-progress','Small steps.\nVisible progress.','Your results stay with you, offline.'),
+('07-checkpoint','A whole block.\nYou did it!','A checkpoint reveals ten new challenges.'),
+('08-journal','Keep your journey.\nDiscover more.','Revisit every completed neighborhood.')],
 'ru-RU':[
-('01-home','Парковка станет\nпонятнее.','Шесть коротких уроков. Понятный первый шаг.'),
-('02-guided','Пойми, когда\nкрутить руль.','Траектории и подсказки на каждом шаге.'),
-('03-demonstration','Посмотри манёвр.\nПопробуй сам.','Пауза и просмотр любого момента.'),
-('04-success','Первая парковка —\nуже получилось.','Сначала с подсказками, затем самостоятельно.'),
-('05-progress','Замечай свой\nпрогресс.','Результаты сохраняются. Занимайся без спешки.'),
-('06-practice','Немного практики.\nНовый манёвр.','Парковка дня. Все уроки бесплатны.'),
-('07-contact','Ошибся?\nОткати и попробуй.','Увидь место касания и измени траекторию.')]
+('01-home','Квартал\nза кварталом.','Новые задачи парковки. Понятный следующий шаг.'),
+('02-guided','Видишь руль —\nпонимаешь поворот.','Обороты, положение колёс и удобные педали.'),
+('03-editor','Твоё место.\nТвоя репетиция.','Расставь машины и препятствия. Задай размеры.'),
+('04-plan','Найди вариант.\nСначала посмотри.','Попробуй манёвр в своей примерной схеме.'),
+('05-success','Первая парковка —\nпервая победа.','Зарабатывай звёзды и опыт. Пробуй ещё.'),
+('06-progress','Маленькие шаги.\nЗаметный прогресс.','Результаты сохраняются. Даже без интернета.'),
+('07-checkpoint','Целый квартал.\nТы справился!','На чекпоинте откроются десять новых задач.'),
+('08-journal','Сохраняй свой путь.\nОткрывай новое.','Возвращайся в каждый пройденный квартал.')]
 }
 manifest=[]
 for locale,items in COPY.items():
     images=ROOT/'store/listings'/locale/'images'; shots=images/'phoneScreenshots'; shots.mkdir(parents=True,exist_ok=True)
+    for previous in shots.glob('*.png'): previous.unlink()
     shutil.copy2(ROOT/'store/graphics/icon-512.png',images/'icon.png')
     for i,(name,title,subtitle) in enumerate(items):
         raw=ROOT/'store/raw'/locale/(name+'.png')
@@ -58,7 +61,8 @@ for locale,items in COPY.items():
             '-alpha','off',out)
         manifest.append({'locale':locale,'asset':str(out.relative_to(ROOT)),'source':str(raw.relative_to(ROOT)),'alt':title.replace('\n',' ')+' '+subtitle})
     raw=ROOT/'store/raw'/locale/'02-guided.png'; crop=TMP/(locale+'-map.png')
-    magick(raw,'-crop','1016x654+32+507','+repage','-resize','440x284!', '(', '-size','440x284','xc:none','-fill','white','-draw','roundrectangle 0,0 439,283 28,28',')','-alpha','off','-compose','CopyOpacity','-composite',crop)
+    a,b,c,d=json.loads((ROOT/'store/raw'/locale/'map-bounds.json').read_text())
+    magick(raw,'-crop',f'{c-a}x{d-b}+{a}+{b}','+repage','-resize','440x284!', '(', '-size','440x284','xc:none','-fill','white','-draw','roundrectangle 0,0 439,283 28,28',')','-alpha','off','-compose','CopyOpacity','-composite',crop)
     title='Parking makes\nsense.' if locale=='en-US' else 'Парковка\nстанет понятнее.'
     sub='See the path. Try it yourself.' if locale=='en-US' else 'Увидь траекторию. Попробуй сам.'
     badge='Guided lessons · Offline' if locale=='en-US' else 'Понятные уроки · Офлайн'
@@ -69,5 +73,5 @@ for locale,items in COPY.items():
         crop,'-geometry','+550+115','-compose','Over','-composite','-alpha','off',images/'featureGraphic.png')
 (ROOT/'store/asset-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
 # A review sheet only; individual files above are the upload assets.
-magick('montage',*[ROOT/entry['asset'] for entry in manifest],'-thumbnail','216x384','-tile','7x','-geometry','+10+10','-background','#DDE5EA',ROOT/'store/preview.jpg')
+magick('montage',*[ROOT/entry['asset'] for entry in manifest],'-thumbnail','216x384','-tile','8x','-geometry','+10+10','-background','#DDE5EA',ROOT/'store/preview.jpg')
 print(f'Rendered {len(manifest)} screenshots, two feature graphics and two icons.')

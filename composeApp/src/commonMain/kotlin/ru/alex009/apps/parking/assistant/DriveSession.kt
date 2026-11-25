@@ -3,11 +3,14 @@ package ru.alex009.apps.parking.assistant
 import androidx.compose.runtime.*
 import kotlin.math.abs
 
-private data class Snapshot(val pose: Pose, val steering: Float, val distance: Float, val changes: Int, val lastDirection: Int, val stage: Int = 0)
+private data class Snapshot(val pose: Pose, val steering: Float, val distance: Float, val changes: Int, val lastDirection: Int, val stage: Int = 0, val guideTravel: Float = 0f, val followsReference: Boolean = true, val gear: Int = -1)
 @Stable class DriveSession(val lesson: Lesson, hintsInitially: Boolean) {
     var pose by mutableStateOf(lesson.initial)
     var steering by mutableStateOf(0f)
     var direction by mutableStateOf(0)
+    var gear by mutableStateOf(if ((lesson.steps.firstOrNull()?.distance ?: -1f) < 0) -1 else 1)
+    var braking by mutableStateOf(false)
+    var slow by mutableStateOf(false)
     var hints by mutableStateOf(hintsInitially)
     var usedHints by mutableStateOf(hintsInitially)
     var contact by mutableStateOf(false)
@@ -25,21 +28,25 @@ private data class Snapshot(val pose: Pose, val steering: Float, val distance: F
     var guidedStage by mutableStateOf(0)
     var checkpoint by mutableStateOf(false)
     var trail by mutableStateOf(listOf(lesson.initial))
-    private var history = mutableListOf(Snapshot(pose, steering, 0f, 0, 0))
+    private var history = mutableListOf(Snapshot(pose, steering, 0f, 0, 0, gear=gear))
     private var historyClock = 0f
+    private var demoPause = 0f
+    private var guideTravel = 0f
+    private var followsReference = true
     fun reset() {
         pose = lesson.initial; steering = 0f; direction = 0; contact = false; boundary = false; impact = null
+        gear = if ((lesson.steps.firstOrNull()?.distance ?: -1f) < 0) -1 else 1; braking = false
         hits = 0; distance = 0f; changes = 0; lastDirection = 0; demonstration = false; demoPlaying = false
-        demoIndex = 0f; complete = false; usedHints = hints; trail = listOf(pose); guidedStage = 0; checkpoint = false
-        history = mutableListOf(Snapshot(pose, steering, 0f, 0, 0)); historyClock = 0f
+        guideTravel=0f; followsReference=true; demoIndex = 0f; demoPause=0f; complete = false; usedHints = hints; trail = listOf(pose); guidedStage = 0; checkpoint = false
+        history = mutableListOf(Snapshot(pose, steering, 0f, 0, 0, gear=gear)); historyClock = 0f
     }
     fun demo() { reset(); demonstration = true; demoPlaying = true }
     fun undo() {
-        if (history.size <= 1) { pose = lesson.initial; distance = 0f; changes = 0; lastDirection = 0; guidedStage = 0 }
+        if (history.size <= 1) { pose = lesson.initial; steering=0f; gear=if((lesson.steps.firstOrNull()?.distance?:-1f)<0)-1 else 1; distance = 0f; changes = 0; lastDirection = 0; guidedStage = 0; guideTravel=0f; followsReference=true }
         else {
             val index = (history.lastIndex - 25).coerceAtLeast(0); val item = history[index]
             pose = item.pose; steering = item.steering; distance = item.distance; changes = item.changes; lastDirection = item.lastDirection
-            guidedStage = item.stage
+            guidedStage = item.stage; guideTravel=item.guideTravel; followsReference=item.followsReference; gear=item.gear
             history = history.take(index + 1).toMutableList()
         }
         contact = false; boundary = false; direction = 0; checkpoint = false; impact = null; trail = history.map { it.pose }
@@ -55,21 +62,31 @@ private data class Snapshot(val pose: Pose, val steering: Float, val distance: F
     private fun move(travel: Float, dt: Float, moving: Int) {
         if (lastDirection != 0 && lastDirection != moving) changes++
         lastDirection = moving
-        val next = advance(pose, travel, steering)
+        val step=lesson.steps.getOrNull(guidedStage)
+        val following=hints && followsReference && step!=null && abs(steering-step.steering)<.001f && kotlin.math.sign(travel)==kotlin.math.sign(step.distance)
+        val actual=if(following) kotlin.math.sign(travel)*minOf(abs(travel),(abs(step!!.distance)-guideTravel).coerceAtLeast(0f)) else travel
+        if(!following) followsReference=false
+        val next = advance(pose, actual, steering, lesson.vehicle)
         when {
             lesson.contact(next) -> { contact = true; impact = lesson.contactInfo(next); hits++; direction = 0 }
             !lesson.inBounds(next) -> { boundary = true; direction = 0 }
             else -> {
-                pose = next; distance += abs(travel); historyClock += dt
-                if (hints && guidedStage < lesson.steps.lastIndex) {
+                pose = next; distance += abs(actual); historyClock += dt
+                if(following) {
+                    guideTravel+=abs(actual)
+                    if(guideTravel>=abs(step!!.distance)-.00001f) {
+                        if(guidedStage<lesson.steps.lastIndex) guidedStage++
+                        guideTravel=0f; checkpoint=true; direction=0
+                    }
+                } else if (hints && guidedStage < lesson.steps.lastIndex) {
                     val endpoint = lesson.route.last { it.stage == guidedStage }.pose
                     val dx = pose.x - endpoint.x; val dy = pose.y - endpoint.y
-                    if (dx * dx + dy * dy < .035f && abs(angleDifference(pose.heading, endpoint.heading)) < radians(7f)) {
-                        guidedStage++; checkpoint = true; direction = 0
+                    if (dx * dx + dy * dy < .0016f && abs(angleDifference(pose.heading, endpoint.heading)) < radians(7f)) {
+                        guidedStage++; guideTravel=0f; checkpoint = true; direction = 0
                     }
                 }
                 if (historyClock >= .1f) {
-                    historyClock = 0f; history += Snapshot(pose, steering, distance, changes, lastDirection, guidedStage)
+                    historyClock = 0f; history += Snapshot(pose, steering, distance, changes, lastDirection, guidedStage, guideTravel, followsReference, gear)
                     if (history.size > 1800) history.removeAt(1)
                     trail = history.filterIndexed { i, _ -> i % 2 == 0 }.map { it.pose }
                 }
@@ -79,10 +96,18 @@ private data class Snapshot(val pose: Pose, val steering: Float, val distance: F
     fun tick(dt: Float, finish: (Int) -> Unit) {
         if (complete) return
         if (demonstration) {
-            if (demoPlaying) { seek(demoIndex + dt * 1.4f / .035f); if (demoIndex >= lesson.route.lastIndex) demoPlaying = false }
+            if (demoPlaying) {
+                if(demoPause>0f) demoPause-=dt
+                else {
+                    val stage=lesson.route[demoIndex.toInt()].stage
+                    seek(demoIndex + dt * 1.4f / .035f)
+                    if(lesson.route[demoIndex.toInt()].stage!=stage) demoPause=.8f
+                    if (demoIndex >= lesson.route.lastIndex) demoPlaying = false
+                }
+            }
             return
         }
-        if (direction != 0 && !contact && !boundary) move(direction * dt * .95f, dt, direction)
+        if (direction != 0 && !braking && !contact && !boundary) move(direction * dt * (if (slow) .5f else .95f), dt, direction)
         else if (direction == 0 && !contact && !boundary && distance > .5f && lesson.goal.contains(pose)) {
             complete = true; stars = if (hits > 0) 1 else if (usedHints) 2 else 3; finish(stars)
         }

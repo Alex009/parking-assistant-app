@@ -27,7 +27,7 @@ fun App(startLesson: String? = null, startLanguage: String? = null, startPage: S
     val copy = Copy(language)
     var progress by remember { mutableStateOf(LearningProgress.decode(readPreference("progress"))) }
     var page by remember { mutableStateOf(startPage ?: "learn") }
-    var selected by remember { mutableStateOf(lessons().find { it.id == startLesson }?.let { it to true }) }
+    var selected by remember { mutableStateOf((campaignIndex(startLesson.orEmpty())?.let { campaignLesson(it) } ?: lessons().find { it.id == startLesson })?.let { it to true }) }
     var settings by remember { mutableStateOf(false) }; var confirmReset by remember { mutableStateOf(false) }
     var today by remember { mutableStateOf(localDay()) }
     val owner = LocalLifecycleOwner.current
@@ -39,34 +39,46 @@ fun App(startLesson: String? = null, startLanguage: String? = null, startPage: S
         Surface(Modifier.fillMaxSize(), color = Paper) {
             Box(Modifier.fillMaxSize().safeDrawingPadding()) {
                 val request = selected
-                HandleBack(request != null) { selected = null }
+                HandleBack(request != null || page != "learn") { if(request != null) selected = null else page = "learn" }
                 if (request != null) key(request.first.id) {
-                    DrivingScreen(request.first, copy, request.second, onBack = { selected = null }, onComplete = { stars ->
+                    DrivingScreen(request.first, copy, request.second, onBack = { selected = null }, onEdit = { selected = null; page = "custom" }, onComplete = { stars ->
                         progress = progress.record(request.first, stars, localDay()); writePreference("progress", progress.encode())
                     }, onNext = {
-                        val all = lessons(); val index = all.indexOfFirst { it.id == request.first.id }
-                        selected = if (index in 0 until all.lastIndex) all[index + 1] to true else null
+                        val route = campaignIndex(request.first.id)
+                        if (route != null) {
+                            val next = route + 1
+                            selected = if (next / 10 == route / 10) campaignLesson(next) to (next < 10) else null
+                        } else {
+                            val all = lessons(); val index = all.indexOfFirst { it.id == request.first.id }
+                            selected = if (index in 0 until all.lastIndex) all[index + 1] to true else null
+                            if (request.first.custom) page = "custom"
+                        }
                     })
                 } else Column(Modifier.fillMaxSize()) {
-                    Header(copy) { settings = true }
-                    key(page) {
+                    if (page != "custom") Header(copy) { settings = true }
+                    if (page == "custom") Box(Modifier.weight(1f).fillMaxWidth()) {
+                        SituationEditor(copy) { lesson, hints -> selected = lesson to hints }
+                    } else key(page) {
                         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
                             when (page) {
                                 "progress" -> ProgressPage(copy, progress, today) { selected = it to false }
                                 "practice" -> PracticePage(copy, progress, today) { lesson, hints -> selected = lesson to hints }
-                                else -> LearnPage(copy, progress, today) { lesson, hints -> selected = lesson to hints }
+                                else -> JourneyPage(copy, progress, today, open = { lesson, hints -> selected = lesson to hints }, own = { page = "custom" })
                             }; Spacer(Modifier.height(24.dp))
                         }
                     }
                     BottomNavigation(backgroundColor = Color.White, contentColor = Ink, elevation = 0.dp) {
-                        listOf(Triple("learn", Icons.Default.Home, copy.t("Learn", "Учиться")),
-                            Triple("practice", Icons.Default.PlayArrow, copy.t("Practice", "Практика")),
+                        listOf(Triple("learn", Icons.Default.Home, copy.t("Journey", "Путь")),
+                            Triple("custom", Icons.Default.Edit, copy.t("My parking", "Моя парковка")),
                             Triple("progress", Icons.Default.Star, copy.t("Progress", "Прогресс"))).forEach { item ->
                             BottomNavigationItem(selected = page == item.first, onClick = { page = item.first },
                                 selectedContentColor = Mint, unselectedContentColor = Muted,
                                 icon = { Icon(item.second, null) }, label = { Text(item.third) })
                         }
                     }
+                }
+                if (request == null && progress.chapter > progress.celebratedChapter) MilestoneDialog(copy, progress) {
+                    progress = progress.copy(celebratedChapter = progress.chapter); writePreference("progress", progress.encode())
                 }
                 if (settings) AlertDialog(onDismissRequest = { settings = false },
                     title = { Text(copy.t("Make yourself at home", "Как тебе удобнее"), fontWeight = FontWeight.Bold) },
@@ -100,13 +112,13 @@ fun App(startLesson: String? = null, startLanguage: String? = null, startPage: S
         }
         Column(Modifier.weight(1f).padding(start = 10.dp)) {
             Text("Parking Coach", fontSize = 17.sp, fontWeight = FontWeight.Bold)
-            Text(copy.t("FREE · OFFLINE · AT YOUR PACE", "БЕСПЛАТНО · ОФЛАЙН · БЕЗ СПЕШКИ"), color = Muted, fontSize = 9.sp, letterSpacing = .5.sp)
+            Text(copy.t("FREE · OFFLINE · AT YOUR PACE", "БЕСПЛАТНО · ОФЛАЙН · БЕЗ СПЕШКИ"), color = Muted, fontSize = 9.sp, lineHeight=13.sp, letterSpacing = .5.sp)
         }
         IconButton(onClick = onSettings) { Icon(Icons.Default.Settings, copy.t("Settings and language", "Настройки и язык"), tint = Muted) }
     }
 }
 @Composable fun Eyebrow(text: String, color: Color = Mint) {
-    Text(text.uppercase(), color = color, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+    Text(text.uppercase(), color = color, fontSize = 10.sp, lineHeight=14.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
 }
 @Composable fun PageTitle(text: String, subtitle: String) {
     Text(text, fontSize = 30.sp, lineHeight = 35.sp, fontWeight = FontWeight.Bold, letterSpacing = (-.8).sp)

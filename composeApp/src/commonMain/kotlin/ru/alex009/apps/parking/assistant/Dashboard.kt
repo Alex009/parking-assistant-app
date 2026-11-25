@@ -73,9 +73,9 @@ import androidx.compose.ui.unit.*
     PageTitle(copy.t("Small steps. Real progress.", "Маленькие шаги. Твой прогресс."), copy.t("Understand a little more with every attempt.", "С каждой попыткой становится понятнее."))
     Column(Modifier.fillMaxWidth().clip(Rounded).background(Ink).padding(22.dp)) {
         Eyebrow(copy.t("YOUR PARKING TOOLKIT", "ТВОИ НАВЫКИ"), BrightMint)
-        Spacer(Modifier.height(12.dp)); Text("${progress.completed} / 6", color = Color.White, fontSize = 46.sp, fontWeight = FontWeight.Bold)
-        Text(copy.t("maneuvers completed", "манёвров освоено"), color = Color(0xFFBCD0DB))
-        Spacer(Modifier.height(16.dp)); LinearProgressIndicator(progress.completed / 6f, Modifier.fillMaxWidth().height(6.dp).clip(CircleShape), color = BrightMint, backgroundColor = Color(0xFF355261))
+        Spacer(Modifier.height(12.dp)); Text("${progress.routeCompleted}", color = Color.White, fontSize = 46.sp, fontWeight = FontWeight.Bold)
+        Text(copy.t("route stops completed", "задач пути пройдено"), color = Color(0xFFBCD0DB))
+        Spacer(Modifier.height(16.dp)); LinearProgressIndicator((progress.routeCompleted % 10) / 10f, Modifier.fillMaxWidth().height(6.dp).clip(CircleShape), color = BrightMint, backgroundColor = Color(0xFF355261))
     }
     Spacer(Modifier.height(20.dp))
     Column(Modifier.fillMaxWidth().clip(Rounded).background(Color.White).padding(20.dp)) {
@@ -92,6 +92,7 @@ import androidx.compose.ui.unit.*
         }
         Spacer(Modifier.height(14.dp)); Text(copy.t("Practice when it helps. Missing a day never resets your progress.", "Занимайся, когда полезно. Пропуск дня не обнулит прогресс."), color = Muted, fontSize = 12.sp, lineHeight = 18.sp)
     }
+    Spacer(Modifier.height(14.dp)); Text("${progress.xp} XP · ${progress.routeStars} ★ · ${campaignTitle(progress.chapter, copy)}", fontWeight=FontWeight.Bold, color=Mint)
     Spacer(Modifier.height(20.dp)); Stat(progress.practices.toString(), copy.t("successful practice attempts", "успешных попыток"))
     Spacer(Modifier.height(24.dp)); Eyebrow(copy.t("REVISIT A SKILL", "ПОВТОРИ НАВЫК")); Spacer(Modifier.height(10.dp))
     lessons().forEach { LessonRow(it, copy, progress.best[it.id] ?: 0) { open(it) }; Spacer(Modifier.height(8.dp)) }

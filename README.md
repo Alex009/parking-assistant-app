@@ -2,7 +2,7 @@
 
 Free, offline parking education built with Kotlin Multiplatform and Compose for Android and iOS. Application ID remains `dev.icerock.parking.assistant`.
 
-Version **0.2.0 (5)** replaces the original geometry sandbox with six lessons, controllable demonstrations, guided turning-point pauses, independent practice, collision feedback/rewind, daily exercises and locally saved progress. English and Russian are included. No ads, accounts, purchases or remote analytics.
+Version **0.3.0 (6)** adds a procedurally generated journey in ten-stop chapters, checkpoint celebrations, stars/XP, a complete travel journal, a personal parking-layout editor with bounded route search, and a visible multi-turn steering wheel with R/D gears and pedals. Six basic lessons, rewind and daily practice remain available. English and Russian are included. No ads, accounts, purchases or remote analytics.
 
 ## Build
 
@@ -29,16 +29,19 @@ See [release instructions](docs/release.md) for signing. Do not replace or commi
 
 - [Store material overview](store/README.md)
 - [Screenshot contact sheet](store/preview.jpg)
-- [Product choices and validation plan](docs/product-plan.md)
+- [Journey, generator and personal rehearsal design](docs/v0.3-design.md)
 - [Verification evidence](docs/verification.md)
 
 ## Architecture
 
-- `Driving.kt`: metric rear-axle bicycle model, whole-body collision and goal checks, validated reference routes, mirrored daily scenarios.
-- `DriveSession.kt`: simulation state, guided checkpoints, undo, safe demonstration/completion separation.
-- `ParkingMap.kt`: density-independent vector drawing; no generated or licensed stock art.
-- `App.kt`, `Dashboard.kt`, `DrivingScreen.kt`: learning, practice, progress and adaptive driving UI.
+- `Driving.kt` / `Campaign.kt`: vehicle-aware bicycle model, rotated-body collisions, goal checks and constructive procedural levels.
+- `DriveSession.kt`: exact guided turning-point stops, undo, pedal/gear state and safe demonstration/completion separation.
+- `ParkingMap.kt` / `MapCamera.kt`: metric vector drawing, zoom/pan and invertible editor coordinates; no stock art.
+- `App.kt`, `Journey.kt`, `DrivingScreen.kt`, `SteeringControls.kt`: ten-stop journey, checkpoints, responsive driving and handwheel controls.
+- `SituationEditor.kt`, `CustomSituation.kt`, `PathPlanner.kt`: personal layout editing, vehicle calibration, local persistence and bounded analytic/hybrid A* planning.
 - `Progress.kt` and platform storage files: versioned local preferences, language and local-calendar dates.
-- `commonTest`: geometry, safe lesson paths, progress round-trip and session behavior tests.
+- `commonTest`: geometry, 1000 distinct safe campaign routes, guided chapter completion, planner, persistence migration and steering/camera tests.
+- `androidInstrumentedTest`: a physics-driven first-chapter run and persisted checkpoint validation.
+- `scripts/capture_v3.py` / `check_phone_layouts.py`: actual UI flows and phone-size/font layout checks.
 
 The Android build requires no internet permission. The app is an educational model; it does not reproduce a real driver's view or establish transfer to real-world driving.
