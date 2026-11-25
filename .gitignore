@@ -18,3 +18,8 @@ captures
 **/xcshareddata/WorkspaceSettings.xcsettings
 signing.txt
 *.aab
+.local/
+store/raw/
+*.apk
+__pycache__/
+release/

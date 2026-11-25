@@ -1,0 +1,27 @@
+When should you turn the wheel? Why does the front of the car swing out when you reverse? Parking Coach helps you see how a parking maneuver works — then try it yourself.
+
+Start with a simple reverse park. Watch a demonstration, follow short instructions, and practice again without hints. A clear top-down view makes the movement easier to understand.
+
+SIX SHORT LESSONS
+• Your first parking: reverse straight into a marked space.
+• Parallel parking: learn the turn and countersteer.
+• Reverse bay parking: turn in, then straighten up.
+• Forward bay parking: watch the front corners as you enter.
+• A tighter space: repeat the maneuver with smaller margins.
+• Leaving a space: see how the front of the car swings out.
+
+SEE WHAT THE CAR WILL DO
+Visible front-corner paths and a rear-axle reference path help explain the geometry. Change the steering angle and see the predicted paths change. All scenes use consistent dimensions in metres.
+
+WATCH, TRY, ADJUST
+Play, pause or scrub through each demonstration. Guided practice pauses at turning points so you can adjust the wheel. If you touch an obstacle, rewind the attempt and try a different approach. Turn hints off whenever you are ready.
+
+A LITTLE PRACTICE, AT YOUR PACE
+Try a daily parking exercise with a changing starting position. Revisit any lesson, improve your best result, and see your successful practice days. Missing a day never resets your progress.
+
+COMPLETELY FREE
+Every lesson and feature is included. No ads, purchases, subscriptions or account. Works offline. Your progress is saved locally. English and Russian are available in settings.
+
+Parking Coach is an educational simulation for understanding low-speed car movement. It does not reproduce the view from a real driver's seat or replace practical lessons with an instructor. It does not find or book parking spaces.
+
+Questions or feedback: parking-assistant@icerock.dev

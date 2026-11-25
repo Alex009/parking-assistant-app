@@ -1,0 +1,86 @@
+[
+  {
+    "locale": "en-US",
+    "asset": "store/listings/en-US/images/phoneScreenshots/01-home.png",
+    "source": "store/raw/en-US/01-home.png",
+    "alt": "Parking makes sense. Six short lessons. One clear next step."
+  },
+  {
+    "locale": "en-US",
+    "asset": "store/listings/en-US/images/phoneScreenshots/02-guided.png",
+    "source": "store/raw/en-US/02-guided.png",
+    "alt": "Know when to turn the wheel. Follow the path, one step at a time."
+  },
+  {
+    "locale": "en-US",
+    "asset": "store/listings/en-US/images/phoneScreenshots/03-demonstration.png",
+    "source": "store/raw/en-US/03-demonstration.png",
+    "alt": "Watch it. Then try it. Pause and explore every maneuver."
+  },
+  {
+    "locale": "en-US",
+    "asset": "store/listings/en-US/images/phoneScreenshots/04-success.png",
+    "source": "store/raw/en-US/04-success.png",
+    "alt": "Your first park. Your first win. Practice with hints, then go without."
+  },
+  {
+    "locale": "en-US",
+    "asset": "store/listings/en-US/images/phoneScreenshots/05-progress.png",
+    "source": "store/raw/en-US/05-progress.png",
+    "alt": "See your progress. Saved results. Practice at your pace."
+  },
+  {
+    "locale": "en-US",
+    "asset": "store/listings/en-US/images/phoneScreenshots/06-practice.png",
+    "source": "store/raw/en-US/06-practice.png",
+    "alt": "A little practice. A new starting point. Daily exercises. Every lesson is free."
+  },
+  {
+    "locale": "en-US",
+    "asset": "store/listings/en-US/images/phoneScreenshots/07-contact.png",
+    "source": "store/raw/en-US/07-contact.png",
+    "alt": "A mistake? Rewind and retry. See the contact. Adjust your approach."
+  },
+  {
+    "locale": "ru-RU",
+    "asset": "store/listings/ru-RU/images/phoneScreenshots/01-home.png",
+    "source": "store/raw/ru-RU/01-home.png",
+    "alt": "Парковка станет понятнее. Шесть коротких уроков. Понятный первый шаг."
+  },
+  {
+    "locale": "ru-RU",
+    "asset": "store/listings/ru-RU/images/phoneScreenshots/02-guided.png",
+    "source": "store/raw/ru-RU/02-guided.png",
+    "alt": "Пойми, когда крутить руль. Траектории и подсказки на каждом шаге."
+  },
+  {
+    "locale": "ru-RU",
+    "asset": "store/listings/ru-RU/images/phoneScreenshots/03-demonstration.png",
+    "source": "store/raw/ru-RU/03-demonstration.png",
+    "alt": "Посмотри манёвр. Попробуй сам. Пауза и просмотр любого момента."
+  },
+  {
+    "locale": "ru-RU",
+    "asset": "store/listings/ru-RU/images/phoneScreenshots/04-success.png",
+    "source": "store/raw/ru-RU/04-success.png",
+    "alt": "Первая парковка — уже получилось. Сначала с подсказками, затем самостоятельно."
+  },
+  {
+    "locale": "ru-RU",
+    "asset": "store/listings/ru-RU/images/phoneScreenshots/05-progress.png",
+    "source": "store/raw/ru-RU/05-progress.png",
+    "alt": "Замечай свой прогресс. Результаты сохраняются. Занимайся без спешки."
+  },
+  {
+    "locale": "ru-RU",
+    "asset": "store/listings/ru-RU/images/phoneScreenshots/06-practice.png",
+    "source": "store/raw/ru-RU/06-practice.png",
+    "alt": "Немного практики. Новый манёвр. Парковка дня. Все уроки бесплатны."
+  },
+  {
+    "locale": "ru-RU",
+    "asset": "store/listings/ru-RU/images/phoneScreenshots/07-contact.png",
+    "source": "store/raw/ru-RU/07-contact.png",
+    "alt": "Ошибся? Откати и попробуй. Увидь место касания и измени траекторию."
+  }
+]

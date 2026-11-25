@@ -57,8 +57,8 @@ android {
         applicationId = "dev.icerock.parking.assistant"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 4
-        versionName = "0.1.0"
+        versionCode = 5
+        versionName = "0.2.0"
     }
     packaging {
         resources {
@@ -69,6 +69,18 @@ android {
         getByName("release") {
             isMinifyEnabled = false
         }
+    }
+    val storePassword = providers.environmentVariable("PARKING_STORE_PASSWORD").orNull
+    val keyPassword = providers.environmentVariable("PARKING_KEY_PASSWORD").orNull
+    val keyAlias = providers.environmentVariable("PARKING_KEY_ALIAS").orNull
+    if (!storePassword.isNullOrBlank() && !keyPassword.isNullOrBlank() && !keyAlias.isNullOrBlank()) {
+        signingConfigs.create("upload") {
+            storeFile = rootProject.file(providers.environmentVariable("PARKING_KEYSTORE").getOrElse("android-release.jks"))
+            this.storePassword = storePassword
+            this.keyPassword = keyPassword
+            this.keyAlias = keyAlias
+        }
+        buildTypes.getByName("release").signingConfig = signingConfigs.getByName("upload")
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
