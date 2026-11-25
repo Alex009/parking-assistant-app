@@ -7,7 +7,7 @@ TMP=ROOT/'.local/store-render'; TMP.mkdir(parents=True,exist_ok=True)
 for locale in ('en-US','ru-RU'):
     en=locale=='en-US'
     title=TMP/(locale+'-video-title.txt'); title.write_text('Know when to\nturn the wheel.' if en else 'Пойми, когда\nкрутить руль.')
-    subtitle=TMP/(locale+'-video-subtitle.txt'); subtitle.write_text('Watch the maneuver. Try it yourself.\nGuided lessons. Offline practice. No ads.' if en else 'Посмотри манёвр. Попробуй сам.\nПонятные уроки. Офлайн. Без рекламы.')
+    subtitle=TMP/(locale+'-video-subtitle.txt'); subtitle.write_text('Watch the maneuver. Try it yourself.\nWheel position, turning points and pedals.' if en else 'Посмотри манёвр. Попробуй сам.\nПоложение руля, точки поворота и педали.')
     note=TMP/(locale+'-video-note.txt'); note.write_text('Recorded in the app · slowed for clarity' if en else 'Запись приложения · замедлено для наглядности')
     filters=("[0:v]setpts=2.2*PTS,fps=30,scale=-2:660,setsar=1[phone];color=c=0x172F40:s=1280x720:r=30[bg];"
         "[bg][phone]overlay=x=850:y=30:shortest=1,"

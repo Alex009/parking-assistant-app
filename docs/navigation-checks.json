@@ -1,0 +1,98 @@
+[
+  {
+    "phone": "small",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1,
+    "language": "ru",
+    "page": "navigation",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/small-ru-navigation.png"
+  },
+  {
+    "phone": "small",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1,
+    "language": "en",
+    "page": "navigation",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/small-en-navigation.png"
+  },
+  {
+    "phone": "small-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1.3,
+    "language": "ru",
+    "page": "navigation",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/small-font-ru-navigation.png"
+  },
+  {
+    "phone": "small-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1.3,
+    "language": "en",
+    "page": "navigation",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/small-font-en-navigation.png"
+  },
+  {
+    "phone": "large-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 2,
+    "language": "ru",
+    "page": "navigation",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/large-font-ru-navigation.png"
+  },
+  {
+    "phone": "large-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 2,
+    "language": "en",
+    "page": "navigation",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/large-font-en-navigation.png"
+  },
+  {
+    "phone": "landscape",
+    "dp": [
+      640.0,
+      360.0
+    ],
+    "fontScale": 1.3,
+    "language": "ru",
+    "page": "navigation",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/landscape-ru-navigation.png"
+  },
+  {
+    "phone": "landscape",
+    "dp": [
+      640.0,
+      360.0
+    ],
+    "fontScale": 1.3,
+    "language": "en",
+    "page": "navigation",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/landscape-en-navigation.png"
+  }
+]

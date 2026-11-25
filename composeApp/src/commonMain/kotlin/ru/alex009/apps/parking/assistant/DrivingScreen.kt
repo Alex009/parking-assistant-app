@@ -5,6 +5,8 @@ import androidx.compose.foundation.interaction.*
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -43,12 +45,17 @@ import kotlin.math.abs
             session.tick(dt, latestFinish)
         }
     }
-    Column(Modifier.fillMaxSize()) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+    val readablePortrait=LocalDensity.current.fontScale>=1.5f && maxWidth<520.dp
+    val accessibleScroll=rememberScrollState()
+    var mapTop by remember { mutableStateOf(0f) }
+    LaunchedEffect(readablePortrait,mapTop) { if(readablePortrait && mapTop>0) accessibleScroll.scrollTo(mapTop.toInt()) }
+    Column(Modifier.fillMaxSize().then(if(readablePortrait) Modifier.verticalScroll(accessibleScroll) else Modifier)) {
         Row(Modifier.fillMaxWidth().padding(start = 6.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, copy.t("Back to lessons", "К урокам")) }
             Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
-                Eyebrow(if (lesson.custom) copy.t("YOUR OWN SITUATION", "ТВОЯ СИТУАЦИЯ") else if (campaignIndex(lesson.id) != null) copy.t("STOP ${campaignIndex(lesson.id)!! % 10 + 1} · BLOCK ${campaignIndex(lesson.id)!! / 10 + 1}", "ЗАДАЧА ${campaignIndex(lesson.id)!! % 10 + 1} · КВАРТАЛ ${campaignIndex(lesson.id)!! / 10 + 1}") else if (lesson.number == 0) copy.t("DAILY PRACTICE", "ПРАКТИКА ДНЯ") else copy.t("LESSON ${lesson.number} OF 6", "УРОК ${lesson.number} ИЗ 6"))
-                Text(copy.title(lesson), fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Eyebrow(if (lesson.custom) copy.t("YOUR OWN SITUATION", "ТВОЯ СИТУАЦИЯ") else if (campaignIndex(lesson.id) != null) copy.t("BLOCK ${campaignIndex(lesson.id)!! / 10 + 1} · ${campaignIndex(lesson.id)!! % 10 + 1}/10", "КВАРТАЛ ${campaignIndex(lesson.id)!! / 10 + 1} · ${campaignIndex(lesson.id)!! % 10 + 1}/10") else if (lesson.number == 0) copy.t("DAILY PRACTICE", "ПРАКТИКА ДНЯ") else copy.t("LESSON ${lesson.number} OF 6", "УРОК ${lesson.number} ИЗ 6"))
+                Text(copy.title(lesson), fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = Int.MAX_VALUE)
             }
             Box {
                 IconButton(onClick={options=true}) {Icon(Icons.Default.MoreVert,copy.t("Driving options and hints","Управление и подсказки"),tint=Muted)}
@@ -61,7 +68,11 @@ import kotlin.math.abs
                 }
             }
         }
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+        if(readablePortrait) {
+            HintPanel(lesson,session,copy)
+            MapPanel(lesson,session,copy,Modifier.fillMaxWidth().height(180.dp).padding(horizontal=12.dp).onGloballyPositioned { mapTop=it.positionInParent().y })
+            DrivingControls(session,copy,compact=true,onFindPlan=if(lesson.custom) onEdit else null)
+        } else BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             val compactControls = maxWidth <= 360.dp || largeFont
             if (maxWidth > maxHeight && maxWidth > 520.dp) {
                 Row(Modifier.fillMaxSize().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -78,18 +89,21 @@ import kotlin.math.abs
             }
         }
     }
+    }
     if (session.complete) AlertDialog(onDismissRequest = { }, shape = Rounded,
         title = { Column {
-            Text("★".repeat(session.stars) + "☆".repeat(3 - session.stars), color = Mint, fontSize = 32.sp, letterSpacing = 5.sp)
+            Row(Modifier.semantics { contentDescription=copy.t("${session.stars} of 3 stars", "Звёзд: ${session.stars} из 3") },horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                repeat(3) { Icon(Icons.Default.Star,null,Modifier.size(32.dp),tint=if(it<session.stars) Mint else Muted.copy(alpha=.35f)) }
+            }
             Spacer(Modifier.height(12.dp)); Text(copy.t("You parked it!", "Получилось!"), fontSize = 28.sp, fontWeight = FontWeight.Bold)
-        } }, text = { Column {
+        } }, text = { Column(Modifier.verticalScroll(rememberScrollState())) {
             Text(copy.t("${copy.title(lesson)} — complete.", "${copy.title(lesson)} — пройдено."), fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(10.dp)); Text(copy.t("Direction changes: ${session.changes}\nContacts: ${session.hits}", "Смен направления: ${session.changes}\nКасаний: ${session.hits}"), lineHeight = 23.sp)
             Spacer(Modifier.height(12.dp)); Text(copy.t(
                 if (session.hits > 0) "Good recovery. Try again for a contact-free park." else if (session.usedHints) "Now try the same maneuver without hints." else "Great control. Try a different maneuver next.",
                 if (session.hits > 0) "Ты исправил ошибку. Попробуй ещё раз без касаний." else if (session.usedHints) "Теперь попробуй этот же манёвр без подсказок." else "Отличный контроль. Попробуй другой манёвр."), color = Muted, lineHeight = 21.sp)
         } }, confirmButton = { Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
-            Primary(copy.t(if (campaignIndex(lesson.id) != null && campaignIndex(lesson.id)!! % 10 == 9) "To the checkpoint" else if (campaignIndex(lesson.id) != null) "Next stop" else if (lesson.number in 1..5) "Next lesson" else "Back to lessons", if (campaignIndex(lesson.id) != null && campaignIndex(lesson.id)!! % 10 == 9) "К чекпоинту" else if (campaignIndex(lesson.id) != null) "Следующая задача" else if (lesson.number in 1..5) "Следующий урок" else "К урокам"), onClick = onNext)
+            Primary(copy.t(if (campaignIndex(lesson.id) != null && campaignIndex(lesson.id)!! % 10 == 9) "To the checkpoint" else if (campaignIndex(lesson.id) != null) "Next stop" else if (lesson.number in 1..5) "Next lesson" else "Back to lessons", if (campaignIndex(lesson.id) != null && campaignIndex(lesson.id)!! % 10 == 9) "К чекпоинту" else if (campaignIndex(lesson.id) != null) "Следующая задача" else if (lesson.number in 1..5) "Следующий урок" else "К урокам"), compactText=copy.t("Continue", "Дальше"), onClick = onNext)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                 TextButton(onClick = onBack) { Text(copy.t("Home", "Главная")) }
                 TextButton(onClick = { session.hints = false; session.reset() }) { Text(copy.t("Try again", "Повторить")) }

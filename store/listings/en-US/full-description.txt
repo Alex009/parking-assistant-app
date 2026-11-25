@@ -1,10 +1,10 @@
 When should you turn the wheel? How does the front of the car swing out in reverse? Parking Coach makes the geometry visible — and gives you room to try.
 
-A JOURNEY, TEN STOPS AT A TIME
-Explore a growing route through different parking situations. Complete a block of ten challenges to celebrate a checkpoint and reveal the next neighborhood. Every completed block remains in your travel journal. Earn stars and experience, revisit past stops and improve your result. Repeating the same score does not farm extra experience.
+A CITY THAT GROWS WITH YOU
+Follow winding streets past buildings, gardens and local landmarks. Explore ten district styles, from the old town and riverside to a harbor and city lights. Each block has its own generated layout. Your car marks the next stop, and a colored lane traces the road already travelled. Complete a block of ten challenges to celebrate a checkpoint and reveal the next neighborhood. Every completed district stays in your city atlas: open its map and revisit any stop. Earn stars and experience, revisit past stops and improve your result.
 
 FRESH SITUATIONS TO PRACTICE
-Procedural layouts vary the vehicle, approach, parking space, nearby cars, curbs, columns and orientation. Practice parallel, reverse-bay, forward-bay and angled parking, tighter spaces and pulling out. Levels are built around a checked reference maneuver. There is no overwhelming catalog counter on the home screen.
+Procedural layouts vary the vehicle, approach, parking space, nearby cars, curbs, columns and orientation. Practice parallel, reverse-bay, forward-bay and angled parking, tighter spaces and pulling out. Levels are built around a checked reference maneuver.
 
 REHEARSE YOUR OWN PARKING SPOT
 Start with a layout, then drag your car, the target space, other cars, posts or walls into position. Rotate objects and adjust dimensions. Set approximate car length, width, wheelbase, turning radius and steering-wheel travel. Your latest layout is saved locally.
@@ -18,10 +18,7 @@ WATCH, TRY, IMPROVE
 Guided practice includes checkpoints for steering changes and a button to apply the indicated gear and steering. See corner trajectories, identify a contact and rewind a mistake. Turn hints off for independent practice. Six basic lessons and a daily exercise are also included.
 
 MADE FOR PHONE PRACTICE
-Portrait and landscape layouts, zoomable maps, large controls and offline use. Rehearse while safely parked, before beginning a real maneuver.
-
-FREE, OFFLINE, AD-FREE
-No purchases, subscriptions, account or advertising. English and Russian. Progress, settings and your layout are saved on this device; no remote analytics are collected.
+Zoom in to examine clearances and choose a comfortable screen orientation. Rehearse while safely parked, before beginning a real maneuver.
 
 Parking Coach is an educational low-speed model using approximate measurements. It does not reproduce the view from a real driver's seat, verify the actual space around a real car, or replace practical instruction. It does not find or reserve parking spaces.
 

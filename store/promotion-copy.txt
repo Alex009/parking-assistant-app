@@ -1,12 +1,12 @@
 Drafts for use after the new release is published. Nothing has been posted or sent.
 
 RU · Обновление
-В Parking Coach теперь можно создать схему своей парковки и сначала попробовать манёвр виртуально: расставить машины, место и препятствия, задать размеры авто и подобрать один из вариантов пути. А для регулярной практики — маршрут по кварталам: десять задач, чекпоинт, поздравление и новый район. Видимый руль с оборотами, передачи и педали. Всё бесплатно, офлайн и без рекламы.
+В Parking Coach теперь можно создать схему своей парковки и сначала попробовать манёвр виртуально: расставить машины, место и препятствия, задать размеры авто и подобрать один из вариантов пути. А для регулярной практики — генерируемый город с набережной, портом, ночными улицами и другими районами. Машина движется по маршруту, а атлас хранит весь пройденный путь: десять задач, чекпоинт, поздравление и новый район. Видимый руль с оборотами, передачи и педали.
 https://play.google.com/store/apps/details?id=dev.icerock.parking.assistant
 
 RU · Ролик
 Куда смотрят колёса, когда руль повернут на полтора оборота? В тренажёре это видно сразу. Создай схему своего места и попробуй манёвр до начала движения. Схема использует примерные размеры и не проверяет реальное пространство вокруг автомобиля.
 
 EN · Release announcement
-Parking Coach now lets you sketch your own parking situation, set approximate car dimensions and rehearse a possible maneuver. Regular practice becomes a journey: ten stops, a checkpoint celebration and a new neighborhood. A visible multi-turn wheel, gears and pedals replace the old slider. Free, offline and ad-free.
+Parking Coach now lets you sketch your own parking situation, set approximate car dimensions and rehearse a possible maneuver. Regular practice becomes a generated city, from the riverside to a harbor and city lights. Follow your car along the route and revisit districts in your atlas: ten stops, a checkpoint celebration and a new neighborhood. A visible multi-turn wheel, gears and pedals replace the old slider.
 https://play.google.com/store/apps/details?id=dev.icerock.parking.assistant

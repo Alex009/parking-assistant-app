@@ -2,7 +2,7 @@
 
 Free, offline parking education built with Kotlin Multiplatform and Compose for Android and iOS. Application ID remains `dev.icerock.parking.assistant`.
 
-Version **0.3.0 (6)** adds a procedurally generated journey in ten-stop chapters, checkpoint celebrations, stars/XP, a complete travel journal, a personal parking-layout editor with bounded route search, and a visible multi-turn steering wheel with R/D gears and pedals. Six basic lessons, rewind and daily practice remain available. English and Russian are included. No ads, accounts, purchases or remote analytics.
+Version **0.4.0 (7)** turns the journey into a procedurally drawn city with ten visual district themes, a moving car and a revisitable city atlas. It includes ten-stop chapters, checkpoint celebrations, stars/XP, a personal parking-layout editor with bounded route search, and a visible multi-turn steering wheel with R/D gears and pedals. Six basic lessons, rewind and daily practice remain available. English and Russian are included. No ads, accounts, purchases or remote analytics.
 
 ## Build
 
@@ -29,8 +29,10 @@ See [release instructions](docs/release.md) for signing. Do not replace or commi
 
 - [Store material overview](store/README.md)
 - [Screenshot contact sheet](store/preview.jpg)
+- [City map design](docs/v0.4-city.md)
 - [Journey, generator and personal rehearsal design](docs/v0.3-design.md)
 - [Verification evidence](docs/verification.md)
+- [Text fitting and responsive layout](docs/ui-layout.md)
 
 ## Architecture
 
@@ -39,9 +41,10 @@ See [release instructions](docs/release.md) for signing. Do not replace or commi
 - `ParkingMap.kt` / `MapCamera.kt`: metric vector drawing, zoom/pan and invertible editor coordinates; no stock art.
 - `App.kt`, `Journey.kt`, `DrivingScreen.kt`, `SteeringControls.kt`: ten-stop journey, checkpoints, responsive driving and handwheel controls.
 - `SituationEditor.kt`, `CustomSituation.kt`, `PathPlanner.kt`: personal layout editing, vehicle calibration, local persistence and bounded analytic/hybrid A* planning.
+- `CityMapModel.kt`, `CityMapDrawing.kt`, `CityJourneyMap.kt`: independent seeded city art, ten district themes, accessible stop buttons and a lazy city atlas.
 - `Progress.kt` and platform storage files: versioned local preferences, language and local-calendar dates.
 - `commonTest`: geometry, 1000 distinct safe campaign routes, guided chapter completion, planner, persistence migration and steering/camera tests.
 - `androidInstrumentedTest`: a physics-driven first-chapter run and persisted checkpoint validation.
-- `scripts/capture_v3.py` / `check_phone_layouts.py`: actual UI flows and phone-size/font layout checks.
+- `scripts/capture_v4.py` / `check_phone_layouts.py`: actual UI flows and phone-size/font layout checks.
 
 The Android build requires no internet permission. The app is an educational model; it does not reproduce a real driver's view or establish transfer to real-world driving.

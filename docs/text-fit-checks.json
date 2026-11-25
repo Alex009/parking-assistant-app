@@ -1,0 +1,482 @@
+[
+  {
+    "phone": "small",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1,
+    "language": "ru",
+    "page": "learn",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/small-ru-learn.png"
+  },
+  {
+    "phone": "small",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1,
+    "language": "ru",
+    "page": "custom",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/small-ru-custom.png"
+  },
+  {
+    "phone": "small",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1,
+    "language": "ru",
+    "page": "progress",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/small-ru-progress.png"
+  },
+  {
+    "phone": "small",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1,
+    "language": "ru",
+    "page": "driving",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/small-ru-driving.png"
+  },
+  {
+    "phone": "small",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1,
+    "language": "en",
+    "page": "learn",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/small-en-learn.png"
+  },
+  {
+    "phone": "small",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1,
+    "language": "en",
+    "page": "custom",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/small-en-custom.png"
+  },
+  {
+    "phone": "small",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1,
+    "language": "en",
+    "page": "progress",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/small-en-progress.png"
+  },
+  {
+    "phone": "small",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1,
+    "language": "en",
+    "page": "driving",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/small-en-driving.png"
+  },
+  {
+    "phone": "small-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1.3,
+    "language": "ru",
+    "page": "learn",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/small-font-ru-learn.png"
+  },
+  {
+    "phone": "small-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1.3,
+    "language": "ru",
+    "page": "custom",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/small-font-ru-custom.png"
+  },
+  {
+    "phone": "small-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1.3,
+    "language": "ru",
+    "page": "progress",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/small-font-ru-progress.png"
+  },
+  {
+    "phone": "small-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1.3,
+    "language": "ru",
+    "page": "driving",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/small-font-ru-driving.png"
+  },
+  {
+    "phone": "small-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1.3,
+    "language": "en",
+    "page": "learn",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/small-font-en-learn.png"
+  },
+  {
+    "phone": "small-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1.3,
+    "language": "en",
+    "page": "custom",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/small-font-en-custom.png"
+  },
+  {
+    "phone": "small-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1.3,
+    "language": "en",
+    "page": "progress",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/small-font-en-progress.png"
+  },
+  {
+    "phone": "small-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 1.3,
+    "language": "en",
+    "page": "driving",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/small-font-en-driving.png"
+  },
+  {
+    "phone": "large-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 2,
+    "language": "ru",
+    "page": "learn",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/large-font-ru-learn.png"
+  },
+  {
+    "phone": "large-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 2,
+    "language": "ru",
+    "page": "custom",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/large-font-ru-custom.png"
+  },
+  {
+    "phone": "large-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 2,
+    "language": "ru",
+    "page": "progress",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/large-font-ru-progress.png"
+  },
+  {
+    "phone": "large-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 2,
+    "language": "ru",
+    "page": "driving",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/large-font-ru-driving.png"
+  },
+  {
+    "phone": "large-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 2,
+    "language": "ru",
+    "page": "settings",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/large-font-ru-settings.png"
+  },
+  {
+    "phone": "large-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 2,
+    "language": "ru",
+    "page": "dimensions",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/large-font-ru-dimensions.png"
+  },
+  {
+    "phone": "large-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 2,
+    "language": "ru",
+    "page": "checkpoint",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/large-font-ru-checkpoint.png"
+  },
+  {
+    "phone": "large-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 2,
+    "language": "en",
+    "page": "learn",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/large-font-en-learn.png"
+  },
+  {
+    "phone": "large-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 2,
+    "language": "en",
+    "page": "custom",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/large-font-en-custom.png"
+  },
+  {
+    "phone": "large-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 2,
+    "language": "en",
+    "page": "progress",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/large-font-en-progress.png"
+  },
+  {
+    "phone": "large-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 2,
+    "language": "en",
+    "page": "driving",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/large-font-en-driving.png"
+  },
+  {
+    "phone": "large-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 2,
+    "language": "en",
+    "page": "settings",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/large-font-en-settings.png"
+  },
+  {
+    "phone": "large-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 2,
+    "language": "en",
+    "page": "dimensions",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/large-font-en-dimensions.png"
+  },
+  {
+    "phone": "large-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 2,
+    "language": "en",
+    "page": "checkpoint",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/large-font-en-checkpoint.png"
+  },
+  {
+    "phone": "landscape",
+    "dp": [
+      640.0,
+      360.0
+    ],
+    "fontScale": 1.3,
+    "language": "ru",
+    "page": "learn",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/landscape-ru-learn.png"
+  },
+  {
+    "phone": "landscape",
+    "dp": [
+      640.0,
+      360.0
+    ],
+    "fontScale": 1.3,
+    "language": "ru",
+    "page": "custom",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/landscape-ru-custom.png"
+  },
+  {
+    "phone": "landscape",
+    "dp": [
+      640.0,
+      360.0
+    ],
+    "fontScale": 1.3,
+    "language": "ru",
+    "page": "progress",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/landscape-ru-progress.png"
+  },
+  {
+    "phone": "landscape",
+    "dp": [
+      640.0,
+      360.0
+    ],
+    "fontScale": 1.3,
+    "language": "ru",
+    "page": "driving",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/landscape-ru-driving.png"
+  },
+  {
+    "phone": "landscape",
+    "dp": [
+      640.0,
+      360.0
+    ],
+    "fontScale": 1.3,
+    "language": "en",
+    "page": "learn",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/landscape-en-learn.png"
+  },
+  {
+    "phone": "landscape",
+    "dp": [
+      640.0,
+      360.0
+    ],
+    "fontScale": 1.3,
+    "language": "en",
+    "page": "custom",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/landscape-en-custom.png"
+  },
+  {
+    "phone": "landscape",
+    "dp": [
+      640.0,
+      360.0
+    ],
+    "fontScale": 1.3,
+    "language": "en",
+    "page": "progress",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/landscape-en-progress.png"
+  },
+  {
+    "phone": "landscape",
+    "dp": [
+      640.0,
+      360.0
+    ],
+    "fontScale": 1.3,
+    "language": "en",
+    "page": "driving",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/landscape-en-driving.png"
+  },
+  {
+    "phone": "large-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 2,
+    "language": "ru",
+    "page": "demo",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/large-font-ru-demo.png"
+  },
+  {
+    "phone": "large-font",
+    "dp": [
+      320.0,
+      568.0
+    ],
+    "fontScale": 2,
+    "language": "en",
+    "page": "demo",
+    "passed": true,
+    "screenshot": "store/raw/text-fit/large-font-en-demo.png"
+  }
+]

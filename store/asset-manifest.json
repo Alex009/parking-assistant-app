@@ -3,7 +3,7 @@
     "locale": "en-US",
     "asset": "store/listings/en-US/images/phoneScreenshots/01-home.png",
     "source": "store/raw/en-US/01-home.png",
-    "alt": "One neighborhood at a time. Fresh parking challenges. A clear next step."
+    "alt": "Your journey. A growing city. Explore colorful districts, ten stops at a time."
   },
   {
     "locale": "en-US",
@@ -33,7 +33,7 @@
     "locale": "en-US",
     "asset": "store/listings/en-US/images/phoneScreenshots/06-progress.png",
     "source": "store/raw/en-US/06-progress.png",
-    "alt": "Small steps. Visible progress. Your results stay with you, offline."
+    "alt": "Small steps. Visible progress. Completed stops, stars and practice history."
   },
   {
     "locale": "en-US",
@@ -45,13 +45,13 @@
     "locale": "en-US",
     "asset": "store/listings/en-US/images/phoneScreenshots/08-journal.png",
     "source": "store/raw/en-US/08-journal.png",
-    "alt": "Keep your journey. Discover more. Revisit every completed neighborhood."
+    "alt": "A city full of your progress. Open the atlas. Revisit every district."
   },
   {
     "locale": "ru-RU",
     "asset": "store/listings/ru-RU/images/phoneScreenshots/01-home.png",
     "source": "store/raw/ru-RU/01-home.png",
-    "alt": "Квартал за кварталом. Новые задачи парковки. Понятный следующий шаг."
+    "alt": "Твой путь. Твой растущий город. Разные районы. По десять остановок за раз."
   },
   {
     "locale": "ru-RU",
@@ -81,7 +81,7 @@
     "locale": "ru-RU",
     "asset": "store/listings/ru-RU/images/phoneScreenshots/06-progress.png",
     "source": "store/raw/ru-RU/06-progress.png",
-    "alt": "Маленькие шаги. Заметный прогресс. Результаты сохраняются. Даже без интернета."
+    "alt": "Маленькие шаги. Заметный прогресс. Пройденные задачи, звёзды и история практики."
   },
   {
     "locale": "ru-RU",
@@ -93,6 +93,6 @@
     "locale": "ru-RU",
     "asset": "store/listings/ru-RU/images/phoneScreenshots/08-journal.png",
     "source": "store/raw/ru-RU/08-journal.png",
-    "alt": "Сохраняй свой путь. Открывай новое. Возвращайся в каждый пройденный квартал."
+    "alt": "Город твоих достижений. Открывай атлас. Возвращайся в пройденные районы."
   }
 ]

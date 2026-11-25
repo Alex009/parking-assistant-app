@@ -1,0 +1,97 @@
+package ru.alex009.apps.parking.assistant
+
+import androidx.compose.animation.core.*
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.grid.*
+import androidx.compose.foundation.shape.*
+import androidx.compose.material.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.runtime.*
+import androidx.compose.ui.*
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.*
+import androidx.compose.ui.window.*
+
+@Composable fun CityJourneyMap(district: CityDistrict, copy: Copy, p: LearningProgress, open: (Lesson, Boolean) -> Unit,
+    modifier: Modifier = Modifier) {
+    val scores=remember(p.best,district.chapter) { (0 until 10).map { p.best["route1-${district.chapter*10+it}"] ?: 0 } }
+    val current=district.chapter==p.chapter
+    val target=if(current) p.nextRoute%10+1f else 11f
+    val last=campaignIndex(p.lastLesson.orEmpty())
+    val starting=if(current && last==p.nextRoute-1 && last/10==district.chapter) target-1 else if(current && p.nextRoute%10==0) 0f else target
+    var arrived by remember(district.chapter,p.nextRoute) { mutableStateOf(false) }
+    LaunchedEffect(district.chapter,p.nextRoute,p.celebratedChapter) { if(!current || p.celebratedChapter>=p.chapter) arrived=true }
+    val position by animateFloatAsState(if(arrived) target else starting, tween(1300,easing=FastOutSlowInEasing), label="city-car")
+    BoxWithConstraints(modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Color(0xFFE6E3CE))) {
+        val stopSize=(56f+16f*(LocalDensity.current.fontScale-1f).coerceIn(0f,1f)).dp
+        val half=stopSize.value/2
+        val factor=maxWidth.value/CITY_WIDTH
+        val worldHeight=maxWidth*(CITY_HEIGHT/CITY_WIDTH)
+        CityScenery(district,Modifier.fillMaxWidth().height(worldHeight),scores,if(current) position else null)
+        district.stops.forEach { stop ->
+            val stars=scores[stop.slot]; val next=current && stop.slot==p.nextRoute%10
+            val levelIndex=district.chapter*10+stop.slot
+            val lesson=remember(levelIndex) { campaignLesson(levelIndex) }
+            val description=copy.t("Stop ${stop.slot+1}. ${copy.title(lesson)}. $stars of 3 stars",
+                "Остановка ${stop.slot+1}. ${copy.title(lesson)}. Звёзд: $stars из 3")
+            Column(Modifier.offset(x=(stop.parking.x*factor-half).dp,y=(stop.parking.y*factor-half).dp)
+                .size(stopSize).clip(CircleShape).background(if(stars>0) Mint else if(next) Ink else Color(0xFFFFFCF3))
+                .border(if(next) 3.dp else 1.dp,if(next) Gold else Color.White.copy(alpha=.8f),CircleShape)
+                .clickable(role=Role.Button) { open(lesson,district.chapter==0) }
+                .semantics(mergeDescendants=true) { contentDescription=description },
+                horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center) {
+                Text(if(stars>0) "✓" else "${stop.slot+1}", color=if(stars>0||next) Color.White else Ink,
+                    fontSize=if(stars>0) 21.sp else 17.sp,lineHeight=24.sp,fontWeight=FontWeight.Bold)
+                if(stars>0) Text("★".repeat(stars),fontSize=9.sp,lineHeight=10.sp,color=Gold)
+                else if(next) Text(copy.t("GO", "СТАРТ"),fontSize=7.sp,lineHeight=9.sp,color=Gold,fontWeight=FontWeight.Bold)
+            }
+        }
+        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Transparent,Paper,Paper)))
+            .padding(top=45.dp,bottom=14.dp,start=14.dp,end=14.dp),horizontalAlignment=Alignment.CenterHorizontally) {
+            if(current) Text(copy.t("Complete all 10 stops to open the next district", "Пройди все 10 задач, чтобы открыть следующий квартал"),
+                color=Muted,fontSize=11.sp,lineHeight=16.sp)
+
+        }
+    }
+}
+
+@Composable fun CityAtlas(copy:Copy,p:LearningProgress,close:()->Unit,select:(Int)->Unit) {
+    Dialog(onDismissRequest=close,properties=DialogProperties(usePlatformDefaultWidth=false)) {
+        Surface(Modifier.fillMaxSize().safeDrawingPadding(),color=Paper) {
+            Column(Modifier.fillMaxSize()) {
+                Row(Modifier.fillMaxWidth().padding(start=20.dp,top=10.dp,end=8.dp),verticalAlignment=Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(copy.t("Your city", "Твой город"),fontSize=26.sp,fontWeight=FontWeight.Bold)
+                    }
+                    IconButton(onClick=close) { Icon(Icons.Default.Close,copy.t("Close city", "Закрыть город")) }
+                }
+                LazyVerticalGrid(columns=GridCells.Adaptive(145.dp),modifier=Modifier.weight(1f),contentPadding=PaddingValues(16.dp),
+                    horizontalArrangement=Arrangement.spacedBy(12.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+                    items((0..p.chapter).reversed().toList(),key={it}) { chapter ->
+                        val district=remember(chapter) { generateCityDistrict(chapter) }
+                        val complete=chapter<p.chapter
+                        Column(Modifier.clip(SmallRounded).background(Color.White).clickable(role=Role.Button) { select(chapter) }
+                            .semantics(mergeDescendants=true) { contentDescription="${campaignTitle(chapter,copy)}. ${district.theme.title(copy)}" }) {
+                            Box(Modifier.fillMaxWidth().height(176.dp).clip(SmallRounded)) {
+                                CityScenery(district,Modifier.fillMaxWidth().height(500.dp))
+                                Text(if(complete) "✓  10 / 10" else copy.t("YOU ARE HERE", "ТЫ ЗДЕСЬ"),color=Color.White,fontSize=9.sp,fontWeight=FontWeight.Bold,
+                                    modifier=Modifier.align(Alignment.BottomStart).padding(8.dp).clip(RoundedCornerShape(8.dp)).background(Ink).padding(7.dp))
+                            }
+                            Column(Modifier.padding(10.dp)) {
+                                Text(campaignTitle(chapter,copy),color=Mint,fontSize=10.sp,fontWeight=FontWeight.Bold)
+                                Text(district.theme.title(copy),fontWeight=FontWeight.Bold,fontSize=13.sp,lineHeight=18.sp)
+                                Text(if(complete) "${(0 until 10).sumOf { p.best["route1-${chapter*10+it}"]?:0 }} ★" else copy.t("Continue route →", "Продолжить маршрут →"),color=Muted,fontSize=10.sp)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

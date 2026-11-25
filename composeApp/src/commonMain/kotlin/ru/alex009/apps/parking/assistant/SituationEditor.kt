@@ -11,14 +11,18 @@ import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
 import kotlinx.coroutines.*
 import kotlin.math.*
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable fun SituationEditor(copy: Copy, open: (Lesson, Boolean) -> Unit) {
     var draft by remember { mutableStateOf(ParkingDraft.decode(readPreference("customDraft")) ?: ParkingDraft.preset(0)) }
     val lesson = remember(draft) { draft.lesson() }
@@ -83,14 +87,17 @@ import kotlin.math.*
             }
         }
     }
+    val textScale = LocalDensity.current.fontScale
     val toolContent: @Composable () -> Unit = {
         Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                TextButton(onClick = { selected = -1 }, contentPadding = PaddingValues(3.dp)) { Text(copy.t("My car", "Моё авто"), fontSize = 11.sp, fontWeight = if (selected == -1) FontWeight.Bold else FontWeight.Normal) }
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                TextButton(onClick = { selected = -1 }, contentPadding = PaddingValues(3.dp)) { Text(copy.t("Car", "Авто"), fontSize = 11.sp, fontWeight = if (selected == -1) FontWeight.Bold else FontWeight.Normal) }
                 TextButton(onClick = { selected = -2 }, contentPadding = PaddingValues(3.dp)) { Text(copy.t("Target", "Цель"), fontSize = 11.sp, fontWeight = if (selected == -2) FontWeight.Bold else FontWeight.Normal) }
                 TextButton(onClick = { dimensions = true }, contentPadding = PaddingValues(3.dp)) { Text(copy.t("Dimensions", "Размеры"), fontSize = 11.sp) }
+                Row {
                 IconButton(onClick = { rotation = true }) { Icon(Icons.Default.Refresh, copy.t("Rotate selected object", "Повернуть выбранный объект"), Modifier.size(20.dp)) }
                 IconButton(onClick = { if (selected >= 0) { update(draft.copy(barriers = draft.barriers.filterIndexed { i,_ -> i != selected })); selected = -1 } }, enabled = selected >= 0) { Icon(Icons.Default.Delete, copy.t("Remove selected obstacle", "Удалить выбранное препятствие"), Modifier.size(20.dp)) }
+                }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                 listOf(copy.t("+ Car", "+ Машина"), copy.t("+ Post", "+ Столб"), copy.t("+ Wall", "+ Стена")).forEachIndexed { kind,label ->
@@ -118,22 +125,20 @@ import kotlin.math.*
                     }
                 }, enabled = problem == null && !planning, modifier = Modifier.weight(1f).heightIn(min = 52.dp), shape = SmallRounded, contentPadding = PaddingValues(6.dp)) {
                     if (planning) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                    else Text(copy.t("Find a path", "Подобрать манёвр"), fontSize = 12.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                    else ActionLabel(copy.t("Find path", "Найти путь"), copy.t("Plan", "Маршрут"),fontSize=12.sp)
                 }
                 Button(onClick = { writePreference("customDraft", draft.encode()); open(lesson, true) }, enabled = problem == null,
                     modifier = Modifier.weight(1f).heightIn(min = 52.dp), shape = SmallRounded, elevation = ButtonDefaults.elevation(0.dp), contentPadding = PaddingValues(6.dp)) {
-                    Text(copy.t("Rehearse", "Попробовать"), fontSize = 13.sp)
+                    ActionLabel(copy.t("Rehearse", "Попробовать"), copy.t("Manual", "Вручную"),fontSize=13.sp)
                 }
             }
-            Text(copy.t("Saved on this device · approximate geometry", "Схема сохранена здесь · размеры приблизительные"), fontSize = 9.sp, lineHeight = 13.sp, color = Muted, modifier = Modifier.padding(vertical = 3.dp))
         }
     }
     Column(Modifier.fillMaxSize()) {
 
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(copy.t("My parking", "Моя парковка"), fontSize = 23.sp, fontWeight = FontWeight.Bold)
-                Text(copy.t("Rehearse before you start driving.", "Разбери ситуацию до начала движения."), color = Muted, fontSize = 11.sp, lineHeight = 15.sp)
+                Text(copy.t("Parking layout", "Своя схема"), fontSize = 23.sp, fontWeight = FontWeight.Bold)
             }
             TextButton(onClick = { templates = true }) { Text(copy.t("Templates", "Шаблон"), fontSize = 12.sp) }
         }
@@ -145,6 +150,9 @@ import kotlin.math.*
                     mapContent(Modifier.weight(1f).fillMaxHeight())
                     Column(Modifier.width(320.dp).fillMaxHeight().verticalScroll(rememberScrollState())) { toolContent() }
                 }
+            } else if(textScale >= 1.5f) Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                mapContent(Modifier.fillMaxWidth().height(220.dp))
+                toolContent()
             } else Column(Modifier.fillMaxSize()) {
                 mapContent(Modifier.weight(1f).fillMaxWidth())
                 toolContent()
@@ -184,7 +192,16 @@ import kotlin.math.*
 }
 @Composable fun MapButton(label: String, description: String, click: () -> Unit) {
     TextButton(onClick = click, Modifier.size(40.dp).clip(SmallRounded).background(Ink.copy(alpha=.85f)).semantics { contentDescription = description }, contentPadding = PaddingValues(2.dp)) {
-        Text(label, color = Color.White, fontSize = 20.sp)
+        Canvas(Modifier.size(22.dp)) {
+            val stroke=2.dp.toPx()
+            if(label=="+" || label=="−") {
+                drawLine(Color.White,Offset(3.dp.toPx(),center.y),Offset(size.width-3.dp.toPx(),center.y),stroke,StrokeCap.Round)
+                if(label=="+") drawLine(Color.White,Offset(center.x,3.dp.toPx()),Offset(center.x,size.height-3.dp.toPx()),stroke,StrokeCap.Round)
+            } else {
+                drawCircle(Color.White,size.minDimension*.36f,style=Stroke(stroke))
+                drawCircle(Color.White,stroke)
+            }
+        }
     }
 }
 @Composable private fun DimensionsDialog(d: ParkingDraft, selected: Int, copy: Copy, change: (ParkingDraft) -> Unit, close: () -> Unit) {

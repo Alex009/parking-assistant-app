@@ -12,7 +12,8 @@ import kotlin.math.*
 class JourneyDeviceTest {
     @Test fun completeAChapterUsingTheActualMotionModelAndPersistIt() {
         var progress=LearningProgress()
-        repeat(10) { index ->
+        val chapters=(InstrumentationRegistry.getArguments().getString("cityChapters") ?: "1").toInt().coerceIn(1,10)
+        repeat(chapters*10) { index ->
             val level=campaignLesson(index); val s=DriveSession(level,false)
             for(step in level.steps) {
                 s.steering=step.steering; s.direction=if(step.distance<0)-1 else 1
@@ -28,7 +29,7 @@ class JourneyDeviceTest {
             s.tick(.02f) { stars -> progress=progress.record(level,stars,"2026-11-25"); awards++ }
             assertTrue("level $index incomplete",s.complete); assertEquals(1,awards)
         }
-        assertEquals(1,progress.chapter); assertEquals(10,progress.routeCompleted)
+        assertEquals(chapters,progress.chapter); assertEquals(chapters*10,progress.routeCompleted)
         val prefs=InstrumentationRegistry.getInstrumentation().targetContext.getSharedPreferences("parking_coach",Context.MODE_PRIVATE)
         assertTrue(prefs.edit().putString("progress",progress.encode()).commit())
         val loaded=LearningProgress.decode(prefs.getString("progress",null))

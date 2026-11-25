@@ -1,0 +1,112 @@
+[
+  {
+    "source": "store/raw/city-themes/00.png",
+    "crop": [
+      52,
+      900,
+      976,
+      800
+    ],
+    "district": 0,
+    "theme": "Старый город"
+  },
+  {
+    "source": "store/raw/city-themes/01.png",
+    "crop": [
+      52,
+      900,
+      976,
+      800
+    ],
+    "district": 1,
+    "theme": "Вдоль реки"
+  },
+  {
+    "source": "store/raw/city-themes/02.png",
+    "crop": [
+      52,
+      900,
+      976,
+      800
+    ],
+    "district": 2,
+    "theme": "Зелёные пригороды"
+  },
+  {
+    "source": "store/raw/city-themes/03.png",
+    "crop": [
+      52,
+      900,
+      976,
+      800
+    ],
+    "district": 3,
+    "theme": "Торговый квартал"
+  },
+  {
+    "source": "store/raw/city-themes/04.png",
+    "crop": [
+      52,
+      900,
+      976,
+      800
+    ],
+    "district": 4,
+    "theme": "У морского порта"
+  },
+  {
+    "source": "store/raw/city-themes/05.png",
+    "crop": [
+      52,
+      900,
+      976,
+      800
+    ],
+    "district": 5,
+    "theme": "Огни большого города"
+  },
+  {
+    "source": "store/raw/city-themes/06.png",
+    "crop": [
+      52,
+      900,
+      976,
+      800
+    ],
+    "district": 6,
+    "theme": "Университетский район"
+  },
+  {
+    "source": "store/raw/city-themes/07.png",
+    "crop": [
+      52,
+      900,
+      976,
+      800
+    ],
+    "district": 7,
+    "theme": "Горный городок"
+  },
+  {
+    "source": "store/raw/city-themes/08.png",
+    "crop": [
+      52,
+      900,
+      976,
+      800
+    ],
+    "district": 8,
+    "theme": "Район мастерских"
+  },
+  {
+    "source": "store/raw/city-themes/09.png",
+    "crop": [
+      52,
+      900,
+      976,
+      800
+    ],
+    "district": 9,
+    "theme": "Осенние бульвары"
+  }
+]

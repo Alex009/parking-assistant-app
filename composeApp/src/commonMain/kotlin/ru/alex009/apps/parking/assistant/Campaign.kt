@@ -11,14 +11,8 @@ private class LevelRandom(seed: Int) {
     fun pick(count: Int) = (unit() * count).toInt().coerceAtMost(count - 1)
 }
 fun campaignIndex(id: String): Int? = id.removePrefix("route1-").takeIf { id.startsWith("route1-") }?.toIntOrNull()?.takeIf { it >= 0 }
-fun chapterName(index: Int, copy: Copy): String = when (index % 6) {
-    0 -> copy.t("The quiet courtyard", "Тихий двор")
-    1 -> copy.t("A stop at the shops", "У магазина")
-    2 -> copy.t("Around the block", "Вокруг квартала")
-    3 -> copy.t("City corners", "Городские повороты")
-    4 -> copy.t("Room to be precise", "Точная работа")
-    else -> copy.t("A new neighborhood", "Новый район")
-}
+fun chapterName(index: Int, copy: Copy) = cityTheme(index).title(copy)
+
 fun campaignTitle(index: Int, copy: Copy) = copy.t("Block ${index + 1}", "Квартал ${index + 1}")
 
 /** Construct a valid maneuver first, then place obstacles outside its swept body.

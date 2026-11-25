@@ -19,7 +19,7 @@ try:
    cmd+=['--es','lesson','route1-1'] if screen=='driving' else ['--es','page','custom']
    adb(*cmd);time.sleep(.3);adb('shell','uiautomator','dump','/sdcard/layout.xml')
    root=ET.fromstring(adb('shell','cat','/sdcard/layout.xml'))
-   for label in (['ГАЗ','СТОП','Выпрямить руль'] if screen=='driving' else ['Попробовать','Размеры','Моё авто']):
+   for label in (['ГАЗ','СТОП','Выпрямить руль'] if screen=='driving' else ['Попробовать','Размеры','Авто']):
     a,b,c,d=node(root,label);assert 0<=a<c<=w and 0<=b<d<=h,(name,screen,label,(a,b,c,d))
    label='Схема парковки. Твоя машина мятного цвета. Поставь её целиком в зелёную зону.' if screen=='driving' else 'Редактор парковки. Выбирай объекты на схеме или кнопками ниже.'
    a,b,c,d=node(root,label);assert d-b>=300,(name,screen,'map too short',d-b)

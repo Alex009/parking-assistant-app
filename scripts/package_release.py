@@ -29,7 +29,10 @@ with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED)as z:
  raw={x['source']for x in json.loads((R/'store/asset-manifest.json').read_text())}
  raw.update(f'store/raw/{locale}/map-bounds.json'for locale in('en-US','ru-RU'))
  raw.add('store/raw/demo.mp4')
+ gallery=R/'store/city-gallery-sources.json'
+ if gallery.exists():raw.update(x['source']for x in json.loads(gallery.read_text()))
  raw.update(str(p.relative_to(R))for p in(R/'store/raw/layout-checks').glob('*.png'))
+ raw.update(str(p.relative_to(R))for p in(R/'store/raw/text-fit').glob('*.png'))
  for path in sorted(raw):z.write(R/path,path)
 with zipfile.ZipFile(archive)as z:
  assert z.testzip()is None

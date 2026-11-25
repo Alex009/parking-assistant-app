@@ -1,12 +1,12 @@
-# Release 0.3.0 (versionCode 6)
+# Release 0.4.0 (versionCode 7)
 
 ## Prepared outputs
 
 The Android application ID is unchanged. The app is entirely free and has no ads, purchases, remote telemetry or account requirements. Android minSdk is 24; compile/target SDK is 36. The existing upload keystore in the repository is unchanged.
 
-`release/parking-coach-0.3.0-review.apk` is a development-signed APK for a separate test device or emulator. It cannot update an installed production-signed copy; do not uninstall a real user's app just to test it.
+`release/parking-coach-0.4.0-review.apk` is a development-signed APK for a separate test device or emulator. It cannot update an installed production-signed copy; do not uninstall a real user's app just to test it.
 
-`release/parking-coach-0.3.0-unsigned.aab` is the release bundle. Signing was deliberately not fabricated: the existing key's credentials were not provided. An unsigned bundle cannot be uploaded to Google Play.
+`release/parking-coach-0.4.0-unsigned.aab` is the release bundle. Signing was deliberately not fabricated: the existing key's credentials were not provided. An unsigned bundle cannot be uploaded to Google Play.
 
 ## Sign with the existing upload key
 
@@ -25,7 +25,7 @@ Then run:
 
 With all three credentials present, the build uses the `upload` signing configuration. Verify the resulting bundle's signature with `jarsigner -verify`. Match its certificate to the upload certificate in Play Console. Do not create a replacement key merely to make the build sign.
 
-Before submission, check the highest versionCode already used in Play Console; 6 was chosen from this repository's previous value of 5. If Console already has versionCode 6 or higher, raise the project value and rebuild.
+Before submission, check the highest versionCode already used in Play Console; 7 was chosen from this repository's previous value of 6. If Console already has versionCode 7 or higher, raise the project value and rebuild.
 
 ## Google Play content
 
@@ -35,10 +35,10 @@ The two silent 1280×720 promo files are ready for a separately authorized YouTu
 
 The privacy policy source is `store/privacy-policy.html`. Host it at a public HTTPS URL under your control and use that URL in Console, or reconcile it with the existing policy destination. Local file paths are not valid public policy URLs. Its statements describe this implementation: no app-collected/shared data, local progress and personal-layout preferences, no ads, no account, no camera/location/microphone access. System backups and user-initiated support emails are described separately. Recheck Console declarations if SDKs or data practices change.
 
-The listing now describes the ten-stop procedural journey, local layout editor with bounded route search, and visible multi-turn wheel/pedals. The app's application ID and installed-user update path are preserved. The simulator does not claim to find parking spaces or to replace practical driving instruction.
+The listing describes the generated city with ten visual district themes, a moving car, a persistent city atlas, the ten-stop procedural journey, local layout editor with bounded route search, and visible multi-turn wheel/pedals. The app's application ID and installed-user update path are preserved. The simulator does not claim to find parking spaces or to replace practical driving instruction.
 
 ## Validation evidence
 
-See `docs/verification.md`, `docs/android-smoke-v3.json` and `docs/asset-validation.json`. Review on a physical device and use Play's pre-launch report before promoting a signed release. Population retention improvements are hypotheses until actual post-release measurement; no uplift has been claimed.
+See `docs/verification.md`, `docs/android-smoke-v4.json` and `docs/asset-validation.json`. Review on a physical device and use Play's pre-launch report before promoting a signed release. Population retention improvements are hypotheses until actual post-release measurement; no uplift has been claimed.
 
 This preparation does not publish, commit, push or contact users/instructors automatically.
