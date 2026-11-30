@@ -2,6 +2,8 @@
 
 Free, offline parking education built with Kotlin Multiplatform and Compose for Android and iOS. Application ID remains `dev.icerock.parking.assistant`.
 
+Android 6.0 and newer (API 23), including Android 6.0.1, are supported.
+
 Version **0.4.0 (7)** turns the journey into a procedurally drawn city with ten visual district themes, a moving car and a revisitable city atlas. It includes ten-stop chapters, checkpoint celebrations, stars/XP, a personal parking-layout editor with bounded route search, and a visible multi-turn steering wheel with R/D gears and pedals. Six basic lessons, rewind and daily practice remain available. English and Russian are included. No ads, accounts, purchases or remote analytics.
 
 ## Build

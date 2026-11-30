@@ -2,7 +2,7 @@
 
 ## Prepared outputs
 
-The Android application ID is unchanged. The app is entirely free and has no ads, purchases, remote telemetry or account requirements. Android minSdk is 24; compile/target SDK is 36. The existing upload keystore in the repository is unchanged.
+The Android application ID is unchanged. The app is entirely free and has no ads, purchases, remote telemetry or account requirements. Android minSdk is 23 (Android 6.0/6.0.1); compile/target SDK is 36. The existing upload keystore in the repository is unchanged.
 
 `release/parking-coach-0.4.0-review.apk` is a development-signed APK for a separate test device or emulator. It cannot update an installed production-signed copy; do not uninstall a real user's app just to test it.
 

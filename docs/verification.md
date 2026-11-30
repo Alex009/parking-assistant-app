@@ -1,5 +1,17 @@
 # Verification — Parking Coach 0.4.0, 25 November 2026
 
+## Android 6 compatibility update — 30 November 2026
+
+The current minimum Android SDK is 23, covering Android 6.0 and 6.0.1. Compile/target SDK remains 36; dependency versions are unchanged. The evidence below this section records the earlier API 24 build and UI checks.
+
+```sh
+./scripts/build.sh :composeApp:testDebugUnitTest :composeApp:lintDebug :composeApp:assembleDebug :composeApp:bundleRelease --offline
+```
+
+This command passes: all 23 unit tests pass, debug lint reports 0 errors (5 warnings), and the debug APK and unsigned release AAB build successfully. Manifest merging succeeds without minimum-SDK overrides. `aapt dump badging` confirms `sdkVersion:'23'` and `targetSdkVersion:'36'` in the rebuilt APK at `composeApp/build/outputs/apk/debug/composeApp-debug.apk`. The rebuilt bundle is at `composeApp/build/outputs/bundle/release/composeApp-release.aab`.
+
+Android 6.0/6.0.1 runtime testing has not been performed; no API 23 emulator image is installed locally. Earlier API 35 UI evidence does not establish API 23 runtime behavior. Existing packaged archives in `release/` must be regenerated before distribution.
+
 ## Build
 
 JDK 17, Gradle 8.13, Android Gradle Plugin 8.10.1. Android minSdk 24, compile/target API 36. Kotlin 2.1.21 and Compose 1.7.3 remain pinned. Version name 0.4.0, versionCode 7. The existing application ID is unchanged.
