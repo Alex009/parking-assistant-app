@@ -35,7 +35,7 @@ data class CityLandmark(val bounds: CityRect, val kind: Int)
 data class CityDistrict(val chapter: Int, val theme: CityTheme, val stops: List<CityStop>,
     val buildings: List<CityBuilding>, val trees: List<CityTree>, val landmarks: List<CityLandmark>,
     val crossStreets: List<Float>, val waterPhase: Float, val streetCars: List<CityPoint>) {
-    val roadPoints get() = listOf(CityPoint(180f, 0f)) + stops.map { it.road } + CityPoint(180f, CITY_HEIGHT)
+    val roadPoints: List<CityPoint> = listOf(CityPoint(180f, 0f)) + stops.map { it.road } + CityPoint(180f, CITY_HEIGHT)
     fun roadPosition(progress: Float): CityPoint {
         val p = roadPoints; val value = progress.coerceIn(0f, p.lastIndex.toFloat())
         val segment = floor(value).toInt().coerceAtMost(p.lastIndex - 1)

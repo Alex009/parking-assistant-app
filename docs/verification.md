@@ -1,5 +1,31 @@
 # Verification — Parking Coach 0.4.0, 25 November 2026
 
+## Home performance on LG K200 — 1 December 2026
+
+Measured on a physical LG K200 running Android 6.0.1, 720×1280 px at 320 dpi, with the screen awake and the existing saved progress. Initial logcat showed `Choreographer: Skipped 62 frames!`; gfxinfo identified slow UI work and slow draw-command submission. The city constructed ten complete parking scenes just to obtain accessible stop names, rebuilt road-point lists during drawing, and rendered the static illustration together with the animated car.
+
+The final change keeps the illustration vector-based. Car animation state is read only during drawing, independently of the static scenery and stop composition. Android retains the static vector commands and caches both the scenery and the complete map in graphics layers, including the expensive rounded controls and gradient. There is no manually generated Bitmap or replacement raster asset. The renderer's temporary textures use the current layout resolution and are invalidated when size or content changes. Oversized maps fall back to ordinary vector rendering; each cached layer is limited to two megapixels and 4096 px per dimension. Atlas previews now draw only their visible 176 dp height. Stop names use the same seed prefix as full lessons without constructing routes or collision geometry; full scenes are created when opened.
+
+Three runs per variant used the same four alternating 500 ms swipes after a process launch and a two-second settling period. Gfxinfo was reset before the swipes. The following are medians of the three run summaries; jank uses Android's 16.7 ms frame budget. Raw run summaries are in [home-performance.json](home-performance.json).
+
+| Variant | P95 frame time | Janky frames |
+| --- | ---: | ---: |
+| Original installed debug APK | 117 ms | 72.00% |
+| Deferred animation reads and retained vector commands only | 117 ms | 68.18% |
+| Manual bitmap cache, tested and removed | 44 ms | 75.69% |
+| GPU cache of scenery only | 44 ms | 77.93% |
+| Final GPU cache of scenery and complete map | 24 ms | 26.44% |
+
+Retaining vector commands alone did not fix this device's rendering cost, which supports caching their rendered output as well. The complete map cache reduces median P95 by about 4.9× and substantially reduces jank. These debug-build measurements still contain frames over budget and do not establish a constant 60 FPS or results on other devices. Median process-launch time was essentially unchanged: 1520 → 1494 ms. On this device the two retained GPU layers occupy 10 MiB in total; final process PSS was about 56 MiB.
+
+Reproduce after installing each comparison build, keeping the phone awake and unlocked:
+
+```sh
+python3 scripts/profile_home.py --serial DEVICE_SERIAL --output .local/performance/comparison --runs 3
+```
+
+Android unit tests (23 tests, including English/Russian map-name parity for 1000 campaign scenes), debug lint (0 errors, 5 existing warnings), debug APK/test APK assembly, and shared iOS Simulator ARM64 compilation pass. `TextFitDeviceTest` passes on this Android 6.0.1 device in both Russian and English. Actual UI taps open the atlas, return to its district, open stop 2's matching lesson and return home. The current stop remains a 112×112 px (56×56 dp) target. Saved preferences compare equal to the snapshot taken before installing the changes. The final debug APK is installed on the phone.
+
 ## Android 6 compatibility update — 30 November 2026
 
 The current minimum Android SDK is 23, covering Android 6.0 and 6.0.1. Compile/target SDK remains 36; dependency versions are unchanged. The evidence below this section records the earlier API 24 build and UI checks.

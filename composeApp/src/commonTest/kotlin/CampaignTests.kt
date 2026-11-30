@@ -7,6 +7,8 @@ class CampaignTests {
         val signatures = mutableSetOf<String>()
         repeat(1000) { index ->
             val l = campaignLesson(index)
+            assertEquals(l.en, campaignLessonTitle(index, Copy("en")), "English map title $index")
+            assertEquals(l.ru, campaignLessonTitle(index, Copy("ru")), "Russian map title $index")
             l.route.forEachIndexed { i, p ->
                 assertFalse(l.contact(p.pose), "level $index contact at $i")
                 assertTrue(l.inBounds(p.pose), "level $index out of bounds at $i")

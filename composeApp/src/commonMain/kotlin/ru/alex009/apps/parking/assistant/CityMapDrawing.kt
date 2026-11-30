@@ -1,8 +1,12 @@
 package ru.alex009.apps.parking.assistant
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.*
@@ -29,11 +33,34 @@ private fun palette(theme: CityTheme): CityPalette {
     }
 }
 
+internal fun Modifier.cachedCityLayer(): Modifier = graphicsLayer {
+    // Bound the cache area on large screens. Oversized maps keep vector
+    // rendering rather than requesting textures beyond older GPUs' limits.
+    compositingStrategy = if (size.width <= 4096f && size.height <= 4096f && size.width * size.height <= 2_097_152f)
+        CompositingStrategy.Offscreen else CompositingStrategy.Auto
+}
+
 /** Same seeded illustration is used at full size and in the user's city atlas. */
-@Composable fun CityScenery(district: CityDistrict, modifier: Modifier = Modifier, scores: List<Int> = emptyList(), carProgress: Float? = null) {
-    Canvas(modifier) {
-        val factor = size.width / CITY_WIDTH
-        clipRect { scale(factor, factor, Offset.Zero) { drawCity(district, scores, carProgress) } }
+@Composable fun CityScenery(district: CityDistrict, modifier: Modifier = Modifier, scores: List<Int> = emptyList(), carProgress: () -> Float? = { null }) {
+    val scenery = remember(district, scores) {
+        // Retain the vector commands and let the renderer cache this static layer.
+        // Replaying all paths still overloads older GPUs even without recomposition.
+        // Size/district/score changes redraw the vectors at the current resolution.
+        Modifier.cachedCityLayer().drawBehind {
+            val factor = size.width / CITY_WIDTH
+            clipRect { scale(factor, factor, Offset.Zero) { drawCity(district, scores) } }
+        }
+    }
+    Box(modifier) {
+        Spacer(Modifier.matchParentSize().then(scenery))
+        Canvas(Modifier.matchParentSize()) {
+            // Read animation state only in drawing, independently of the city and
+            // the accessible stop buttons.
+            carProgress()?.let { value ->
+                val factor = size.width / CITY_WIDTH
+                clipRect { scale(factor, factor, Offset.Zero) { drawJourneyCar(district, value) } }
+            }
+        }
     }
 }
 private fun CityPoint.offset() = Offset(x,y)
@@ -45,7 +72,7 @@ private fun roadPath(points: List<CityPoint>) = Path().apply {
     moveTo(points[0].x,points[0].y)
     points.zipWithNext().forEach { (a,b) -> val mid=(a.y+b.y)/2; cubicTo(a.x,mid,b.x,mid,b.x,b.y) }
 }
-private fun DrawScope.drawCity(d: CityDistrict, scores: List<Int>, carProgress: Float?) {
+private fun DrawScope.drawCity(d: CityDistrict, scores: List<Int>) {
     val p=palette(d.theme)
     rect(p.ground,0f,0f,CITY_WIDTH,CITY_HEIGHT)
     // Pocket gardens and paving give even quiet parts of town a sense of scale.
@@ -109,13 +136,13 @@ private fun DrawScope.drawCity(d: CityDistrict, scores: List<Int>, carProgress: 
     d.streetCars.forEachIndexed { index,point ->
         car(point.offset(), if(index%3==0) c(0xFFE7B565) else if(index%3==1) c(0xFFF3EEDC) else c(0xFF7FAEB3), 90f, .46f)
     }
-    if(carProgress!=null) {
-        val position=d.roadPosition(carProgress)
-        val before=d.roadPosition(carProgress-.02f); val after=d.roadPosition(carProgress+.02f)
-        val angle=atan2(after.x-before.x,after.y-before.y)*180f/PI.toFloat()
-        drawCircle(BrightMint.copy(alpha=.18f),25f,position.offset())
-        car(position.offset(),BrightMint,-angle,1f)
-    }
+}
+private fun DrawScope.drawJourneyCar(d: CityDistrict, progress: Float) {
+    val position=d.roadPosition(progress)
+    val before=d.roadPosition(progress-.02f); val after=d.roadPosition(progress+.02f)
+    val angle=atan2(after.x-before.x,after.y-before.y)*180f/PI.toFloat()
+    drawCircle(BrightMint.copy(alpha=.18f),25f,position.offset())
+    car(position.offset(),BrightMint,-angle,1f)
 }
 private fun DrawScope.boat(x: Float,y: Float,p:CityPalette) {
     drawOval(Color.Black.copy(alpha=.08f),Offset(x-5,y-10),Size(14f,25f))

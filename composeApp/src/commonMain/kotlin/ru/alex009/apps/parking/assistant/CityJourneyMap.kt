@@ -27,23 +27,26 @@ import androidx.compose.ui.window.*
     val starting=if(current && last==p.nextRoute-1 && last/10==district.chapter) target-1 else if(current && p.nextRoute%10==0) 0f else target
     var arrived by remember(district.chapter,p.nextRoute) { mutableStateOf(false) }
     LaunchedEffect(district.chapter,p.nextRoute,p.celebratedChapter) { if(!current || p.celebratedChapter>=p.chapter) arrived=true }
-    val position by animateFloatAsState(if(arrived) target else starting, tween(1300,easing=FastOutSlowInEasing), label="city-car")
-    BoxWithConstraints(modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Color(0xFFE6E3CE))) {
+    val position = animateFloatAsState(if(arrived) target else starting, tween(1300,easing=FastOutSlowInEasing), label="city-car")
+    // Cache the complete map while scrolling, including the rounded stop controls
+    // and gradient. The car can still invalidate drawing without recomposition.
+    BoxWithConstraints(modifier.fillMaxWidth().cachedCityLayer()
+        .clip(RoundedCornerShape(24.dp)).background(Color(0xFFE6E3CE))) {
         val stopSize=(56f+16f*(LocalDensity.current.fontScale-1f).coerceIn(0f,1f)).dp
         val half=stopSize.value/2
         val factor=maxWidth.value/CITY_WIDTH
         val worldHeight=maxWidth*(CITY_HEIGHT/CITY_WIDTH)
-        CityScenery(district,Modifier.fillMaxWidth().height(worldHeight),scores,if(current) position else null)
+        CityScenery(district,Modifier.fillMaxWidth().height(worldHeight),scores,carProgress={ if(current) position.value else null })
         district.stops.forEach { stop ->
             val stars=scores[stop.slot]; val next=current && stop.slot==p.nextRoute%10
             val levelIndex=district.chapter*10+stop.slot
-            val lesson=remember(levelIndex) { campaignLesson(levelIndex) }
-            val description=copy.t("Stop ${stop.slot+1}. ${copy.title(lesson)}. $stars of 3 stars",
-                "Остановка ${stop.slot+1}. ${copy.title(lesson)}. Звёзд: $stars из 3")
+            val title=remember(levelIndex,copy.language) { campaignLessonTitle(levelIndex,copy) }
+            val description=copy.t("Stop ${stop.slot+1}. $title. $stars of 3 stars",
+                "Остановка ${stop.slot+1}. $title. Звёзд: $stars из 3")
             Column(Modifier.offset(x=(stop.parking.x*factor-half).dp,y=(stop.parking.y*factor-half).dp)
                 .size(stopSize).clip(CircleShape).background(if(stars>0) Mint else if(next) Ink else Color(0xFFFFFCF3))
                 .border(if(next) 3.dp else 1.dp,if(next) Gold else Color.White.copy(alpha=.8f),CircleShape)
-                .clickable(role=Role.Button) { open(lesson,district.chapter==0) }
+                .clickable(role=Role.Button) { open(campaignLesson(levelIndex),district.chapter==0) }
                 .semantics(mergeDescendants=true) { contentDescription=description },
                 horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center) {
                 Text(if(stars>0) "✓" else "${stop.slot+1}", color=if(stars>0||next) Color.White else Ink,
@@ -79,7 +82,7 @@ import androidx.compose.ui.window.*
                         Column(Modifier.clip(SmallRounded).background(Color.White).clickable(role=Role.Button) { select(chapter) }
                             .semantics(mergeDescendants=true) { contentDescription="${campaignTitle(chapter,copy)}. ${district.theme.title(copy)}" }) {
                             Box(Modifier.fillMaxWidth().height(176.dp).clip(SmallRounded)) {
-                                CityScenery(district,Modifier.fillMaxWidth().height(500.dp))
+                                CityScenery(district,Modifier.fillMaxWidth().height(176.dp))
                                 Text(if(complete) "✓  10 / 10" else copy.t("YOU ARE HERE", "ТЫ ЗДЕСЬ"),color=Color.White,fontSize=9.sp,fontWeight=FontWeight.Bold,
                                     modifier=Modifier.align(Alignment.BottomStart).padding(8.dp).clip(RoundedCornerShape(8.dp)).background(Ink).padding(7.dp))
                             }

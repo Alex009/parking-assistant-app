@@ -15,15 +15,37 @@ fun chapterName(index: Int, copy: Copy) = cityTheme(index).title(copy)
 
 fun campaignTitle(index: Int, copy: Copy) = copy.t("Block ${index + 1}", "Квартал ${index + 1}")
 
-/** Construct a valid maneuver first, then place obstacles outside its swept body.
- * The versioned seed is stable. No catalog limit, network, retries or random unsolvable layouts. */
-fun campaignLesson(index: Int): Lesson {
-    require(index >= 0)
+// Consume the same seed prefix for both the map label and the full driving scene.
+// Reading a stop's name must not build routes, footprints or collision geometry.
+private class CampaignSeed(index: Int) {
+    init { require(index >= 0) }
     val random = LevelRandom(index * 1664525 + 1013904223)
-    val difficulty = min(index / 120f, 1f)
     val vehicle = if (index < 10) trainingCar else listOf(
         trainingCar, Vehicle(1.74f, 4.05f, 2.45f, .72f), Vehicle(1.94f, 4.78f, 2.8f, .88f))[random.pick(3)]
     val kind = if (index == 0) 0 else if (index < 6) index else 1 + random.pick(6)
+}
+private fun campaignNames(kind: Int): Pair<String, String> = when (kind) {
+    0 -> "The first small win" to "Первая маленькая победа"
+    1 -> "Along the curb" to "Вдоль бордюра"
+    2 -> "Reverse between cars" to "Задним ходом между машинами"
+    3 -> "Enter nose first" to "Заехать передом"
+    4 -> "A little more precision" to "Чуть больше точности"
+    5 -> "Find your way out" to "Выбраться с парковки"
+    else -> "An angled parking bay" to "Парковка под углом"
+}
+fun campaignLessonTitle(index: Int, copy: Copy): String {
+    val names = campaignNames(CampaignSeed(index).kind)
+    return copy.t(names.first, names.second)
+}
+
+/** Construct a valid maneuver first, then place obstacles outside its swept body.
+ * The versioned seed is stable. No catalog limit, network, retries or random unsolvable layouts. */
+fun campaignLesson(index: Int): Lesson {
+    val seed = CampaignSeed(index)
+    val random = seed.random
+    val difficulty = min(index / 120f, 1f)
+    val vehicle = seed.vehicle
+    val kind = seed.kind
     val steering = if (index < 10) 1f else random.between(.83f, 1f)
     val radius = vehicle.wheelbase / tan(radians(vehicle.maxRoadWheelAngle) * steering)
     val turn = radians(random.between(38f, 49f))
@@ -83,15 +105,7 @@ fun campaignLesson(index: Int): Lesson {
             addSafe(Barrier(p.x - random.between(1f, 2f), p.y + random.between(-1f, 1f), .4f, .4f), -.17f, 0f)
         }
     }
-    val names = when (kind) {
-        0 -> "The first small win" to "Первая маленькая победа"
-        1 -> "Along the curb" to "Вдоль бордюра"
-        2 -> "Reverse between cars" to "Задним ходом между машинами"
-        3 -> "Enter nose first" to "Заехать передом"
-        4 -> "A little more precision" to "Чуть больше точности"
-        5 -> "Find your way out" to "Выбраться с парковки"
-        else -> "An angled parking bay" to "Парковка под углом"
-    }
+    val names = campaignNames(kind)
     var lesson = base.copy(barriers = obstacles, en = names.first, ru = names.second,
         detailEn = "A new layout. Watch the corners and take your time.", detailRu = "Новая расстановка. Следи за углами и не спеши.")
     if (kind == 5) lesson = lesson.copy(initial = end, goal = ParkingGoal(start, vehicle.width + 1f, vehicle.length + 1.7f, vehicle),
