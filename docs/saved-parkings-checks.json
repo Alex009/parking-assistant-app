@@ -1,0 +1,198 @@
+{
+  "interactionFlowPassed": true,
+  "processRestartPassed": true,
+  "layouts": [
+    {
+      "configuration": "small",
+      "fontScale": 1,
+      "language": "ru",
+      "page": "custom",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/small-ru-custom.png"
+    },
+    {
+      "configuration": "small",
+      "fontScale": 1,
+      "language": "ru",
+      "page": "parking-library",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/small-ru-parking-library.png"
+    },
+    {
+      "configuration": "small",
+      "fontScale": 1,
+      "language": "ru",
+      "page": "parking-save",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/small-ru-parking-save.png"
+    },
+    {
+      "configuration": "small",
+      "fontScale": 1,
+      "language": "en",
+      "page": "custom",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/small-en-custom.png"
+    },
+    {
+      "configuration": "small",
+      "fontScale": 1,
+      "language": "en",
+      "page": "parking-library",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/small-en-parking-library.png"
+    },
+    {
+      "configuration": "small",
+      "fontScale": 1,
+      "language": "en",
+      "page": "parking-save",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/small-en-parking-save.png"
+    },
+    {
+      "configuration": "landscape",
+      "fontScale": 1.3,
+      "language": "ru",
+      "page": "custom",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/landscape-ru-custom.png"
+    },
+    {
+      "configuration": "landscape",
+      "fontScale": 1.3,
+      "language": "ru",
+      "page": "parking-library",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/landscape-ru-parking-library.png"
+    },
+    {
+      "configuration": "landscape",
+      "fontScale": 1.3,
+      "language": "ru",
+      "page": "parking-save",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/landscape-ru-parking-save.png"
+    },
+    {
+      "configuration": "landscape",
+      "fontScale": 1.3,
+      "language": "en",
+      "page": "custom",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/landscape-en-custom.png"
+    },
+    {
+      "configuration": "landscape",
+      "fontScale": 1.3,
+      "language": "en",
+      "page": "parking-library",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/landscape-en-parking-library.png"
+    },
+    {
+      "configuration": "landscape",
+      "fontScale": 1.3,
+      "language": "en",
+      "page": "parking-save",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/landscape-en-parking-save.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "ru",
+      "page": "custom",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/large-font-ru-custom.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "ru",
+      "page": "parking-library",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/large-font-ru-parking-library.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "ru",
+      "page": "parking-save",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/large-font-ru-parking-save.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "ru",
+      "page": "parking-library-empty",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/large-font-ru-parking-library-empty.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "ru",
+      "page": "parking-unsaved",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/large-font-ru-parking-unsaved.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "ru",
+      "page": "parking-delete",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/large-font-ru-parking-delete.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "en",
+      "page": "custom",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/large-font-en-custom.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "en",
+      "page": "parking-library",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/large-font-en-parking-library.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "en",
+      "page": "parking-save",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/large-font-en-parking-save.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "en",
+      "page": "parking-library-empty",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/large-font-en-parking-library-empty.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "en",
+      "page": "parking-unsaved",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/large-font-en-parking-unsaved.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "en",
+      "page": "parking-delete",
+      "passed": true,
+      "screenshot": "store/raw/saved-parkings/large-font-en-parking-delete.png"
+    }
+  ]
+}

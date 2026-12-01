@@ -18,29 +18,58 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
 import kotlinx.coroutines.*
 import kotlin.math.*
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable fun SituationEditor(copy: Copy, open: (Lesson, Boolean) -> Unit) {
+    var library by remember { mutableStateOf(ParkingLibrary.decode(readPreference("customLibrary"))) }
     var draft by remember { mutableStateOf(ParkingDraft.decode(readPreference("customDraft")) ?: ParkingDraft.preset(0)) }
-    val lesson = remember(draft) { draft.lesson() }
-    val frame = remember { lesson }
+    var savedId by remember { mutableStateOf(readPreference("customDraftId")?.toLongOrNull()?.takeIf { id -> library.entries.any { it.id == id } }) }
+    val saved = library.entries.firstOrNull { it.id == savedId }
+    val freshDraft = remember { ParkingDraft.preset(0) }
+    val unsavedChanges = if (saved != null) saved.draft != draft else draft != freshDraft
+    val lesson = remember(draft, saved) { saved?.copy(draft = draft)?.lesson() ?: draft.lesson() }
+    var frame by remember { mutableStateOf(lesson) }
     val canvasLesson = lesson.copy(minX=frame.minX, minY=frame.minY, maxX=frame.maxX, maxY=frame.maxY)
     var camera by remember { mutableStateOf(MapCamera.fit(lesson)) }
     var selected by remember { mutableStateOf(-1) }
     var rotation by remember { mutableStateOf(false) }
     var dimensions by remember { mutableStateOf(false) }; var templates by remember { mutableStateOf(false) }
     var planning by remember { mutableStateOf(false) }; var message by remember { mutableStateOf<String?>(null) }
+    var showSaved by remember { mutableStateOf(false) }; var saving by remember { mutableStateOf(false) }
+    var deleteId by remember { mutableStateOf<Long?>(null) }
+    var pendingAction by remember { mutableStateOf<(() -> Unit)?>(null) }
     var job by remember { mutableStateOf<Job?>(null) }; val scope = rememberCoroutineScope()
     var mapSize by remember { mutableStateOf(IntSize(1, 1)) }
     val current by rememberUpdatedState(draft)
     val currentCamera by rememberUpdatedState(camera)
     val currentLesson by rememberUpdatedState(canvasLesson)
-    DisposableEffect(Unit) { onDispose { writePreference("customDraft", current.encode()) } }
+    fun persistWorking() {
+        writePreference("customDraft", draft.encode())
+        writePreference("customDraftId", savedId?.toString().orEmpty())
+    }
+    DisposableEffect(Unit) { onDispose { persistWorking() } }
     fun update(d: ParkingDraft) { job?.cancel(); planning = false; message = null; draft = d }
-    LaunchedEffect(draft) { delay(350); writePreference("customDraft", draft.encode()) }
+    LaunchedEffect(draft, savedId) { delay(350); persistWorking() }
+    fun replaceWorking(d: ParkingDraft, id: Long?) {
+        update(d); savedId = id; selected = -1
+        frame = d.lesson(); camera = MapCamera.fit(frame)
+        persistWorking()
+    }
+    fun requestReplacement(action: () -> Unit) {
+        showSaved = false; templates = false
+        if (unsavedChanges) pendingAction = action else action()
+    }
+    fun openSaved(id: Long, practice: Boolean) {
+        // Resolve after an optional save so opening the same layout never restores an old snapshot.
+        library.entries.firstOrNull { it.id == id }?.let { entry ->
+            replaceWorking(entry.draft, entry.id)
+            if (practice) open(entry.lesson(), true)
+        }
+    }
     val problem = remember(draft) { draft.problem() }
     val problemCopy = when (problem) {
         "start-contact" -> copy.t("Your car overlaps an obstacle. Move either one.", "Твоя машина пересекает препятствие. Раздвинь объекты.")
@@ -113,12 +142,12 @@ import kotlin.math.*
             if (note != null) Text(note, color = if (problemCopy != null) Color(0xFF9A4628) else Muted, fontSize = 11.sp, lineHeight = 15.sp, modifier = Modifier.padding(bottom = 4.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = {
-                    val snapshot = draft; planning = true; message = null
+                    val snapshot = draft; val snapshotLesson = lesson; planning = true; message = null
                     job = scope.launch {
                         try {
                             val result = withContext(Dispatchers.Default) { planParking(snapshot) }
                             if (draft == snapshot) when(result) {
-                                is PlanResult.Found -> { writePreference("customDraft", draft.encode()); open(snapshot.lesson(result.steps), true) }
+                                is PlanResult.Found -> { persistWorking(); open(snapshot.lesson(result.steps).copy(id = snapshotLesson.id, en = snapshotLesson.en, ru = snapshotLesson.ru), true) }
                                 is PlanResult.NotFound -> message = copy.t("No path found in this search. Try adjusting the layout, or rehearse manually.", "За это время путь не найден. Уточни схему или попробуй манёвр сам.")
                             }
                         } finally { if (draft == snapshot) planning = false }
@@ -127,7 +156,7 @@ import kotlin.math.*
                     if (planning) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
                     else ActionLabel(copy.t("Find path", "Найти путь"), copy.t("Plan", "Маршрут"),fontSize=12.sp)
                 }
-                Button(onClick = { writePreference("customDraft", draft.encode()); open(lesson, true) }, enabled = problem == null,
+                Button(onClick = { persistWorking(); open(lesson, true) }, enabled = problem == null,
                     modifier = Modifier.weight(1f).heightIn(min = 52.dp), shape = SmallRounded, elevation = ButtonDefaults.elevation(0.dp), contentPadding = PaddingValues(6.dp)) {
                     ActionLabel(copy.t("Rehearse", "Попробовать"), copy.t("Manual", "Вручную"),fontSize=13.sp)
                 }
@@ -135,15 +164,31 @@ import kotlin.math.*
         }
     }
     Column(Modifier.fillMaxSize()) {
-
+        if (textScale >= 1.5f) Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+            Text(copy.t("Parking layout", "Своя схема"), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text(saved?.name ?: copy.t("New parking", "Новая парковка"), fontSize = 11.sp, color = Muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            FlowRow(verticalArrangement = Arrangement.Center, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                IconButton(onClick = { showSaved = true }) { Icon(Icons.Default.List, copy.t("Saved parkings", "Сохранённые парковки"), tint = Mint) }
+                TextButton(onClick = { saving = true }) { Text(copy.t("Save", "Сохранить"), fontSize = 11.sp) }
+                TextButton(onClick = { templates = true }) { Text(copy.t("Templates", "Шаблон"), fontSize = 11.sp) }
+            }
+            Text(copy.t("Drag your car, space or obstacles. One grid square = 1 m.", "Перетаскивай авто, место и препятствия. Клетка = 1 м."), color = Muted, fontSize = 11.sp, lineHeight = 15.sp,
+                modifier = Modifier.padding(vertical = 6.dp))
+        } else {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(copy.t("Parking layout", "Своя схема"), fontSize = 23.sp, fontWeight = FontWeight.Bold)
+                Text(copy.t("Parking layout", "Своя схема"), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Text(saved?.name ?: copy.t("New parking", "Новая парковка"), fontSize = 11.sp, color = Muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
+            IconButton(onClick = { showSaved = true }) { Icon(Icons.Default.List, copy.t("Saved parkings", "Сохранённые парковки"), tint = Mint) }
+            TextButton(onClick = { saving = true }) { Text(copy.t("Save", "Сохранить"), fontSize = 12.sp) }
+        }
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(copy.t("Drag your car, space or obstacles. One grid square = 1 m.", "Перетаскивай авто, место и препятствия. Клетка = 1 м."), color = Muted, fontSize = 11.sp, lineHeight = 15.sp,
+                modifier = Modifier.weight(1f).padding(vertical = 6.dp))
             TextButton(onClick = { templates = true }) { Text(copy.t("Templates", "Шаблон"), fontSize = 12.sp) }
         }
-        Text(copy.t("Drag your car, space or obstacles. One grid square = 1 m.", "Перетаскивай авто, место и препятствия. Клетка = 1 м."), color = Muted, fontSize = 11.sp, lineHeight = 15.sp,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+        }
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             if(maxWidth>maxHeight && maxWidth>520.dp) {
                 Row(Modifier.fillMaxSize()) {
@@ -161,7 +206,7 @@ import kotlin.math.*
     }
     if (templates) AlertDialog(onDismissRequest = { templates = false }, title = { Text(copy.t("Start with a layout", "Начни с расстановки")) },
         text = { Column { listOf(copy.t("Parallel parking", "Параллельная парковка"), copy.t("Reverse into a bay", "Задним ходом в бокс"), copy.t("Forward into a bay", "Передом в бокс")).forEachIndexed { i,text ->
-            TextButton(onClick = { update(ParkingDraft.preset(i)); selected = -1; camera = MapCamera.fit(draft.lesson()); templates = false }, Modifier.fillMaxWidth()) { Text(text) }
+            TextButton(onClick = { requestReplacement { replaceWorking(ParkingDraft.preset(i), null) } }, Modifier.fillMaxWidth()) { Text(text) }
         } } }, confirmButton = { TextButton(onClick = { templates = false }) { Text(copy.t("Keep my layout", "Оставить мою схему")) } })
     if (rotation) {
         val angle=when(selected) {-1->draft.initial.heading;-2->draft.target.heading;else->draft.barriers.getOrNull(selected)?.angle?:0f}
@@ -189,6 +234,34 @@ import kotlin.math.*
             }},confirmButton={TextButton(onClick={rotation=false}){Text(copy.t("Done", "Готово"))}})
     }
     if (dimensions) DimensionsDialog(draft, selected, copy, change = { update(it) }, close = { dimensions = false })
+    if (showSaved) SavedParkingsDialog(library, copy, close = { showSaved = false },
+        create = { requestReplacement { replaceWorking(freshDraft, null) } },
+        edit = { id -> requestReplacement { openSaved(id, false) } },
+        practice = { id -> requestReplacement { openSaved(id, true) } }, delete = { deleteId = it })
+    if (saving) SaveParkingDialog(copy, saved?.name ?: copy.t("Parking ${library.nextId}", "Парковка ${library.nextId}"), saved != null,
+        dismiss = { saving = false; pendingAction = null }) { name, separate ->
+            val updated = library.save(name, draft, if (separate) null else savedId)
+            writePreference("customLibrary", updated.encode()); library = updated; savedId = updated.entries.first().id
+            persistWorking(); saving = false; message = copy.t("Parking saved", "Парковка сохранена")
+            val action = pendingAction; pendingAction = null; action?.invoke()
+        }
+    if (pendingAction != null && !saving) ParkingChoiceDialog(
+        title = copy.t("Save your changes?", "Сохранить изменения?"),
+        message = copy.t("Save this layout so you can return to it later.", "Сохрани эту схему, чтобы вернуться к ней позже."),
+        confirmLabel = copy.t("Save", "Сохранить"), confirm = { saving = true },
+        dismissLabel = copy.t("Cancel", "Отмена"), dismiss = { pendingAction = null },
+        alternateLabel = copy.t("Continue without saving", "Продолжить без сохранения"), alternate = {
+            val action = pendingAction; pendingAction = null; action?.invoke()
+        })
+    library.entries.firstOrNull { it.id == deleteId }?.let { entry ->
+        ParkingChoiceDialog(title = copy.t("Delete parking?", "Удалить парковку?"),
+            message = copy.t("“${entry.name}” will be removed from saved parkings.", "«${entry.name}» исчезнет из сохранённых парковок."),
+            confirmLabel = copy.t("Delete", "Удалить"), confirm = {
+                val updated = library.remove(entry.id); writePreference("customLibrary", updated.encode()); library = updated
+                if (savedId == entry.id) { savedId = null; persistWorking() }
+                deleteId = null
+            }, dismissLabel = copy.t("Cancel", "Отмена"), dismiss = { deleteId = null })
+    }
 }
 @Composable fun MapButton(label: String, description: String, click: () -> Unit) {
     TextButton(onClick = click, Modifier.size(40.dp).clip(SmallRounded).background(Ink.copy(alpha=.85f)).semantics { contentDescription = description }, contentPadding = PaddingValues(2.dp)) {

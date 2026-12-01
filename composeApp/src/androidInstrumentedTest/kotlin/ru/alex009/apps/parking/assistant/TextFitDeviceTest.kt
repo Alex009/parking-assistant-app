@@ -26,12 +26,22 @@ class TextFitDeviceTest {
         val args=InstrumentationRegistry.getArguments()
         val language=args.getString("language") ?: "ru"
         val page=args.getString("page") ?: "learn"
+        val ru=language=="ru"
+        val savedParkingPage=page in listOf("parking-library","parking-library-empty","parking-save","parking-unsaved","parking-delete")
         val context=InstrumentationRegistry.getInstrumentation().targetContext
         val prefs=context.getSharedPreferences("parking_coach",0)
         val progress=LearningProgress.decode(prefs.getString("progress",null))
         if(page=="checkpoint") assertTrue("Earn a chapter before testing the checkpoint",progress.chapter>0)
         prefs.edit().putString("progress",progress.copy(celebratedChapter=if(page=="checkpoint") progress.chapter-1 else progress.chapter).encode()).commit()
-        val launchPage=when(page) {"custom","dimensions"->"custom";"progress"->"progress";else->"learn"}
+        if(savedParkingPage) {
+            val base=ParkingDraft.preset(0)
+            val library=if(page=="parking-library-empty") ParkingLibrary() else ParkingLibrary()
+                .save(if(ru) "У дома" else "At home",base).save(if(ru) "У работы" else "At work",ParkingDraft.preset(1))
+            val working=if(page=="parking-unsaved") base.copy(barriers=base.barriers.drop(1)) else base
+            prefs.edit().putString("customLibrary",library.encode()).putString("customDraft",working.encode())
+                .putString("customDraftId",if(library.entries.isEmpty()) "" else "1").commit()
+        }
+        val launchPage=when {savedParkingPage->"custom";page in listOf("custom","dimensions")->"custom";page=="progress"->"progress";else->"learn"}
         val intent=Intent(context,MainActivity::class.java).putExtra("language",language).putExtra("page",launchPage)
         val drivingPage=page in listOf("driving","demo","hints","driving-options")
         if(drivingPage) intent.putExtra("lesson","route1-1")
@@ -73,12 +83,11 @@ class TextFitDeviceTest {
                         if(view is ViewGroup) for(i in 0 until view.childCount) views(view.getChildAt(i))
                     }
                     val roots=if(Build.VERSION.SDK_INT>=29) WindowInspector.getGlobalWindowViews() else listOf(activity.window.decorView)
-                    roots.forEach(::views)
+                    roots.asReversed().forEach(::views)
                 }
                 assertTrue("Missing action: $label",clicked)
                 InstrumentationRegistry.getInstrumentation().waitForIdleSync();SystemClock.sleep(300)
             }
-            val ru=language=="ru"
             when(page) {
                 "navigation" -> listOf("nav-custom","nav-progress","nav-learn").forEach {tap(it)}
                 "settings" -> tap(if(ru) "Настройки и язык" else "Settings and language")
@@ -86,6 +95,10 @@ class TextFitDeviceTest {
                 "demo" -> { tap(if(ru) "Управление и подсказки" else "Driving options and hints");tap(if(ru) "Показать манёвр" else "Show maneuver") }
                 "hints" -> tap(if(ru) "Подсказки шагов" else "Step hints")
                 "driving-options" -> tap(if(ru) "Управление и подсказки" else "Driving options and hints")
+                "parking-library","parking-library-empty" -> tap(if(ru) "Сохранённые парковки" else "Saved parkings")
+                "parking-save" -> tap(if(ru) "Сохранить" else "Save")
+                "parking-unsaved" -> {tap(if(ru) "Сохранённые парковки" else "Saved parkings");tap(if(ru) "Новая парковка" else "New parking")}
+                "parking-delete" -> {tap(if(ru) "Сохранённые парковки" else "Saved parkings");tap("saved-delete-2")}
             }
             var checked=0;var nav=0;var starRows=0;val problems=mutableListOf<String>()
             val resultBounds=mutableMapOf<String, androidx.compose.ui.geometry.Rect>()

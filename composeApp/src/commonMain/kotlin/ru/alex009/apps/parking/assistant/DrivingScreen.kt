@@ -57,7 +57,7 @@ import kotlinx.coroutines.delay
                 }
                 DropdownMenu(expanded=options,onDismissRequest={options=false}) {
                     Text(copy.title(lesson), Modifier.widthIn(max = 260.dp).padding(16.dp), fontWeight = FontWeight.Bold)
-                    DropdownMenuItem(onClick={options=false;onBack()}) {Text(copy.t("Back to lessons", "К урокам"))}
+                    DropdownMenuItem(onClick={options=false;onBack()}) {Text(copy.t(if(lesson.custom) "Back to editor" else "Back to lessons", if(lesson.custom) "К редактору" else "К урокам"))}
                     Divider()
                     DropdownMenuItem(onClick={options=false;openHints()}) {Text(copy.t("Step hints", "Подсказки шагов"))}
                     DropdownMenuItem(onClick={options=false;if(lesson.steps.isNotEmpty())session.demo()else onEdit?.invoke()}) {Text(copy.t(if(lesson.steps.isNotEmpty())"Show maneuver"else"Edit layout",if(lesson.steps.isNotEmpty())"Показать манёвр"else"Изменить схему"))}
@@ -128,9 +128,9 @@ import kotlinx.coroutines.delay
                     Text(copy.starHelp(), color = Muted, fontSize = 12.sp, lineHeight = 18.sp)
                 }
                 Spacer(Modifier.height(20.dp))
-                Primary(copy.t(if (campaignIndex(lesson.id) != null && campaignIndex(lesson.id)!! % 10 == 9) "To the checkpoint" else if (campaignIndex(lesson.id) != null) "Next stop" else if (lesson.number in 1..5) "Next lesson" else "Back to lessons", if (campaignIndex(lesson.id) != null && campaignIndex(lesson.id)!! % 10 == 9) "К чекпоинту" else if (campaignIndex(lesson.id) != null) "Следующая задача" else if (lesson.number in 1..5) "Следующий урок" else "К урокам"), compactText = copy.t("Continue", "Дальше"), onClick = onNext)
+                Primary(copy.t(if (lesson.custom) "Back to editor" else if (campaignIndex(lesson.id) != null && campaignIndex(lesson.id)!! % 10 == 9) "To the checkpoint" else if (campaignIndex(lesson.id) != null) "Next stop" else if (lesson.number in 1..5) "Next lesson" else "Back to lessons", if (lesson.custom) "К редактору" else if (campaignIndex(lesson.id) != null && campaignIndex(lesson.id)!! % 10 == 9) "К чекпоинту" else if (campaignIndex(lesson.id) != null) "Следующая задача" else if (lesson.number in 1..5) "Следующий урок" else "К урокам"), compactText = copy.t("Continue", "Дальше"), onClick = onNext)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = onBack, modifier = Modifier.weight(1f)) { ActionLabel(copy.t("Home", "Главная"), copy.t("Home", "Домой"), fontSize = 14.sp) }
+                    TextButton(onClick = onBack, modifier = Modifier.weight(1f)) { ActionLabel(copy.t(if(lesson.custom) "Editor" else "Home", if(lesson.custom) "К редактору" else "Главная"), copy.t(if(lesson.custom) "Back" else "Home", if(lesson.custom) "Назад" else "Домой"), fontSize = 14.sp) }
                     TextButton(onClick = { session.reset() }, modifier = Modifier.weight(1f)) {
                         ActionLabel(copy.t("Try again", "Повторить"), copy.t("Retry", "Ещё раз"), fontSize = 14.sp)
                     }
