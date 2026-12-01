@@ -1,7 +1,8 @@
 [versions]
 agp = "8.10.1"
 android-compileSdk = "36"
-android-minSdk = "23"
+# Play automatic protection requires a minimum SDK version of 24 or higher.
+android-minSdk = "24"
 android-targetSdk = "36"
 androidx-activityCompose = "1.10.1"
 androidx-appcompat = "1.7.0"
