@@ -17,11 +17,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.*
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.*
 
 @Composable fun DrivingScreen(lesson: Lesson, copy: Copy, hintsInitially: Boolean, onBack: () -> Unit,
     onComplete: (Int) -> Unit, onNext: () -> Unit, onEdit: (() -> Unit)? = null) {
@@ -109,30 +111,71 @@ import kotlinx.coroutines.delay
 }
 @Composable internal fun ParkingResultDialog(session: DriveSession, copy: Copy, onBack: () -> Unit, onNext: () -> Unit) {
     val lesson = session.lesson
-    Dialog(onDismissRequest = { }) {
-        Surface(shape = Rounded, color = MaterialTheme.colors.surface) {
-            Column(Modifier.padding(24.dp)) {
-                Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-                    Text(copy.t("You parked it!", "Получилось!"), Modifier.testTag("result-heading"), fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                    Spacer(Modifier.height(12.dp))
-                    Row(Modifier.testTag("result-stars").semantics { contentDescription = copy.t("${session.stars} of 3 stars", "Звёзд: ${session.stars} из 3") }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        repeat(3) { Icon(Icons.Default.Star, null, Modifier.size(32.dp), tint = if (it < session.stars) Mint else Muted.copy(alpha = .35f)) }
-                    }
-                    Spacer(Modifier.height(16.dp))
-                    Text(copy.t("${session.stars} of 3 stars", "${session.stars} из 3 звёзд"), Modifier.testTag("result-score"), fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Mint)
-                    Spacer(Modifier.height(8.dp))
-                    Text(copy.starReason(session.hits), fontSize = 14.sp, lineHeight = 21.sp)
-                    Spacer(Modifier.height(16.dp))
-                    Text(copy.starRules(), fontSize = 13.sp, lineHeight = 21.sp)
-                    Spacer(Modifier.height(8.dp))
-                    Text(copy.starHelp(), color = Muted, fontSize = 12.sp, lineHeight = 18.sp)
-                }
-                Spacer(Modifier.height(20.dp))
-                Primary(copy.t(if (lesson.custom) "Back to editor" else if (campaignIndex(lesson.id) != null && campaignIndex(lesson.id)!! % 10 == 9) "To the checkpoint" else if (campaignIndex(lesson.id) != null) "Next stop" else if (lesson.number in 1..5) "Next lesson" else "Back to lessons", if (lesson.custom) "К редактору" else if (campaignIndex(lesson.id) != null && campaignIndex(lesson.id)!! % 10 == 9) "К чекпоинту" else if (campaignIndex(lesson.id) != null) "Следующая задача" else if (lesson.number in 1..5) "Следующий урок" else "К урокам"), compactText = copy.t("Continue", "Дальше"), onClick = onNext)
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = onBack, modifier = Modifier.weight(1f)) { ActionLabel(copy.t(if(lesson.custom) "Editor" else "Home", if(lesson.custom) "К редактору" else "Главная"), copy.t(if(lesson.custom) "Back" else "Home", if(lesson.custom) "Назад" else "Домой"), fontSize = 14.sp) }
-                    TextButton(onClick = { session.reset() }, modifier = Modifier.weight(1f)) {
-                        ActionLabel(copy.t("Try again", "Повторить"), copy.t("Retry", "Ещё раз"), fontSize = 14.sp)
+    val measurer = rememberTextMeasurer()
+    val scope = rememberCoroutineScope()
+    var sharing by remember { mutableStateOf(false) }
+    var shareError by remember { mutableStateOf(false) }
+    // A dialog has its own window; retain the host's bottom inset for edge-to-edge Android.
+    val bottomInset = WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding()
+    val nextAction: @Composable (Modifier) -> Unit = { modifier ->
+        Primary(copy.t(if (lesson.custom) "Back to editor" else if (campaignIndex(lesson.id) != null && campaignIndex(lesson.id)!! % 10 == 9) "To the checkpoint" else if (campaignIndex(lesson.id) != null) "Next stop" else if (lesson.number in 1..5) "Next lesson" else "Back to lessons", if (lesson.custom) "К редактору" else if (campaignIndex(lesson.id) != null && campaignIndex(lesson.id)!! % 10 == 9) "К чекпоинту" else if (campaignIndex(lesson.id) != null) "Следующая задача" else if (lesson.number in 1..5) "Следующий урок" else "К урокам"), modifier = modifier, compactText = copy.t("Continue", "Дальше"), onClick = onNext)
+    }
+    val shareAction: @Composable (Modifier) -> Unit = { modifier ->
+        TextButton(onClick = {
+            if (sharing || !session.complete || session.demonstration) return@TextButton
+            val result = session.resultSnapshot()
+            sharing = true; shareError = false
+            scope.launch {
+                try {
+                    withFrameNanos { }
+                    shareResultImage(renderParkingResult(result, copy, measurer), result.caption(copy))
+                } catch (cancelled: CancellationException) { throw cancelled }
+                  catch (_: Exception) { shareError = true }
+                finally { sharing = false }
+            }
+        }, enabled = !sharing, modifier = modifier.testTag("result-share").semantics { contentDescription = copy.t("Share result", "Поделиться результатом") }) {
+            if (sharing) { CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp); Spacer(Modifier.width(8.dp)) }
+            ActionLabel(copy.t(if (sharing) "Preparing image…" else "Share result", if (sharing) "Готовим картинку…" else "Поделиться результатом"), copy.t(if (sharing) "Preparing…" else "Share", if (sharing) "Готовим…" else "Поделиться"), fontSize = 14.sp)
+        }
+    }
+    Dialog(onDismissRequest = { }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Box(Modifier.fillMaxSize().safeDrawingPadding().padding(start = 8.dp, top = 8.dp, end = 8.dp, bottom = 8.dp + bottomInset), contentAlignment = Alignment.Center) {
+            Surface(modifier = Modifier.widthIn(max = 560.dp), shape = Rounded, color = MaterialTheme.colors.surface) {
+                BoxWithConstraints {
+                    val wide = maxWidth >= 480.dp
+                    Column(Modifier.padding(horizontal = 24.dp, vertical = if (wide) 16.dp else 24.dp)) {
+                        Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                            Text(copy.t("You parked it!", "Получилось!"), Modifier.testTag("result-heading"), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                            Spacer(Modifier.height(12.dp))
+                            Row(Modifier.testTag("result-stars").semantics { contentDescription = copy.t("${session.stars} of 3 stars", "Звёзд: ${session.stars} из 3") }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                repeat(3) { Icon(Icons.Default.Star, null, Modifier.size(32.dp), tint = if (it < session.stars) Mint else Muted.copy(alpha = .35f)) }
+                            }
+                            Spacer(Modifier.height(16.dp))
+                            Text(copy.t("${session.stars} of 3 stars", "${session.stars} из 3 звёзд"), Modifier.testTag("result-score"), fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Mint)
+                            Spacer(Modifier.height(8.dp))
+                            Text(copy.starReason(session.hits), fontSize = 14.sp, lineHeight = 21.sp)
+                            Spacer(Modifier.height(16.dp))
+                            Text(copy.starRules(), fontSize = 13.sp, lineHeight = 21.sp)
+                            Spacer(Modifier.height(8.dp))
+                            Text(copy.starHelp(), color = Muted, fontSize = 12.sp, lineHeight = 18.sp)
+                            if (shareError) {
+                                Spacer(Modifier.height(12.dp))
+                                Text(copy.t("Could not share the result. Please try again.", "Не удалось поделиться результатом. Попробуй ещё раз."),
+                                    color = MaterialTheme.colors.error, fontSize = 12.sp, lineHeight = 18.sp)
+                            }
+                        }
+                        Spacer(Modifier.height(if (wide) 12.dp else 20.dp))
+                        if (wide) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            nextAction(Modifier.weight(1f)); shareAction(Modifier.weight(1f))
+                        } else {
+                            nextAction(Modifier.fillMaxWidth()); shareAction(Modifier.fillMaxWidth())
+                        }
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            TextButton(onClick = onBack, modifier = Modifier.weight(1f)) { ActionLabel(copy.t(if(lesson.custom) "Editor" else "Home", if(lesson.custom) "К редактору" else "Главная"), copy.t(if(lesson.custom) "Back" else "Home", if(lesson.custom) "Назад" else "Домой"), fontSize = 14.sp) }
+                            TextButton(onClick = { session.reset() }, modifier = Modifier.weight(1f)) {
+                                ActionLabel(copy.t("Try again", "Повторить"), copy.t("Retry", "Ещё"), fontSize = 14.sp)
+                            }
+                        }
                     }
                 }
             }

@@ -45,6 +45,7 @@ See [release instructions](docs/release.md) for signing. Do not replace or commi
 - `SituationEditor.kt`, `CustomSituation.kt`, `PathPlanner.kt`: personal layout editing, vehicle calibration, local persistence and bounded analytic/hybrid A* planning.
 - `ParkingLinks.kt` / `ParkingLinkDialogs.kt`: lossless bit-packed sharing, Base64url links, preview/confirmed import and native Android/iOS deep-link handling. See [wire format](docs/parking-links.md).
 - `SavedParkings.kt` / `SavedParkingsDialog.kt`: named local layouts, independent snapshots, stable identities, reusable practice and collection management. The editor remains the initial screen.
+- `ResultSharing.kt`: earned-result cards with the actual scene, driven path, stars and statistics; native image sharing with the Google Play download link. See [result sharing](docs/result-sharing.md).
 - `CityMapModel.kt`, `CityMapDrawing.kt`, `CityJourneyMap.kt`: independent seeded city art, ten district themes, accessible stop buttons and a lazy city atlas.
 - `Progress.kt` and platform storage files: versioned local preferences, language and local-calendar dates.
 - `commonTest`: geometry, 1000 distinct safe campaign routes, guided chapter completion, planner, persistence migration and steering/camera tests.
@@ -52,5 +53,6 @@ See [release instructions](docs/release.md) for signing. Do not replace or commi
 - `scripts/capture_v4.py` / `check_phone_layouts.py`: actual UI flows and phone-size/font layout checks.
 - `scripts/check_parking_links.py`: cold/warm URI routing, share sheet, clipboard, exact import and link-dialog layouts.
 - `scripts/check_saved_parkings.py`: save/copy/edit/practice/delete flow, process restart and saved-parking dialog layout checks.
+- `scripts/check_result_sharing.py`: PNG export, native image sharing, download caption and result-dialog layouts.
 
 The Android build requires no internet permission. The app is an educational model; it does not reproduce a real driver's view or establish transfer to real-world driving.

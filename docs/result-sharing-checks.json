@@ -1,0 +1,203 @@
+{
+  "resultImageFlowPassed": true,
+  "nativeShareSheetPassed": true,
+  "mimeType": "image/png",
+  "readOnlyContentUriPassed": true,
+  "imageAndDownloadTextPassed": true,
+  "images": [
+    {
+      "language": "ru",
+      "stars": 1,
+      "width": 1080,
+      "height": 1440,
+      "bytes": 86268,
+      "image": "store/raw/result-sharing/result-card-ru-1.png"
+    },
+    {
+      "language": "ru",
+      "stars": 2,
+      "width": 1080,
+      "height": 1440,
+      "bytes": 86346,
+      "image": "store/raw/result-sharing/result-card-ru-2.png"
+    },
+    {
+      "language": "ru",
+      "stars": 3,
+      "width": 1080,
+      "height": 1440,
+      "bytes": 83547,
+      "image": "store/raw/result-sharing/result-card-ru-3.png"
+    },
+    {
+      "language": "en",
+      "stars": 1,
+      "width": 1080,
+      "height": 1440,
+      "bytes": 83225,
+      "image": "store/raw/result-sharing/result-card-en-1.png"
+    },
+    {
+      "language": "en",
+      "stars": 2,
+      "width": 1080,
+      "height": 1440,
+      "bytes": 83301,
+      "image": "store/raw/result-sharing/result-card-en-2.png"
+    },
+    {
+      "language": "en",
+      "stars": 3,
+      "width": 1080,
+      "height": 1440,
+      "bytes": 80581,
+      "image": "store/raw/result-sharing/result-card-en-3.png"
+    }
+  ],
+  "layouts": [
+    {
+      "configuration": "small",
+      "fontScale": 1,
+      "language": "ru",
+      "contacts": 0,
+      "passed": true,
+      "screenshot": "store/raw/result-sharing/small-ru-0.png"
+    },
+    {
+      "configuration": "small",
+      "fontScale": 1,
+      "language": "ru",
+      "contacts": 1,
+      "passed": true,
+      "screenshot": "store/raw/result-sharing/small-ru-1.png"
+    },
+    {
+      "configuration": "small",
+      "fontScale": 1,
+      "language": "ru",
+      "contacts": 2,
+      "passed": true,
+      "screenshot": "store/raw/result-sharing/small-ru-2.png"
+    },
+    {
+      "configuration": "small",
+      "fontScale": 1,
+      "language": "en",
+      "contacts": 0,
+      "passed": true,
+      "screenshot": "store/raw/result-sharing/small-en-0.png"
+    },
+    {
+      "configuration": "small",
+      "fontScale": 1,
+      "language": "en",
+      "contacts": 1,
+      "passed": true,
+      "screenshot": "store/raw/result-sharing/small-en-1.png"
+    },
+    {
+      "configuration": "small",
+      "fontScale": 1,
+      "language": "en",
+      "contacts": 2,
+      "passed": true,
+      "screenshot": "store/raw/result-sharing/small-en-2.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "ru",
+      "contacts": 0,
+      "passed": true,
+      "screenshot": "store/raw/result-sharing/large-font-ru-0.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "ru",
+      "contacts": 1,
+      "passed": true,
+      "screenshot": "store/raw/result-sharing/large-font-ru-1.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "ru",
+      "contacts": 2,
+      "passed": true,
+      "screenshot": "store/raw/result-sharing/large-font-ru-2.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "en",
+      "contacts": 0,
+      "passed": true,
+      "screenshot": "store/raw/result-sharing/large-font-en-0.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "en",
+      "contacts": 1,
+      "passed": true,
+      "screenshot": "store/raw/result-sharing/large-font-en-1.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "en",
+      "contacts": 2,
+      "passed": true,
+      "screenshot": "store/raw/result-sharing/large-font-en-2.png"
+    },
+    {
+      "configuration": "landscape",
+      "fontScale": 1.3,
+      "language": "ru",
+      "contacts": 0,
+      "passed": true,
+      "screenshot": "store/raw/result-sharing/landscape-ru-0.png"
+    },
+    {
+      "configuration": "landscape",
+      "fontScale": 1.3,
+      "language": "ru",
+      "contacts": 1,
+      "passed": true,
+      "screenshot": "store/raw/result-sharing/landscape-ru-1.png"
+    },
+    {
+      "configuration": "landscape",
+      "fontScale": 1.3,
+      "language": "ru",
+      "contacts": 2,
+      "passed": true,
+      "screenshot": "store/raw/result-sharing/landscape-ru-2.png"
+    },
+    {
+      "configuration": "landscape",
+      "fontScale": 1.3,
+      "language": "en",
+      "contacts": 0,
+      "passed": true,
+      "screenshot": "store/raw/result-sharing/landscape-en-0.png"
+    },
+    {
+      "configuration": "landscape",
+      "fontScale": 1.3,
+      "language": "en",
+      "contacts": 1,
+      "passed": true,
+      "screenshot": "store/raw/result-sharing/landscape-en-1.png"
+    },
+    {
+      "configuration": "landscape",
+      "fontScale": 1.3,
+      "language": "en",
+      "contacts": 2,
+      "passed": true,
+      "screenshot": "store/raw/result-sharing/landscape-en-2.png"
+    }
+  ]
+}

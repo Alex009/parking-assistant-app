@@ -134,6 +134,8 @@ class TextFitDeviceTest {
                         if(tooWide || clipped) problems += "Overflow: $text (${result.size}, ${result.lineCount} lines)"
                         if(page=="completion" && text==(if(ru) "Получилось!" else "You parked it!") && node.boundsInWindow.height+1f<result.size.height)
                             problems += "Clipped result heading"
+                        if(page=="completion" && node.config.getOrNull(SemanticsProperties.TestTag)=="result-score" && node.boundsInWindow.height+1f<result.size.height)
+                            problems += "Clipped result score"
 
                         if(node.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("nav-")==true) {
                             nav++;if(node.boundsInWindow.height+1f<result.size.height) problems += "Clipped navigation: $text"
@@ -161,6 +163,8 @@ class TextFitDeviceTest {
                 val heading=resultBounds.getValue("result-heading"); val stars=resultBounds.getValue("result-stars"); val score=resultBounds.getValue("result-score")
                 assertTrue("Result heading overlaps stars",heading.bottom<=stars.top+1f)
                 assertTrue("Result stars overlap score",stars.bottom<=score.top+1f)
+                val share=resultBounds.getValue("result-share")
+                assertTrue("Result share action is not visible",share.height>0 && share.width>0)
             }
             if(!drivingPage && page!="completion") assertEquals("Missing navigation labels",3,nav)
             assertTrue("$language/$page: ${problems.joinToString("; ")}",problems.isEmpty())

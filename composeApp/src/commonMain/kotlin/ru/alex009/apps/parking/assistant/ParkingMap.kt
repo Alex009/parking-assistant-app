@@ -23,73 +23,86 @@ fun ParkingMap(lesson: Lesson, pose: Pose, steering: Float, hints: Boolean,
     trail: List<Pose> = emptyList(), contact: Boolean = false, miniature: Boolean = false,
     modifier: Modifier = Modifier, description: String = "", impact: Point? = null, camera: MapCamera? = null, selected: Int? = null) {
     Canvas(modifier.semantics { contentDescription = description }) {
-        drawRect(MapBackground)
-        val transform = mapTransform(lesson, size.width, size.height, camera, if (miniature) 10f else 18f)
-        val scale = transform.scale; val ox = transform.ox; val oy = transform.oy
-        fun screen(p: Point) = transform.screen(p).let { Offset(it.x, it.y) }
-        fun polygon(points: List<Point>) = Path().apply {
-            points.forEachIndexed { i, p -> val v = screen(p); if (i == 0) moveTo(v.x, v.y) else lineTo(v.x, v.y) }; close()
-        }
-        for (x in floor(transform.world(0f, 0f).x).toInt().coerceAtLeast(-150)..ceil(transform.world(size.width, size.height).x).toInt().coerceAtMost(150))
-            drawLine(Color(0xFF234253), Offset(screen(Point(x.toFloat(), 0f)).x, 0f), Offset(screen(Point(x.toFloat(), 0f)).x, size.height), .6f)
-        for (y in floor(transform.world(0f, 0f).y).toInt().coerceAtLeast(-150)..ceil(transform.world(size.width, size.height).y).toInt().coerceAtMost(150))
-            drawLine(Color(0xFF234253), Offset(0f, screen(Point(0f, y.toFloat())).y), Offset(size.width, screen(Point(0f, y.toFloat())).y), .6f)
-        val g = lesson.goal; val c = g.center; val gp = Pose(c.x, c.y, g.pose.heading)
-        val target = listOf(gp.local(-g.width / 2, g.length / 2), gp.local(g.width / 2, g.length / 2),
-            gp.local(g.width / 2, -g.length / 2), gp.local(-g.width / 2, -g.length / 2))
-        drawPath(polygon(target), BrightMint.copy(alpha = .13f))
-        drawPath(polygon(target), if (selected == -2) Gold else BrightMint, style = Stroke(2.2f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 6f))))
-        val tc = screen(c)
-        drawCircle(BrightMint.copy(alpha = .17f), scale * .45f, tc)
-        drawLine(BrightMint, tc + Offset(-scale * .18f, 0f), tc + Offset(-scale * .03f, scale * .15f), 2f, StrokeCap.Round)
-        drawLine(BrightMint, tc + Offset(-scale * .03f, scale * .15f), tc + Offset(scale * .24f, -scale * .17f), 2f, StrokeCap.Round)
-        lesson.barriers.forEachIndexed { index, b ->
-            if (b.car) {
-                val v = Vehicle(b.width, b.height, b.height * .6f, b.height * .18f)
-                val center = Pose(b.x + b.width / 2, b.y + b.height / 2, b.angle)
-                val rear = center.local(0f, -(v.front - v.rearOverhang) / 2)
-                drawVehicle(Pose(rear.x, rear.y, b.angle), 0f, Color(0xFF6F8797), false, scale, ox, oy, v)
-            } else drawPath(polygon(b.polygon), Color(0xFF9DAFBA))
-            if (selected == index) drawPath(polygon(b.polygon), Gold, style = Stroke(3f))
-        }
-        if (hints) {
-            val reference = Path()
-            lesson.route.forEachIndexed { i, p -> val v = screen(Point(p.pose.x, p.pose.y))
-                if (i == 0) reference.moveTo(v.x, v.y) else reference.lineTo(v.x, v.y) }
-            drawPath(reference, BrightMint.copy(alpha = .40f), style = Stroke(2f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(5f, 6f))))
-            for (direction in listOf(-1f, 1f)) {
-                var predicted = pose; val left = Path(); val right = Path()
-                repeat(65) { i ->
-                    val corners = footprint(predicted, lesson.vehicle); val l = screen(corners[0]); val rr = screen(corners[1])
-                    if (i == 0) { left.moveTo(l.x, l.y); right.moveTo(rr.x, rr.y) }
-                    else { left.lineTo(l.x, l.y); right.lineTo(rr.x, rr.y) }
-                    predicted = advance(predicted, direction * .05f, steering, lesson.vehicle)
-                }
-                drawPath(left, Gold.copy(alpha = .5f), style = Stroke(1.4f))
-                drawPath(right, Gold.copy(alpha = .5f), style = Stroke(1.4f))
-            }
-        }
-        if (trail.size > 1) {
-            val path = Path()
-            trail.forEachIndexed { i, p -> val v = screen(Point(p.x, p.y))
-                if (i == 0) path.moveTo(v.x, v.y) else path.lineTo(v.x, v.y) }
-            drawPath(path, Color.White.copy(alpha = .35f), style = Stroke(2.5f, cap = StrokeCap.Round))
-        }
-        drawVehicle(pose, steering, if (contact) Color(0xFFFF9C84) else BrightMint, true, scale, ox, oy, lesson.vehicle)
-        if (selected == -1) drawPath(polygon(footprint(pose, lesson.vehicle)), Gold, style = Stroke(3f))
-        impact?.let { point ->
-            drawCircle(Color(0xFFFF9C84).copy(alpha = .3f), scale * .6f, screen(point))
-            drawCircle(Color(0xFFFF9C84), scale * .19f, screen(point))
-            drawCircle(Color.White, scale * .08f, screen(point))
-        }
-        if (!miniature) {
-            val ry = size.height - 13f
-            drawLine(Color(0xFF93AAB7), Offset(14f, ry), Offset(14f + scale, ry), 2f)
-            drawLine(Color(0xFF93AAB7), Offset(14f, ry - 3f), Offset(14f, ry + 3f), 2f)
-            drawLine(Color(0xFF93AAB7), Offset(14f + scale, ry - 3f), Offset(14f + scale, ry + 3f), 2f)
-        }
+        drawParkingMap(lesson, pose, steering, hints, trail, contact, miniature, impact, camera, selected)
     }
 }
+
+/** Shared by the interactive scene and result-image export. */
+internal fun DrawScope.drawParkingMap(lesson: Lesson, pose: Pose, steering: Float, hints: Boolean,
+    trail: List<Pose> = emptyList(), contact: Boolean = false, miniature: Boolean = false,
+    impact: Point? = null, camera: MapCamera? = null, selected: Int? = null, startOutline: Pose? = null) {
+    drawRect(MapBackground)
+    val transform = mapTransform(lesson, size.width, size.height, camera, if (miniature) 10f else 18f)
+    val scale = transform.scale; val ox = transform.ox; val oy = transform.oy
+    fun screen(p: Point) = transform.screen(p).let { Offset(it.x, it.y) }
+    fun polygon(points: List<Point>) = Path().apply {
+        points.forEachIndexed { i, p -> val v = screen(p); if (i == 0) moveTo(v.x, v.y) else lineTo(v.x, v.y) }; close()
+    }
+    for (x in floor(transform.world(0f, 0f).x).toInt().coerceAtLeast(-150)..ceil(transform.world(size.width, size.height).x).toInt().coerceAtMost(150))
+        drawLine(Color(0xFF234253), Offset(screen(Point(x.toFloat(), 0f)).x, 0f), Offset(screen(Point(x.toFloat(), 0f)).x, size.height), .6f)
+    for (y in floor(transform.world(0f, 0f).y).toInt().coerceAtLeast(-150)..ceil(transform.world(size.width, size.height).y).toInt().coerceAtMost(150))
+        drawLine(Color(0xFF234253), Offset(0f, screen(Point(0f, y.toFloat())).y), Offset(size.width, screen(Point(0f, y.toFloat())).y), .6f)
+    val g = lesson.goal; val c = g.center; val gp = Pose(c.x, c.y, g.pose.heading)
+    val target = listOf(gp.local(-g.width / 2, g.length / 2), gp.local(g.width / 2, g.length / 2),
+        gp.local(g.width / 2, -g.length / 2), gp.local(-g.width / 2, -g.length / 2))
+    drawPath(polygon(target), BrightMint.copy(alpha = .13f))
+    drawPath(polygon(target), if (selected == -2) Gold else BrightMint, style = Stroke(2.2f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 6f))))
+    val tc = screen(c)
+    drawCircle(BrightMint.copy(alpha = .17f), scale * .45f, tc)
+    drawLine(BrightMint, tc + Offset(-scale * .18f, 0f), tc + Offset(-scale * .03f, scale * .15f), 2f, StrokeCap.Round)
+    drawLine(BrightMint, tc + Offset(-scale * .03f, scale * .15f), tc + Offset(scale * .24f, -scale * .17f), 2f, StrokeCap.Round)
+    lesson.barriers.forEachIndexed { index, b ->
+        if (b.car) {
+            val v = Vehicle(b.width, b.height, b.height * .6f, b.height * .18f)
+            val center = Pose(b.x + b.width / 2, b.y + b.height / 2, b.angle)
+            val rear = center.local(0f, -(v.front - v.rearOverhang) / 2)
+            drawVehicle(Pose(rear.x, rear.y, b.angle), 0f, Color(0xFF6F8797), false, scale, ox, oy, v)
+        } else drawPath(polygon(b.polygon), Color(0xFF9DAFBA))
+        if (selected == index) drawPath(polygon(b.polygon), Gold, style = Stroke(3f))
+    }
+    if (hints) {
+        val reference = Path()
+        lesson.route.forEachIndexed { i, p -> val v = screen(Point(p.pose.x, p.pose.y))
+            if (i == 0) reference.moveTo(v.x, v.y) else reference.lineTo(v.x, v.y) }
+        drawPath(reference, BrightMint.copy(alpha = .40f), style = Stroke(2f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(5f, 6f))))
+        for (direction in listOf(-1f, 1f)) {
+            var predicted = pose; val left = Path(); val right = Path()
+            repeat(65) { i ->
+                val corners = footprint(predicted, lesson.vehicle); val l = screen(corners[0]); val rr = screen(corners[1])
+                if (i == 0) { left.moveTo(l.x, l.y); right.moveTo(rr.x, rr.y) }
+                else { left.lineTo(l.x, l.y); right.lineTo(rr.x, rr.y) }
+                predicted = advance(predicted, direction * .05f, steering, lesson.vehicle)
+            }
+            drawPath(left, Gold.copy(alpha = .5f), style = Stroke(1.4f))
+            drawPath(right, Gold.copy(alpha = .5f), style = Stroke(1.4f))
+        }
+    }
+    startOutline?.let {
+        drawPath(polygon(footprint(it, lesson.vehicle)), Color.White.copy(alpha = .7f),
+            style = Stroke(2.5f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(9f, 7f))))
+    }
+    if (trail.size > 1) {
+        val path = Path()
+        trail.forEachIndexed { i, p -> val v = screen(Point(p.x, p.y))
+            if (i == 0) path.moveTo(v.x, v.y) else path.lineTo(v.x, v.y) }
+        drawPath(path, if (startOutline != null) Gold else Color.White.copy(alpha = .35f),
+            style = Stroke(if (startOutline != null) 4.5f else 2.5f, cap = StrokeCap.Round))
+    }
+    drawVehicle(pose, steering, if (contact) Color(0xFFFF9C84) else BrightMint, true, scale, ox, oy, lesson.vehicle)
+    if (selected == -1) drawPath(polygon(footprint(pose, lesson.vehicle)), Gold, style = Stroke(3f))
+    impact?.let { point ->
+        drawCircle(Color(0xFFFF9C84).copy(alpha = .3f), scale * .6f, screen(point))
+        drawCircle(Color(0xFFFF9C84), scale * .19f, screen(point))
+        drawCircle(Color.White, scale * .08f, screen(point))
+    }
+    if (!miniature) {
+        val ry = size.height - 13f
+        drawLine(Color(0xFF93AAB7), Offset(14f, ry), Offset(14f + scale, ry), 2f)
+        drawLine(Color(0xFF93AAB7), Offset(14f, ry - 3f), Offset(14f, ry + 3f), 2f)
+        drawLine(Color(0xFF93AAB7), Offset(14f + scale, ry - 3f), Offset(14f + scale, ry + 3f), 2f)
+    }
+}
+
 private fun DrawScope.drawVehicle(pose: Pose, steering: Float, color: Color, active: Boolean, scale: Float, ox: Float, oy: Float, vehicle: Vehicle = trainingCar) {
     val rear = Offset(ox + pose.x * scale, oy + pose.y * scale)
     rotate(pose.heading * 180f / PI.toFloat(), rear) {

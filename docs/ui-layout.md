@@ -10,6 +10,8 @@ Driving options and the lesson title are in the floating top-right menu, includi
 
 Parking results show three star slots, an explicit score out of three, and the reason: three stars for no contacts, two for one contact, one for two or more contacts. The same rules appear in the hint dialog; hints, pace and direction changes carry no penalty. Retrying preserves the guidance setting. Progress format 3 upgrades legacy two-star assisted clean parks to three stars once; new two-star contact results round-trip unchanged.
 
+The result dialog also offers Share result. Its main and share actions sit side by side in wide dialogs and stack on narrow phones. The explanation scrolls while actions stay available. Export uses fixed image density, independently of accessibility font settings. See [result sharing](result-sharing.md) for export behavior and checks.
+
 The journey chooses its initial scroll position from measured section positions and current-stop bounds, keeping the overview or district heading intact when it fits.
 
 ## Reproduce checks
