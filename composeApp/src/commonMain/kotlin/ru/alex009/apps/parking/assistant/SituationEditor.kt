@@ -24,7 +24,7 @@ import kotlinx.coroutines.*
 import kotlin.math.*
 
 @OptIn(ExperimentalLayoutApi::class)
-@Composable fun SituationEditor(copy: Copy, open: (Lesson, Boolean) -> Unit) {
+@Composable fun SituationEditor(copy: Copy, libraryRevision: Int = 0, onLibraryShown: () -> Unit = {}, open: (Lesson, Boolean) -> Unit) {
     var library by remember { mutableStateOf(ParkingLibrary.decode(readPreference("customLibrary"))) }
     var draft by remember { mutableStateOf(ParkingDraft.decode(readPreference("customDraft")) ?: ParkingDraft.preset(0)) }
     var savedId by remember { mutableStateOf(readPreference("customDraftId")?.toLongOrNull()?.takeIf { id -> library.entries.any { it.id == id } }) }
@@ -41,9 +41,21 @@ import kotlin.math.*
     var planning by remember { mutableStateOf(false) }; var message by remember { mutableStateOf<String?>(null) }
     var showSaved by remember { mutableStateOf(false) }; var saving by remember { mutableStateOf(false) }
     var deleteId by remember { mutableStateOf<Long?>(null) }
+    var sharing by remember { mutableStateOf<SavedParking?>(null) }
     var pendingAction by remember { mutableStateOf<(() -> Unit)?>(null) }
     var job by remember { mutableStateOf<Job?>(null) }; val scope = rememberCoroutineScope()
     var mapSize by remember { mutableStateOf(IntSize(1, 1)) }
+    LaunchedEffect(libraryRevision) {
+        library = ParkingLibrary.decode(readPreference("customLibrary"))
+        if (libraryRevision > 0) {
+            showSaved = true; saving = false; sharing = null; deleteId = null; pendingAction = null
+            templates = false; dimensions = false; rotation = false
+            onLibraryShown()
+        }
+    }
+    LaunchedEffect(ParkingLinkInbox.pending) {
+        if (ParkingLinkInbox.pending != null) { job?.cancel(); planning = false }
+    }
     val current by rememberUpdatedState(draft)
     val currentCamera by rememberUpdatedState(camera)
     val currentLesson by rememberUpdatedState(canvasLesson)
@@ -237,7 +249,10 @@ import kotlin.math.*
     if (showSaved) SavedParkingsDialog(library, copy, close = { showSaved = false },
         create = { requestReplacement { replaceWorking(freshDraft, null) } },
         edit = { id -> requestReplacement { openSaved(id, false) } },
-        practice = { id -> requestReplacement { openSaved(id, true) } }, delete = { deleteId = it })
+        practice = { id -> requestReplacement { openSaved(id, true) } }, delete = { deleteId = it },
+        share = { id -> sharing = library.entries.firstOrNull { it.id == id } },
+        importLink = { showSaved = false; ParkingLinkInbox.receive("") })
+    sharing?.let { entry -> ParkingShareDialog(entry, copy) { sharing = null } }
     if (saving) SaveParkingDialog(copy, saved?.name ?: copy.t("Parking ${library.nextId}", "Парковка ${library.nextId}"), saved != null,
         dismiss = { saving = false; pendingAction = null }) { name, separate ->
             val updated = library.save(name, draft, if (separate) null else savedId)

@@ -1,0 +1,160 @@
+{
+  "interactionFlowPassed": true,
+  "coldImplicitLinkPassed": true,
+  "nativeShareSheetPassed": true,
+  "sample": {
+    "linkCharacters": 95,
+    "binaryBytes": 58,
+    "legacyTextBytes": 174,
+    "binaryReductionPercent": 66.7
+  },
+  "layouts": [
+    {
+      "configuration": "small",
+      "fontScale": 1,
+      "language": "ru",
+      "page": "parking-share",
+      "passed": true,
+      "screenshot": "store/raw/parking-links/small-ru-parking-share.png"
+    },
+    {
+      "configuration": "small",
+      "fontScale": 1,
+      "language": "ru",
+      "page": "parking-import",
+      "passed": true,
+      "screenshot": "store/raw/parking-links/small-ru-parking-import.png"
+    },
+    {
+      "configuration": "small",
+      "fontScale": 1,
+      "language": "en",
+      "page": "parking-share",
+      "passed": true,
+      "screenshot": "store/raw/parking-links/small-en-parking-share.png"
+    },
+    {
+      "configuration": "small",
+      "fontScale": 1,
+      "language": "en",
+      "page": "parking-import",
+      "passed": true,
+      "screenshot": "store/raw/parking-links/small-en-parking-import.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "ru",
+      "page": "parking-share",
+      "passed": true,
+      "screenshot": "store/raw/parking-links/large-font-ru-parking-share.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "ru",
+      "page": "parking-import",
+      "passed": true,
+      "screenshot": "store/raw/parking-links/large-font-ru-parking-import.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "ru",
+      "page": "parking-import-empty",
+      "passed": true,
+      "screenshot": "store/raw/parking-links/large-font-ru-parking-import-empty.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "ru",
+      "page": "parking-import-invalid",
+      "passed": true,
+      "screenshot": "store/raw/parking-links/large-font-ru-parking-import-invalid.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "ru",
+      "page": "parking-import-duplicate",
+      "passed": true,
+      "screenshot": "store/raw/parking-links/large-font-ru-parking-import-duplicate.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "en",
+      "page": "parking-share",
+      "passed": true,
+      "screenshot": "store/raw/parking-links/large-font-en-parking-share.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "en",
+      "page": "parking-import",
+      "passed": true,
+      "screenshot": "store/raw/parking-links/large-font-en-parking-import.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "en",
+      "page": "parking-import-empty",
+      "passed": true,
+      "screenshot": "store/raw/parking-links/large-font-en-parking-import-empty.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "en",
+      "page": "parking-import-invalid",
+      "passed": true,
+      "screenshot": "store/raw/parking-links/large-font-en-parking-import-invalid.png"
+    },
+    {
+      "configuration": "large-font",
+      "fontScale": 2,
+      "language": "en",
+      "page": "parking-import-duplicate",
+      "passed": true,
+      "screenshot": "store/raw/parking-links/large-font-en-parking-import-duplicate.png"
+    },
+    {
+      "configuration": "landscape",
+      "fontScale": 1.3,
+      "language": "ru",
+      "page": "parking-share",
+      "passed": true,
+      "screenshot": "store/raw/parking-links/landscape-ru-parking-share.png"
+    },
+    {
+      "configuration": "landscape",
+      "fontScale": 1.3,
+      "language": "ru",
+      "page": "parking-import",
+      "passed": true,
+      "screenshot": "store/raw/parking-links/landscape-ru-parking-import.png"
+    },
+    {
+      "configuration": "landscape",
+      "fontScale": 1.3,
+      "language": "en",
+      "page": "parking-share",
+      "passed": true,
+      "screenshot": "store/raw/parking-links/landscape-en-parking-share.png"
+    },
+    {
+      "configuration": "landscape",
+      "fontScale": 1.3,
+      "language": "en",
+      "page": "parking-import",
+      "passed": true,
+      "screenshot": "store/raw/parking-links/landscape-en-parking-import.png"
+    }
+  ],
+  "iosSimulatorBuildPassed": true,
+  "iosSchemeRegistrationPassed": true,
+  "iosInteractiveImportVerified": false
+}

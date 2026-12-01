@@ -27,19 +27,26 @@ class TextFitDeviceTest {
         val language=args.getString("language") ?: "ru"
         val page=args.getString("page") ?: "learn"
         val ru=language=="ru"
-        val savedParkingPage=page in listOf("parking-library","parking-library-empty","parking-save","parking-unsaved","parking-delete")
+        val linkPage=page in listOf("parking-share","parking-import","parking-import-empty","parking-import-invalid","parking-import-duplicate")
+        val savedParkingPage=linkPage || page in listOf("parking-library","parking-library-empty","parking-save","parking-unsaved","parking-delete")
         val context=InstrumentationRegistry.getInstrumentation().targetContext
         val prefs=context.getSharedPreferences("parking_coach",0)
+        ParkingLinkInbox.dismiss()
         val progress=LearningProgress.decode(prefs.getString("progress",null))
         if(page=="checkpoint") assertTrue("Earn a chapter before testing the checkpoint",progress.chapter>0)
         prefs.edit().putString("progress",progress.copy(celebratedChapter=if(page=="checkpoint") progress.chapter-1 else progress.chapter).encode()).commit()
         if(savedParkingPage) {
             val base=ParkingDraft.preset(0)
-            val library=if(page=="parking-library-empty") ParkingLibrary() else ParkingLibrary()
+            var library=if(page=="parking-library-empty") ParkingLibrary() else ParkingLibrary()
                 .save(if(ru) "У дома" else "At home",base).save(if(ru) "У работы" else "At work",ParkingDraft.preset(1))
+            val shared=SharedParking(if(ru) "Гараж друга" else "Friend's garage",ParkingDraft.preset(2))
+            if(page=="parking-import-duplicate") library=library.save(shared.name,shared.draft)
             val working=if(page=="parking-unsaved") base.copy(barriers=base.barriers.drop(1)) else base
             prefs.edit().putString("customLibrary",library.encode()).putString("customDraft",working.encode())
                 .putString("customDraftId",if(library.entries.isEmpty()) "" else "1").commit()
+            if(linkPage && page!="parking-share") ParkingLinkInbox.receive(when(page) {
+                "parking-import-empty"->"";"parking-import-invalid"->"parkingcoach://p/not-a-valid-link";else->ParkingLinks.encode(shared)
+            })
         }
         val launchPage=when {savedParkingPage->"custom";page in listOf("custom","dimensions")->"custom";page=="progress"->"progress";else->"learn"}
         val intent=Intent(context,MainActivity::class.java).putExtra("language",language).putExtra("page",launchPage)
@@ -99,6 +106,7 @@ class TextFitDeviceTest {
                 "parking-save" -> tap(if(ru) "Сохранить" else "Save")
                 "parking-unsaved" -> {tap(if(ru) "Сохранённые парковки" else "Saved parkings");tap(if(ru) "Новая парковка" else "New parking")}
                 "parking-delete" -> {tap(if(ru) "Сохранённые парковки" else "Saved parkings");tap("saved-delete-2")}
+                "parking-share" -> {tap(if(ru) "Сохранённые парковки" else "Saved parkings");tap("saved-share-2")}
             }
             var checked=0;var nav=0;var starRows=0;val problems=mutableListOf<String>()
             val resultBounds=mutableMapOf<String, androidx.compose.ui.geometry.Rect>()

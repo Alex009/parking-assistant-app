@@ -1,6 +1,7 @@
 package ru.alex009.apps.parking.assistant
 
 import android.os.Bundle
+import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -11,6 +12,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         appContext = applicationContext
+        receiveLink(intent)
         enableEdgeToEdge()
         val capture = applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0
         setContent {
@@ -19,6 +21,17 @@ class MainActivity : ComponentActivity() {
                 startLanguage = if (capture) intent.getStringExtra("language") else null,
                 startPage = if (capture) intent.getStringExtra("page") else null,
             )
+        }
+    }
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        receiveLink(intent)
+    }
+    private fun receiveLink(intent: Intent) {
+        if (intent.action == Intent.ACTION_VIEW && !intent.getBooleanExtra("parkingLinkReceived", false)) intent.dataString?.let {
+            ParkingLinkInbox.receive(it)
+            intent.putExtra("parkingLinkReceived", true)
         }
     }
 }

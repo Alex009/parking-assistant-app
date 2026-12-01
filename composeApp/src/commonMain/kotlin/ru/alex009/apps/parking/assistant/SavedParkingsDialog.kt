@@ -18,7 +18,8 @@ import androidx.compose.ui.window.Dialog
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable internal fun SavedParkingsDialog(library: ParkingLibrary, copy: Copy, close: () -> Unit,
-    create: () -> Unit, edit: (Long) -> Unit, practice: (Long) -> Unit, delete: (Long) -> Unit) {
+    create: () -> Unit, edit: (Long) -> Unit, practice: (Long) -> Unit, delete: (Long) -> Unit,
+    share: (Long) -> Unit, importLink: () -> Unit) {
     val previews = LocalDensity.current.fontScale < 1.5f
     Dialog(onDismissRequest = close) {
         Surface(shape = Rounded) {
@@ -49,6 +50,9 @@ import androidx.compose.ui.window.Dialog
                                     }) {
                                         Text(copy.t("Practice", "Практика"), fontSize = 12.sp)
                                     }
+                                    TextButton(onClick = { share(entry.id) }, modifier = Modifier.testTag("saved-share-${entry.id}")) {
+                                        Text(copy.t("Share", "Поделиться"), fontSize = 12.sp)
+                                    }
                                     IconButton(onClick = { delete(entry.id) }, modifier = Modifier.testTag("saved-delete-${entry.id}")) {
                                         Icon(Icons.Default.Delete, copy.t("Delete ${entry.name}", "Удалить ${entry.name}"), Modifier.size(20.dp), tint = Muted)
                                     }
@@ -62,6 +66,7 @@ import androidx.compose.ui.window.Dialog
                 Spacer(Modifier.height(16.dp))
                 Primary(copy.t("New parking", "Новая парковка"), compactText = copy.t("Create", "Создать"),
                     modifier = Modifier.testTag("saved-new").semantics { contentDescription = copy.t("New parking", "Новая парковка") }, onClick = create)
+                TextButton(onClick = importLink, modifier = Modifier.fillMaxWidth()) { Text(copy.t("Add from link", "Добавить по ссылке")) }
                 TextButton(onClick = close, modifier = Modifier.fillMaxWidth()) { Text(copy.t("Back to editor", "К редактору")) }
             }
         }

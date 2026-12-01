@@ -31,8 +31,8 @@ import kotlinx.coroutines.delay
     fun openHints() {
         showHints = true
     }
-    LaunchedEffect(options, showHints) {
-        if (options || showHints) { session.direction = 0; session.demoPlaying = false }
+    LaunchedEffect(options, showHints, ParkingLinkInbox.pending) {
+        if (options || showHints || ParkingLinkInbox.pending != null) { session.direction = 0; session.demoPlaying = false }
     }
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner, session) {

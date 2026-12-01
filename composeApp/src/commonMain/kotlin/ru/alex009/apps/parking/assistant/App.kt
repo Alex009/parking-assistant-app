@@ -34,6 +34,7 @@ fun App(startLesson: String? = null, startLanguage: String? = null, startPage: S
     val copy = Copy(language)
     var progress by remember { mutableStateOf(LearningProgress.decode(readPreference("progress"))) }
     var page by remember { mutableStateOf(startPage ?: "learn") }
+    var libraryRevision by remember { mutableStateOf(0) }
     var selected by remember { mutableStateOf((campaignIndex(startLesson.orEmpty())?.let { campaignLesson(it) } ?: lessons().find { it.id == startLesson })?.let { it to true }) }
     var showCity by remember { mutableStateOf(false) }
     var viewedCity by remember { mutableStateOf<Int?>(null) }
@@ -67,7 +68,7 @@ fun App(startLesson: String? = null, startLanguage: String? = null, startPage: S
                 } else Column(Modifier.fillMaxSize()) {
                     if (page != "custom") Header(copy, if(page == "learn") ({ showCity = true }) else null) { settings = true }
                     if (page == "custom") Box(Modifier.weight(1f).fillMaxWidth()) {
-                        SituationEditor(copy) { lesson, hints -> selected = lesson to hints }
+                        SituationEditor(copy, libraryRevision, onLibraryShown = { libraryRevision = 0 }) { lesson, hints -> selected = lesson to hints }
                     } else key(page) {
                         val journeyScroll = rememberScrollState()
                         var viewportHeight by remember { mutableStateOf(0) }
@@ -103,6 +104,15 @@ fun App(startLesson: String? = null, startLanguage: String? = null, startPage: S
                     text = { Text(copy.t("This removes your lesson results and practice history on this device.", "Результаты уроков и история практики на этом устройстве будут удалены.")) },
                     confirmButton = { TextButton(onClick = { progress = LearningProgress(); writePreference("progress", progress.encode()); confirmReset = false }) { Text(copy.t("Reset", "Сбросить")) } },
                     dismissButton = { TextButton(onClick = { confirmReset = false }) { Text(copy.t("Cancel", "Отмена")) } })
+                ParkingLinkInbox.pending?.let { incoming -> key(incoming.sequence) {
+                    val library = remember(incoming.sequence) { ParkingLibrary.decode(readPreference("customLibrary")) }
+                    ParkingImportDialog(incoming, library, copy, close = { ParkingLinkInbox.dismiss(incoming.sequence) }) { parking ->
+                        val latest = ParkingLibrary.decode(readPreference("customLibrary"))
+                        if (latest.findShared(parking) == null) writePreference("customLibrary", latest.save(parking.name, parking.draft).encode())
+                        selected = null; page = "custom"; libraryRevision++
+                        ParkingLinkInbox.dismiss(incoming.sequence)
+                    }
+                } }
             }
         }
     }
