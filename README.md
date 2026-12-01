@@ -4,7 +4,7 @@ Free, offline parking education built with Kotlin Multiplatform and Compose for 
 
 Android 6.0 and newer (API 23), including Android 6.0.1, are supported.
 
-Version **0.4.0 (7)** turns the journey into a procedurally drawn city with ten visual district themes, a moving car and a revisitable city atlas. It includes ten-stop chapters, checkpoint celebrations, stars/XP, a personal parking-layout editor with named saved variants and bounded route search, and a visible multi-turn steering wheel with R/D gears and pedals. Saved layouts can be edited, copied, practiced repeatedly and shared with friends through compact offline deep links. Six basic lessons, rewind and daily practice remain available. English and Russian are included. No ads, accounts, purchases or remote analytics.
+Version **0.4.0 (7)** turns the journey into a procedurally drawn city with ten visual district themes, a moving car and a revisitable city atlas. It includes ten-stop chapters, checkpoint celebrations, stars/XP, a personal parking-layout editor with named saved variants and bounded route search, and a visible multi-turn steering wheel with R/D gears and pedals. Saved layouts can be edited, copied, practiced repeatedly and shared with friends through compact offline deep links. Six basic lessons, rewind and daily practice remain available. English and Russian are included. No ads, accounts or purchases. Optional usage collection through Firebase Analytics can be disabled in Settings.
 
 ## Build
 
@@ -35,6 +35,7 @@ See [release instructions](docs/release.md) for signing. Do not replace or commi
 - [Journey, generator and personal rehearsal design](docs/v0.3-design.md)
 - [Verification evidence](docs/verification.md)
 - [Text fitting and responsive layout](docs/ui-layout.md)
+- [Firebase analytics and retention reports](docs/analytics.md)
 
 ## Architecture
 
@@ -47,6 +48,7 @@ See [release instructions](docs/release.md) for signing. Do not replace or commi
 - `SavedParkings.kt` / `SavedParkingsDialog.kt`: named local layouts, independent snapshots, stable identities, reusable practice and collection management. The editor remains the initial screen.
 - `ResultSharing.kt`: earned-result cards with the actual scene, driven path, stars and statistics; native image sharing with the Google Play download link. See [result sharing](docs/result-sharing.md).
 - `CityMapModel.kt`, `CityMapDrawing.kt`, `CityJourneyMap.kt`: independent seeded city art, ten district themes, accessible stop buttons and a lazy city atlas.
+- `Analytics.kt` / `DrivingAnalytics.kt`: shared event schema, foreground attempt timing, interrupted-attempt checkpoints and native Firebase adapters.
 - `Progress.kt` and platform storage files: versioned local preferences, language and local-calendar dates.
 - `commonTest`: geometry, 1000 distinct safe campaign routes, guided chapter completion, planner, persistence migration and steering/camera tests.
 - `androidInstrumentedTest`: a physics-driven first-chapter run and persisted checkpoint validation.
@@ -54,5 +56,6 @@ See [release instructions](docs/release.md) for signing. Do not replace or commi
 - `scripts/check_parking_links.py`: cold/warm URI routing, share sheet, clipboard, exact import and link-dialog layouts.
 - `scripts/check_saved_parkings.py`: save/copy/edit/practice/delete flow, process restart and saved-parking dialog layout checks.
 - `scripts/check_result_sharing.py`: PNG export, native image sharing, download caption and result-dialog layouts.
+- `scripts/check_analytics.py`: real UI events through Firebase, persisted opt-out, HTTP 204 and settings layouts.
 
-The Android build requires no internet permission. The app is an educational model; it does not reproduce a real driver's view or establish transfer to real-world driving.
+Firebase Analytics uses internet access; lessons and the editor remain usable offline. The app is an educational model; it does not reproduce a real driver's view or establish transfer to real-world driving.

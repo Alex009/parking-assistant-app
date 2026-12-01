@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "887385125063",
+    "project_id": "parking-assistant-e39c1",
+    "storage_bucket": "parking-assistant-e39c1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:887385125063:android:10162368332596d7270ee2",
+        "android_client_info": {
+          "package_name": "dev.icerock.parking.assistant"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBCMXH1e9tWb9jbDPtbEdih3nz-mOVsJ5Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

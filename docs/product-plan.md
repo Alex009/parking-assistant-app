@@ -39,3 +39,7 @@ For release review, compare equal windows and consistent countries/traffic sourc
 ## Deliberately deferred
 
 Cockpit 3D, real-car model database, scene sharing, cloud sync and notifications. First validate the educational loop and instructor demand. Daily exercises are deterministic local scenarios; no server, live content or machine-learning claims are involved.
+
+## Analytics update — 1 December 2026
+
+The later Firebase Analytics implementation supersedes the earlier no-telemetry scope above. Lessons remain offline; optional usage collection measures learning funnels and retention. See [analytics.md](analytics.md) for events, interpretation and setup.

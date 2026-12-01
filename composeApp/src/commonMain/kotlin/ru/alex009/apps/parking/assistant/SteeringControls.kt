@@ -67,7 +67,7 @@ fun wheelDragDelta(previous: Point, next: Point, cx: Float, cy: Float): Float {
     val largeText=LocalDensity.current.fontScale>=1.5f
     Column(Modifier.fillMaxWidth().background(Color.White).padding(horizontal = 12.dp, vertical = 8.dp)) {
         if (s.demonstration) {
-            Slider(s.demoIndex, onValueChange = { s.demoPlaying = false; s.seek(it) }, valueRange = 0f..s.lesson.route.lastIndex.toFloat(), modifier = Modifier.semantics { contentDescription = copy.t("Demonstration timeline", "Ход демонстрации") })
+            Slider(s.demoIndex, onValueChange = { s.demoPlaying = false; s.seek(it) }, onValueChangeFinished = { s.analytics?.action("demo_seek") }, valueRange = 0f..s.lesson.route.lastIndex.toFloat(), modifier = Modifier.semantics { contentDescription = copy.t("Demonstration timeline", "Ход демонстрации") })
             if(largeText) {
                 Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)) {
                     SteeringWheel(s.steering,copy,120.dp,s.lesson.vehicle.maxHandwheelAngle,enabled=false) { }
@@ -76,7 +76,7 @@ fun wheelDragDelta(previous: Point, next: Point, cx: Float, cy: Float): Float {
                         Text(copy.t("Gear ${if(s.lesson.steps[s.lesson.route[s.demoIndex.toInt()].stage].distance<0) "R" else "D"}","Передача ${if(s.lesson.steps[s.lesson.route[s.demoIndex.toInt()].stage].distance<0) "R" else "D"}"),fontSize=11.sp,lineHeight=15.sp)
                     }
                 }
-                TextButton(onClick={if(s.demoIndex>=s.lesson.route.lastIndex)s.seek(0f);s.demoPlaying=!s.demoPlaying},Modifier.fillMaxWidth()) {
+                TextButton(onClick={if(s.demoIndex>=s.lesson.route.lastIndex)s.seek(0f);s.demoPlaying=!s.demoPlaying;s.analytics?.action(if(s.demoPlaying) "demo_play" else "demo_pause")},Modifier.fillMaxWidth()) {
                     Text(copy.t(if(s.demoPlaying) "Pause" else "Play",if(s.demoPlaying) "Пауза" else "Смотреть"),fontSize=12.sp,lineHeight=16.sp)
                 }
                 Primary(copy.t("Your turn","Попробовать"), compactText = copy.t("Drive", "Ехать")) {s.reset()}
@@ -85,7 +85,7 @@ fun wheelDragDelta(previous: Point, next: Point, cx: Float, cy: Float): Float {
                 Column(Modifier.weight(1f)) {
                     Text(steeringPosition(s.steering,copy,s.lesson.vehicle.maxHandwheelAngle),fontSize=11.sp,lineHeight=15.sp,color=Ink,fontWeight=FontWeight.Bold)
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        TextButton(onClick={if(s.demoIndex>=s.lesson.route.lastIndex)s.seek(0f);s.demoPlaying=!s.demoPlaying}) {Text(copy.t(if(s.demoPlaying) "Pause" else "Play",if(s.demoPlaying) "Пауза" else "Смотреть"),fontSize=12.sp)}
+                        TextButton(onClick={if(s.demoIndex>=s.lesson.route.lastIndex)s.seek(0f);s.demoPlaying=!s.demoPlaying;s.analytics?.action(if(s.demoPlaying) "demo_play" else "demo_pause")}) {Text(copy.t(if(s.demoPlaying) "Pause" else "Play",if(s.demoPlaying) "Пауза" else "Смотреть"),fontSize=12.sp)}
                         Text(copy.t("Gear ${if(s.lesson.steps[s.lesson.route[s.demoIndex.toInt()].stage].distance<0) "R" else "D"}","Передача ${if(s.lesson.steps[s.lesson.route[s.demoIndex.toInt()].stage].distance<0) "R" else "D"}"),fontSize=11.sp,color=Muted)
                     }
                     Primary(copy.t("Your turn", "Попробовать"), compactText = copy.t("Drive", "Ехать")) { s.reset() }
@@ -96,7 +96,7 @@ fun wheelDragDelta(previous: Point, next: Point, cx: Float, cy: Float): Float {
                 val wheelSize = minOf((maxWidth - 12.dp) * .52f, if (compact) 168.dp else 196.dp)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.width(wheelSize), horizontalAlignment = Alignment.CenterHorizontally) {
-                        SteeringWheel(s.steering, copy, wheelSize, s.lesson.vehicle.maxHandwheelAngle) { s.steering = it }
+                        SteeringWheel(s.steering, copy, wheelSize, s.lesson.vehicle.maxHandwheelAngle) { s.analytics?.firstAction("steer"); s.steering = it }
                         Text("${if (s.steering < -.003f) "← " else if (s.steering > .003f) "→ " else ""}${abs(s.steering * s.lesson.vehicle.maxHandwheelAngle).roundToInt()}°",
                             fontSize = 11.sp, lineHeight = 15.sp, fontWeight = FontWeight.Bold, color = Ink, textAlign = TextAlign.Center)
                     }

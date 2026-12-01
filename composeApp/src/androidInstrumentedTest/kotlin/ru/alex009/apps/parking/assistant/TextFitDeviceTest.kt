@@ -132,6 +132,8 @@ class TextFitDeviceTest {
                         val clipped=result.multiParagraph.didExceedMaxLines || result.multiParagraph.height>result.size.height+1f ||
                             (0 until result.lineCount).any { result.isLineEllipsized(it) }
                         if(tooWide || clipped) problems += "Overflow: $text (${result.size}, ${result.lineCount} lines)"
+                        if(page=="settings" && node.config.getOrNull(SemanticsProperties.TestTag)=="settings-heading" && node.boundsInWindow.height+1f<result.size.height)
+                            problems += "Clipped settings heading"
                         if(page=="completion" && text==(if(ru) "Получилось!" else "You parked it!") && node.boundsInWindow.height+1f<result.size.height)
                             problems += "Clipped result heading"
                         if(page=="completion" && node.config.getOrNull(SemanticsProperties.TestTag)=="result-score" && node.boundsInWindow.height+1f<result.size.height)

@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.*
 import androidx.compose.ui.window.Dialog
 
 @Composable internal fun ParkingShareDialog(entry: SavedParking, copy: Copy, close: () -> Unit) {
+    AnalyticsScreen("parking_share")
     val link = remember(entry) { ParkingLinks.encode(entry) }
     val clipboard = LocalClipboardManager.current
     var copied by remember { mutableStateOf(false) }
@@ -30,8 +31,12 @@ import androidx.compose.ui.window.Dialog
                     SelectionContainer { Text(link, Modifier.testTag("parking-share-link"), fontSize = 11.sp, lineHeight = 16.sp, color = Muted) }
                 }
                 Spacer(Modifier.height(20.dp))
-                Primary(copy.t("Share", "Поделиться"), onClick = { shareParkingLink(link) })
-                TextButton(onClick = { clipboard.setText(AnnotatedString(link)); copied = true }, modifier = Modifier.fillMaxWidth()) {
+                Primary(copy.t("Share", "Поделиться"), onClick = {
+                    Analytics.event("share_requested", "content_type" to "parking_link")
+                    try { shareParkingLink(link); Analytics.event("share", "content_type" to "parking_link", "method" to "system", "status" to "sheet_opened") }
+                    catch (_: Exception) { Analytics.event("share_error", "content_type" to "parking_link") }
+                })
+                TextButton(onClick = { clipboard.setText(AnnotatedString(link)); copied = true; Analytics.event("share", "content_type" to "parking_link", "method" to "clipboard", "status" to "copied") }, modifier = Modifier.fillMaxWidth()) {
                     Text(copy.t(if (copied) "Link copied" else "Copy link", if (copied) "Ссылка скопирована" else "Копировать ссылку"))
                 }
                 TextButton(onClick = close, modifier = Modifier.fillMaxWidth()) { Text(copy.t("Done", "Готово")) }
@@ -42,10 +47,16 @@ import androidx.compose.ui.window.Dialog
 
 @Composable internal fun ParkingImportDialog(request: PendingParkingLink, library: ParkingLibrary, copy: Copy,
     close: () -> Unit, add: (SharedParking) -> Unit) {
+    AnalyticsScreen("parking_import")
     var link by remember(request.sequence) { mutableStateOf(request.value) }
     val decoded = remember(link) { ParkingLinks.decode(link) }
     val parking = (decoded as? ParkingLinkResult.Valid)?.parking
     val existing = parking?.let { library.findShared(it) }
+    val seen = remember(request.sequence) { mutableSetOf<String>() }
+    val status = when(decoded) { is ParkingLinkResult.Valid -> "valid"; ParkingLinkResult.Unsupported -> "unsupported"; else -> if(link.isBlank()) "empty" else "invalid" }
+    LaunchedEffect(status) {
+        if (seen.add(status)) Analytics.event("parking_import_preview", "status" to status, "entry_point" to if(request.value.isBlank()) "manual" else "app_link")
+    }
     val clipboard = LocalClipboardManager.current
     Dialog(onDismissRequest = close) {
         Surface(shape = Rounded) {

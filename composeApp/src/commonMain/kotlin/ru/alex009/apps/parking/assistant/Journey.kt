@@ -65,7 +65,7 @@ import kotlin.math.roundToInt
     OutlinedButton(onClick=own,Modifier.fillMaxWidth().heightIn(min=52.dp),shape=SmallRounded) { Text(copy.t("Recreate my parking situation", "Разобрать свою парковку"),fontSize=13.sp) }
     Spacer(Modifier.height(20.dp))
     DailyCard(copy,p,today) { open(dailyLesson(today),false) }
-    TextButton(onClick={basics=!basics},Modifier.fillMaxWidth()) { Text(copy.t("Basic lessons", "Базовые уроки")) }
+    TextButton(onClick={basics=!basics; Analytics.feature("basic_lessons", if(basics) "expand" else "collapse")},Modifier.fillMaxWidth()) { Text(copy.t("Basic lessons", "Базовые уроки")) }
     if(basics) lessons().forEach { LessonRow(it,copy,p.best[it.id]?:0) {open(it,true)};Spacer(Modifier.height(6.dp)) }
 }
 private fun compactNumber(value:Int):String = when {

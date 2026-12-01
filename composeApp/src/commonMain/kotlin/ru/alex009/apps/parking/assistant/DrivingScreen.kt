@@ -26,11 +26,17 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.*
 
 @Composable fun DrivingScreen(lesson: Lesson, copy: Copy, hintsInitially: Boolean, onBack: () -> Unit,
-    onComplete: (Int) -> Unit, onNext: () -> Unit, onEdit: (() -> Unit)? = null) {
+    onComplete: (Int) -> Unit, onNext: () -> Unit, onEdit: (() -> Unit)? = null, entryPoint: String = "unknown") {
     val session = remember { DriveSession(lesson, hintsInitially) }; val latestFinish by rememberUpdatedState(onComplete)
+    val telemetry = remember(session) { DrivingAnalytics(session, entryPoint) }
+    DisposableEffect(session) {
+        session.analytics = telemetry; telemetry.start()
+        onDispose { telemetry.dispose(); session.analytics = null }
+    }
     var options by remember { mutableStateOf(false) }
     var showHints by remember { mutableStateOf(false) }
     fun openHints() {
+        telemetry.action("hints_open")
         showHints = true
     }
     LaunchedEffect(options, showHints, ParkingLinkInbox.pending) {
@@ -38,7 +44,11 @@ import kotlinx.coroutines.*
     }
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner, session) {
-        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_PAUSE) { session.direction = 0; session.demoPlaying = false } }
+        telemetry.foreground(owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) telemetry.foreground(true)
+            if (event == Lifecycle.Event.ON_PAUSE) { telemetry.foreground(false); session.direction = 0; session.demoPlaying = false }
+        }
         owner.lifecycle.addObserver(observer); onDispose { owner.lifecycle.removeObserver(observer); session.direction = 0 }
     }
     LaunchedEffect(session) {
@@ -48,6 +58,8 @@ import kotlinx.coroutines.*
             session.tick(dt, latestFinish)
         }
     }
+    if (options) AnalyticsScreen("driving_options")
+    if (showHints) AnalyticsScreen("step_hints")
     BoxWithConstraints(Modifier.fillMaxSize()) {
     val landscape = maxWidth > maxHeight && maxWidth > 520.dp
     val compactControls = maxWidth <= 360.dp || landscape
@@ -63,9 +75,9 @@ import kotlinx.coroutines.*
                     Divider()
                     DropdownMenuItem(onClick={options=false;openHints()}) {Text(copy.t("Step hints", "Подсказки шагов"))}
                     DropdownMenuItem(onClick={options=false;if(lesson.steps.isNotEmpty())session.demo()else onEdit?.invoke()}) {Text(copy.t(if(lesson.steps.isNotEmpty())"Show maneuver"else"Edit layout",if(lesson.steps.isNotEmpty())"Показать манёвр"else"Изменить схему"))}
-                    DropdownMenuItem(onClick={options=false;session.hints=!session.hints}) {Text(copy.t(if(session.hints)"Turn hints off"else"Turn hints on",if(session.hints)"Выключить помощь"else"Включить помощь"))}
+                    DropdownMenuItem(onClick={options=false;session.hints=!session.hints;telemetry.action(if(session.hints) "guidance_on" else "guidance_off")}) {Text(copy.t(if(session.hints)"Turn hints off"else"Turn hints on",if(session.hints)"Выключить помощь"else"Включить помощь"))}
                     DropdownMenuItem(onClick={options=false;session.undo()},enabled=session.distance>0||session.contact||session.boundary) {Text(copy.t("Rewind", "Откатить попытку"))}
-                    DropdownMenuItem(onClick={options=false;session.slow=!session.slow}) {Text(copy.t(if(session.slow)"Normal pace"else"Precision pace",if(session.slow)"Обычная скорость"else"Очень медленная скорость"))}
+                    DropdownMenuItem(onClick={options=false;session.slow=!session.slow;telemetry.action(if(session.slow) "precision_on" else "precision_off")}) {Text(copy.t(if(session.slow)"Normal pace"else"Precision pace",if(session.slow)"Обычная скорость"else"Очень медленная скорость"))}
                     DropdownMenuItem(onClick={options=false;session.reset()}) {Text(copy.t("Restart attempt", "Начать заново"))}
                 }
             }
@@ -89,7 +101,7 @@ import kotlinx.coroutines.*
             HintPanel(lesson, session, copy)
             Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(copy.t("Guidance on the scene", "Помощь на сцене"), Modifier.weight(1f))
-                Switch(checked = session.hints, onCheckedChange = { session.hints = it },
+                Switch(checked = session.hints, onCheckedChange = { session.hints = it; telemetry.action(if(it) "guidance_on" else "guidance_off") },
                     modifier = Modifier.semantics { contentDescription = copy.t("Guidance on the scene", "Помощь на сцене") })
             }
             Text(copy.t("Shows the route and turning space. Stops at each turning point when you follow the steps.",
@@ -110,6 +122,7 @@ import kotlinx.coroutines.*
     if (session.complete) ParkingResultDialog(session, copy, onBack, onNext)
 }
 @Composable internal fun ParkingResultDialog(session: DriveSession, copy: Copy, onBack: () -> Unit, onNext: () -> Unit) {
+    AnalyticsScreen("level_result")
     val lesson = session.lesson
     val measurer = rememberTextMeasurer()
     val scope = rememberCoroutineScope()
@@ -124,13 +137,15 @@ import kotlinx.coroutines.*
         TextButton(onClick = {
             if (sharing || !session.complete || session.demonstration) return@TextButton
             val result = session.resultSnapshot()
+            Analytics.event("share_requested", "content_type" to "result_image")
             sharing = true; shareError = false
             scope.launch {
                 try {
                     withFrameNanos { }
                     shareResultImage(renderParkingResult(result, copy, measurer), result.caption(copy))
+                    Analytics.event("share", "content_type" to "result_image", "method" to "system", "status" to "sheet_opened")
                 } catch (cancelled: CancellationException) { throw cancelled }
-                  catch (_: Exception) { shareError = true }
+                  catch (_: Exception) { shareError = true; Analytics.event("share_error", "content_type" to "result_image") }
                 finally { sharing = false }
             }
         }, enabled = !sharing, modifier = modifier.testTag("result-share").semantics { contentDescription = copy.t("Share result", "Поделиться результатом") }) {
@@ -172,7 +187,7 @@ import kotlinx.coroutines.*
                         }
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             TextButton(onClick = onBack, modifier = Modifier.weight(1f)) { ActionLabel(copy.t(if(lesson.custom) "Editor" else "Home", if(lesson.custom) "К редактору" else "Главная"), copy.t(if(lesson.custom) "Back" else "Home", if(lesson.custom) "Назад" else "Домой"), fontSize = 14.sp) }
-                            TextButton(onClick = { session.reset() }, modifier = Modifier.weight(1f)) {
+                            TextButton(onClick = { Analytics.feature("result", "retry"); session.reset() }, modifier = Modifier.weight(1f)) {
                                 ActionLabel(copy.t("Try again", "Повторить"), copy.t("Retry", "Ещё"), fontSize = 14.sp)
                             }
                         }
@@ -197,6 +212,7 @@ import kotlinx.coroutines.*
             camera = camera, modifier = Modifier.fillMaxSize().pointerInput(lesson.id) {
                 detectTransformGestures { _, pan, zoom, _ ->
                     val t = mapTransform(lesson, pixels.width.toFloat(), pixels.height.toFloat(), camera)
+                    s.analytics?.firstAction("map_gesture")
                     camera = camera.copy(x = camera.x - pan.x / t.scale, y = camera.y - pan.y / t.scale, zoom = (camera.zoom * zoom).coerceIn(.4f, 4f))
                 }
             }, impact = s.impact?.point, description = copy.t("Parking map. Your car is mint green. Park fully in the outlined green space.", "Схема парковки. Твоя машина мятного цвета. Поставь её целиком в зелёную зону."))
@@ -206,8 +222,8 @@ import kotlinx.coroutines.*
             }
         }
         Column(Modifier.align(Alignment.BottomEnd).padding(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            MapButton("+", copy.t("Zoom in", "Приблизить")) { camera = camera.copy(zoom = (camera.zoom * 1.3f).coerceAtMost(4f)) }
-            MapButton("⊙", copy.t("Fit layout", "Вся схема")) { camera = MapCamera.fit(lesson) }
+            MapButton("+", copy.t("Zoom in", "Приблизить")) { s.analytics?.action("map_zoom"); camera = camera.copy(zoom = (camera.zoom * 1.3f).coerceAtMost(4f)) }
+            MapButton("⊙", copy.t("Fit layout", "Вся схема")) { s.analytics?.action("map_fit"); camera = MapCamera.fit(lesson) }
         }
         Text(copy.t("1 m · top view", "1 м · вид сверху"), color = Color(0xFFBCD0DB), fontSize = 9.sp, modifier = Modifier.align(Alignment.BottomStart).padding(start = 14.dp, bottom = 18.dp))
         if (s.contact || s.boundary) Surface(Modifier.align(Alignment.BottomCenter).padding(start = 12.dp, end = 64.dp, bottom = 42.dp).widthIn(max = 400.dp), color = Color(0xFFFFE9DF), shape = SmallRounded) {

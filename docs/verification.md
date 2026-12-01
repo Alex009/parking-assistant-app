@@ -92,7 +92,7 @@ There are 16 promotional phone PNGs (eight per locale), two feature graphics, tw
 
 `scripts/check_release.py` checks localized text limits, 4–8 screenshots per locale, image sizes, video size/codec/duration, and 64-bit ELF load-segment alignment. Machine-readable results are in `asset-validation.json`. Android zip alignment is checked with `zipalign -c -P 16 -v 4`. A 16 KB system-image runtime test was not performed.
 
-The release manifest contains no internet, camera, microphone, contacts or location permission. The app-specific AndroidX dynamic-receiver permission remains. Test-runner dependencies are confined to the instrumented-test source set.
+The earlier offline-only release contained no internet permission. The Firebase analytics update adds internet/network access and removes advertising-ID/AdServices permissions; camera, microphone, contacts and device location remain absent. See `analytics.md`. The app-specific AndroidX dynamic-receiver permission remains. Test-runner dependencies are confined to the instrumented-test source set.
 
 The review APK uses a development signature. The release AAB is unsigned because existing upload-key credentials were not supplied. No keystore was changed. Signing, public privacy-policy hosting, optional YouTube upload and Google Play publication remain external release steps; none has been performed automatically.
 
@@ -107,3 +107,11 @@ Removed promotional/technical subtitles from the header, settings, journey, prog
 All 40 cases in `text-fit-checks.json` pass. The instrumented check measures rendered text, including dialog windows, one-line navigation and absence of ellipsis/clipping. Russian and English are checked on 320 dp portrait at 100%, 130% and 200% text, plus landscape at 130%. The largest-text cases also inspect settings, dimensions, checkpoint and demonstration. See `ui-layout.md` for the method and reproduction steps. Updated captures and the promo use the compact navigation and controls.
 
 The revised descriptive navigation labels are checked separately in `navigation-checks.json`. The eight cases exercise every tab in both languages at 100%, 130% and 200% text and landscape at 130%. Width is allocated to full labels before using a shorter middle caption. Other text-layout evidence is retained from the unchanged screens.
+
+## Firebase Analytics — 1 December 2026
+
+The analytics update uses the provided Android/iOS client configs for `parking-assistant-e39c1`. The final Android unit suite passes 51 tests (including eight analytics tests), debug lint has no errors, and shared iOS compilation plus the full Xcode simulator app build pass. The Android UI integration test verifies the collection switch, its persisted setting, actual editor/save/copy/result-share actions and the real Firebase adapter. Firebase accepted its event upload with HTTP 204; SDK logs show the numeric schema parameters without invalid-name/parameter-limit errors. Six RU/EN settings cases include standard text, 200% text and landscape; both heading visibility and text fitting are checked. See [analytics-checks.json](analytics-checks.json).
+
+The iOS simulator initializes Analytics 12.11.0 with collection enabled and the advertising identity dependency absent; its Analytics upload endpoint returned HTTP 204. This was an unsigned simulator build, whose Firebase Installations helper also logged a Keychain `-34018` warning; physical iOS release signing was not tested. No iOS share-sheet interaction or Firebase-console dashboard inspection is implied by these checks.
+
+The review APK was installed on the connected LG K200 with `adb install -r`, retaining existing app data, and MainActivity resumed successfully. DebugView mode is enabled on that development device. GA4 custom definitions, BigQuery export and dashboard configuration have not been created automatically; the event dictionary and instructions are in [analytics.md](analytics.md). The hosted privacy policy and store declarations still need their described release updates before publication.

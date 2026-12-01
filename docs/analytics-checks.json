@@ -1,0 +1,45 @@
+{
+  "realUiAndNativeAdapterPassed": true,
+  "persistedCollectionSwitchPassed": true,
+  "privateParkingContentAbsent": true,
+  "firebaseUploadHttp204": true,
+  "ga4CustomDefinitionsCreated": false,
+  "layouts": [
+    {
+      "configuration": "phone",
+      "language": "ru",
+      "fontScale": 1,
+      "passed": true
+    },
+    {
+      "configuration": "phone",
+      "language": "en",
+      "fontScale": 1,
+      "passed": true
+    },
+    {
+      "configuration": "large-font",
+      "language": "ru",
+      "fontScale": 2,
+      "passed": true
+    },
+    {
+      "configuration": "large-font",
+      "language": "en",
+      "fontScale": 2,
+      "passed": true
+    },
+    {
+      "configuration": "landscape",
+      "language": "ru",
+      "fontScale": 1.3,
+      "passed": true
+    },
+    {
+      "configuration": "landscape",
+      "language": "en",
+      "fontScale": 1.3,
+      "passed": true
+    }
+  ]
+}

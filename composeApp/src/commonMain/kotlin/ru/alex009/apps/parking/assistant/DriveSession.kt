@@ -5,6 +5,7 @@ import kotlin.math.abs
 
 private data class Snapshot(val pose: Pose, val steering: Float, val distance: Float, val changes: Int, val lastDirection: Int, val stage: Int = 0, val guideTravel: Float = 0f, val followsReference: Boolean = true, val gear: Int = -1)
 @Stable class DriveSession(val lesson: Lesson, hintsInitially: Boolean) {
+    internal var analytics: DrivingAnalytics? = null
     var pose by mutableStateOf(lesson.initial)
     var steering by mutableStateOf(0f)
     var direction by mutableStateOf(0)
@@ -32,15 +33,17 @@ private data class Snapshot(val pose: Pose, val steering: Float, val distance: F
     private var demoPause = 0f
     private var guideTravel = 0f
     private var followsReference = true
-    fun reset() {
+    private fun resetState() {
         pose = lesson.initial; steering = 0f; direction = 0; contact = false; boundary = false; impact = null
         gear = if ((lesson.steps.firstOrNull()?.distance ?: -1f) < 0) -1 else 1; braking = false
         hits = 0; distance = 0f; changes = 0; lastDirection = 0; demonstration = false; demoPlaying = false
         guideTravel=0f; followsReference=true; demoIndex = 0f; demoPause=0f; complete = false; trail = listOf(pose); guidedStage = 0; checkpoint = false
         history = mutableListOf(Snapshot(pose, steering, 0f, 0, 0, gear=gear)); historyClock = 0f
     }
-    fun demo() { reset(); demonstration = true; demoPlaying = true }
+    fun reset() { analytics?.end("restart"); resetState(); analytics?.start() }
+    fun demo() { analytics?.demoStart(); resetState(); demonstration = true; demoPlaying = true }
     fun undo() {
+        analytics?.action("rewind")
         if (history.size <= 1) { pose = lesson.initial; steering=0f; gear=if((lesson.steps.firstOrNull()?.distance?:-1f)<0)-1 else 1; distance = 0f; changes = 0; lastDirection = 0; guidedStage = 0; guideTravel=0f; followsReference=true }
         else {
             val index = (history.lastIndex - 25).coerceAtLeast(0); val item = history[index]
@@ -59,6 +62,7 @@ private data class Snapshot(val pose: Pose, val steering: Float, val distance: F
         if (!contact && !boundary && !complete && !demonstration) move(.15f * direction, .16f, direction)
     }
     private fun move(travel: Float, dt: Float, moving: Int) {
+        analytics?.motion(dt)
         if (lastDirection != 0 && lastDirection != moving) changes++
         lastDirection = moving
         val step=lesson.steps.getOrNull(guidedStage)
@@ -67,8 +71,8 @@ private data class Snapshot(val pose: Pose, val steering: Float, val distance: F
         if(!following) followsReference=false
         val next = advance(pose, actual, steering, lesson.vehicle)
         when {
-            lesson.contact(next) -> { contact = true; impact = lesson.contactInfo(next); hits++; direction = 0 }
-            !lesson.inBounds(next) -> { boundary = true; direction = 0 }
+            lesson.contact(next) -> { contact = true; impact = lesson.contactInfo(next); hits++; direction = 0; analytics?.incident(false) }
+            !lesson.inBounds(next) -> { boundary = true; direction = 0; analytics?.incident(true) }
             else -> {
                 pose = next; distance += abs(actual); historyClock += dt
                 if(following) {
@@ -101,14 +105,14 @@ private data class Snapshot(val pose: Pose, val steering: Float, val distance: F
                     val stage=lesson.route[demoIndex.toInt()].stage
                     seek(demoIndex + dt * 1.4f / .035f)
                     if(lesson.route[demoIndex.toInt()].stage!=stage) demoPause=.8f
-                    if (demoIndex >= lesson.route.lastIndex) demoPlaying = false
+                    if (demoIndex >= lesson.route.lastIndex) { demoPlaying = false; analytics?.action("demo_complete") }
                 }
             }
             return
         }
         if (direction != 0 && !braking && !contact && !boundary) move(direction * dt * (if (slow) .5f else .95f), dt, direction)
         else if (direction == 0 && !contact && !boundary && distance > .5f && lesson.goal.contains(pose)) {
-            complete = true; stars = when (hits) { 0 -> 3; 1 -> 2; else -> 1 }; finish(stars)
+            complete = true; stars = when (hits) { 0 -> 3; 1 -> 2; else -> 1 }; analytics?.end("completed"); finish(stars)
         }
     }
 }

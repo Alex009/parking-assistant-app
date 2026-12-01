@@ -25,6 +25,9 @@ import kotlin.math.*
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable fun SituationEditor(copy: Copy, libraryRevision: Int = 0, onLibraryShown: () -> Unit = {}, open: (Lesson, Boolean) -> Unit) {
+    val editedKinds = remember { mutableSetOf<String>() }
+    val entered = remember { kotlin.time.TimeSource.Monotonic.markNow() }
+    fun editorEvent(action: String) = Analytics.event("editor_action", "action" to action)
     var library by remember { mutableStateOf(ParkingLibrary.decode(readPreference("customLibrary"))) }
     var draft by remember { mutableStateOf(ParkingDraft.decode(readPreference("customDraft")) ?: ParkingDraft.preset(0)) }
     var savedId by remember { mutableStateOf(readPreference("customDraftId")?.toLongOrNull()?.takeIf { id -> library.entries.any { it.id == id } }) }
@@ -56,6 +59,13 @@ import kotlin.math.*
     LaunchedEffect(ParkingLinkInbox.pending) {
         if (ParkingLinkInbox.pending != null) { job?.cancel(); planning = false }
     }
+    if (showSaved) AnalyticsScreen("saved_parkings")
+    if (saving) AnalyticsScreen("parking_save")
+    if (templates) AnalyticsScreen("editor_templates")
+    if (dimensions) AnalyticsScreen("editor_dimensions")
+    if (rotation) AnalyticsScreen("editor_rotation")
+    if (pendingAction != null && !saving) AnalyticsScreen("unsaved_changes")
+    LaunchedEffect(showSaved) { if (showSaved) Analytics.feature("saved_parkings", "open") }
     val current by rememberUpdatedState(draft)
     val currentCamera by rememberUpdatedState(camera)
     val currentLesson by rememberUpdatedState(canvasLesson)
@@ -63,11 +73,14 @@ import kotlin.math.*
         writePreference("customDraft", draft.encode())
         writePreference("customDraftId", savedId?.toString().orEmpty())
     }
-    DisposableEffect(Unit) { onDispose { persistWorking() } }
-    fun update(d: ParkingDraft) { job?.cancel(); planning = false; message = null; draft = d }
+    DisposableEffect(Unit) { onDispose { persistWorking(); Analytics.event("editor_exit", "elapsed_ms" to entered.elapsedNow().inWholeMilliseconds, "edit_kinds" to editedKinds.size) } }
+    fun update(d: ParkingDraft, action: String = "move_object") {
+        if (d != draft && editedKinds.add(action)) editorEvent(action)
+        job?.cancel(); planning = false; message = null; draft = d
+    }
     LaunchedEffect(draft, savedId) { delay(350); persistWorking() }
     fun replaceWorking(d: ParkingDraft, id: Long?) {
-        update(d); savedId = id; selected = -1
+        update(d, "load_layout"); savedId = id; selected = -1
         frame = d.lesson(); camera = MapCamera.fit(frame)
         persistWorking()
     }
@@ -78,6 +91,7 @@ import kotlin.math.*
     fun openSaved(id: Long, practice: Boolean) {
         // Resolve after an optional save so opening the same layout never restores an old snapshot.
         library.entries.firstOrNull { it.id == id }?.let { entry ->
+            Analytics.event("saved_parking", "action" to if(practice) "practice" else "edit", "library_count" to library.entries.size)
             replaceWorking(entry.draft, entry.id)
             if (practice) open(entry.lesson(), true)
         }
@@ -137,7 +151,7 @@ import kotlin.math.*
                 TextButton(onClick = { dimensions = true }, contentPadding = PaddingValues(3.dp)) { Text(copy.t("Dimensions", "Размеры"), fontSize = 11.sp) }
                 Row {
                 IconButton(onClick = { rotation = true }) { Icon(Icons.Default.Refresh, copy.t("Rotate selected object", "Повернуть выбранный объект"), Modifier.size(20.dp)) }
-                IconButton(onClick = { if (selected >= 0) { update(draft.copy(barriers = draft.barriers.filterIndexed { i,_ -> i != selected })); selected = -1 } }, enabled = selected >= 0) { Icon(Icons.Default.Delete, copy.t("Remove selected obstacle", "Удалить выбранное препятствие"), Modifier.size(20.dp)) }
+                IconButton(onClick = { if (selected >= 0) { update(draft.copy(barriers = draft.barriers.filterIndexed { i,_ -> i != selected }), "remove_obstacle"); selected = -1 } }, enabled = selected >= 0) { Icon(Icons.Default.Delete, copy.t("Remove selected obstacle", "Удалить выбранное препятствие"), Modifier.size(20.dp)) }
                 }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
@@ -145,7 +159,7 @@ import kotlin.math.*
                     TextButton(onClick = {
                         val w = if(kind == 0) 1.8f else if(kind == 1) .45f else .25f
                         val h = if(kind == 0) 4.4f else if(kind == 1) .45f else 5f
-                        update(draft.copy(barriers = draft.barriers + Barrier(camera.x - w / 2, camera.y - h / 2, w,h,kind == 0)))
+                        update(draft.copy(barriers = draft.barriers + Barrier(camera.x - w / 2, camera.y - h / 2, w,h,kind == 0)), "add_obstacle")
                         selected = draft.barriers.lastIndex
                     }, enabled = draft.barriers.size < 20, contentPadding = PaddingValues(3.dp)) { Text(label, fontSize = 11.sp) }
                 }
@@ -154,21 +168,32 @@ import kotlin.math.*
             if (note != null) Text(note, color = if (problemCopy != null) Color(0xFF9A4628) else Muted, fontSize = 11.sp, lineHeight = 15.sp, modifier = Modifier.padding(bottom = 4.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = {
+                    editorEvent("find_path")
+                    val planStarted = kotlin.time.TimeSource.Monotonic.markNow()
                     val snapshot = draft; val snapshotLesson = lesson; planning = true; message = null
+                    Analytics.event("planner_start", "obstacle_count" to snapshot.barriers.size)
                     job = scope.launch {
                         try {
                             val result = withContext(Dispatchers.Default) { planParking(snapshot) }
+                            Analytics.event("planner_result", "status" to if(result is PlanResult.Found) "found" else "not_found",
+                                "elapsed_ms" to planStarted.elapsedNow().inWholeMilliseconds, "obstacle_count" to snapshot.barriers.size)
                             if (draft == snapshot) when(result) {
                                 is PlanResult.Found -> { persistWorking(); open(snapshot.lesson(result.steps).copy(id = snapshotLesson.id, en = snapshotLesson.en, ru = snapshotLesson.ru), true) }
                                 is PlanResult.NotFound -> message = copy.t("No path found in this search. Try adjusting the layout, or rehearse manually.", "За это время путь не найден. Уточни схему или попробуй манёвр сам.")
                             }
+                        } catch (cancelled: CancellationException) {
+                            Analytics.event("planner_result", "status" to "cancelled", "elapsed_ms" to planStarted.elapsedNow().inWholeMilliseconds)
+                            throw cancelled
+                        } catch (error: Exception) {
+                            Analytics.event("planner_result", "status" to "error", "elapsed_ms" to planStarted.elapsedNow().inWholeMilliseconds)
+                            throw error
                         } finally { if (draft == snapshot) planning = false }
                     }
                 }, enabled = problem == null && !planning, modifier = Modifier.weight(1f).heightIn(min = 52.dp), shape = SmallRounded, contentPadding = PaddingValues(6.dp)) {
                     if (planning) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
                     else ActionLabel(copy.t("Find path", "Найти путь"), copy.t("Plan", "Маршрут"),fontSize=12.sp)
                 }
-                Button(onClick = { persistWorking(); open(lesson, true) }, enabled = problem == null,
+                Button(onClick = { editorEvent("rehearse"); persistWorking(); open(lesson, true) }, enabled = problem == null,
                     modifier = Modifier.weight(1f).heightIn(min = 52.dp), shape = SmallRounded, elevation = ButtonDefaults.elevation(0.dp), contentPadding = PaddingValues(6.dp)) {
                     ActionLabel(copy.t("Rehearse", "Попробовать"), copy.t("Manual", "Вручную"),fontSize=13.sp)
                 }
@@ -218,7 +243,7 @@ import kotlin.math.*
     }
     if (templates) AlertDialog(onDismissRequest = { templates = false }, title = { Text(copy.t("Start with a layout", "Начни с расстановки")) },
         text = { Column { listOf(copy.t("Parallel parking", "Параллельная парковка"), copy.t("Reverse into a bay", "Задним ходом в бокс"), copy.t("Forward into a bay", "Передом в бокс")).forEachIndexed { i,text ->
-            TextButton(onClick = { requestReplacement { replaceWorking(ParkingDraft.preset(i), null) } }, Modifier.fillMaxWidth()) { Text(text) }
+            TextButton(onClick = { requestReplacement { Analytics.event("editor_template", "template" to i); replaceWorking(ParkingDraft.preset(i), null) } }, Modifier.fillMaxWidth()) { Text(text) }
         } } }, confirmButton = { TextButton(onClick = { templates = false }) { Text(copy.t("Keep my layout", "Оставить мою схему")) } })
     if (rotation) {
         val angle=when(selected) {-1->draft.initial.heading;-2->draft.target.heading;else->draft.barriers.getOrNull(selected)?.angle?:0f}
@@ -230,7 +255,7 @@ import kotlin.math.*
                 return Pose(rear.x,rear.y,p.heading+delta)
             }
             update(when(selected) {-1->d.copy(initial=rotated(d.initial));-2->d.copy(target=rotated(d.target))
-                else->d.copy(barriers=d.barriers.mapIndexed {i,b->if(i==selected)b.copy(angle=value)else b})})
+                else->d.copy(barriers=d.barriers.mapIndexed {i,b->if(i==selected)b.copy(angle=value)else b})}, "rotate_object")
         }
         AlertDialog(onDismissRequest={rotation=false},title={Text(copy.t("Object direction", "Направление объекта"))},
             text={Column {
@@ -245,7 +270,7 @@ import kotlin.math.*
                 }
             }},confirmButton={TextButton(onClick={rotation=false}){Text(copy.t("Done", "Готово"))}})
     }
-    if (dimensions) DimensionsDialog(draft, selected, copy, change = { update(it) }, close = { dimensions = false })
+    if (dimensions) DimensionsDialog(draft, selected, copy, change = { update(it, "dimensions") }, close = { dimensions = false })
     if (showSaved) SavedParkingsDialog(library, copy, close = { showSaved = false },
         create = { requestReplacement { replaceWorking(freshDraft, null) } },
         edit = { id -> requestReplacement { openSaved(id, false) } },
@@ -255,6 +280,8 @@ import kotlin.math.*
     sharing?.let { entry -> ParkingShareDialog(entry, copy) { sharing = null } }
     if (saving) SaveParkingDialog(copy, saved?.name ?: copy.t("Parking ${library.nextId}", "Парковка ${library.nextId}"), saved != null,
         dismiss = { saving = false; pendingAction = null }) { name, separate ->
+            Analytics.event("saved_parking", "action" to if(separate) "copy" else if(savedId != null) "update" else "create",
+                "obstacle_count" to draft.barriers.size, "library_count" to library.entries.size)
             val updated = library.save(name, draft, if (separate) null else savedId)
             writePreference("customLibrary", updated.encode()); library = updated; savedId = updated.entries.first().id
             persistWorking(); saving = false; message = copy.t("Parking saved", "Парковка сохранена")
@@ -272,6 +299,7 @@ import kotlin.math.*
         ParkingChoiceDialog(title = copy.t("Delete parking?", "Удалить парковку?"),
             message = copy.t("“${entry.name}” will be removed from saved parkings.", "«${entry.name}» исчезнет из сохранённых парковок."),
             confirmLabel = copy.t("Delete", "Удалить"), confirm = {
+                Analytics.event("saved_parking", "action" to "delete", "library_count" to library.entries.size)
                 val updated = library.remove(entry.id); writePreference("customLibrary", updated.encode()); library = updated
                 if (savedId == entry.id) { savedId = null; persistWorking() }
                 deleteId = null
