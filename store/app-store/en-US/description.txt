@@ -1,0 +1,14 @@
+When should you turn the wheel? Where does the front of the car swing in reverse? Parking Coach makes parking geometry visible and gives you room to practice.
+
+• See corner trajectories. Explore how steering changes the path and the space the car needs to turn.
+• Watch a maneuver step by step. Pause, scrub and follow the steering wheel and gear. Then try it yourself.
+• Learn from a mistake. See where the car made contact, rewind and try another approach.
+• Rehearse a familiar spot. Arrange cars and obstacles, enter approximate dimensions and try your own parking layout.
+
+Practice parallel parking, forward and reverse bays, tighter spaces and pulling out. Start with basic lessons and explore fresh practice situations.
+
+No ads, purchases or sign-up. Lessons and the editor work offline. Usage analytics can be disabled in Settings.
+
+This is an educational model based on approximate measurements. It does not replace practical instruction or checking your real surroundings. Rehearse while safely stopped, before you begin driving.
+
+Support: parking-assistant@icerock.dev

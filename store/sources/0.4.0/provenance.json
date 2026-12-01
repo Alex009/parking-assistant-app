@@ -1,0 +1,53 @@
+{
+  "verifiedRequirementsOn": "2026-12-01",
+  "appVersion": "0.4.0",
+  "build": "7",
+  "applicationId": "dev.icerock.parking.assistant",
+  "applicationSourceCommit": "fa55886",
+  "android": {
+    "device": "Dedicated Android emulator",
+    "captureSize": [
+      1080,
+      2400
+    ],
+    "densityDpi": 420,
+    "fontScale": 1,
+    "captureScript": "scripts/capture_store_android.py"
+  },
+  "iphone": {
+    "device": "iPhone 17 Pro Max simulator",
+    "os": "iOS 26.1",
+    "captureSize": [
+      1320,
+      2868
+    ],
+    "textSize": "large",
+    "captureTest": "ParkingCoachUITests/testStoreLearningScreenshots",
+    "captureTests": [
+      "ParkingCoachUITests/testStoreLearningScreenshots",
+      "ParkingCoachUITests/testStoreRussianPhoneScreenshots"
+    ]
+  },
+  "ipad": {
+    "device": "iPad Pro 13-inch (M5) simulator",
+    "os": "iPadOS 26.1",
+    "captureSize": [
+      2064,
+      2752
+    ],
+    "textSize": "large",
+    "captureTest": "ParkingCoachUITests/testStoreLearningScreenshots",
+    "captureTests": [
+      "ParkingCoachUITests/testStoreLearningScreenshots",
+      "ParkingCoachUITests/testStoreRemainingTabletScreenshots"
+    ]
+  },
+  "states": [
+    "Live parallel-parking practice at full right lock after real pedal input; native corner trajectories visible",
+    "Native step-hint dialog at the steering-change checkpoint during normal practice",
+    "Actual vehicle contact from real steering and pedal input; native contact point and rewind action",
+    "Native manual layout editor"
+  ],
+  "provenance": "Debug capture builds of the real app. No generated UI, synthetic trajectory overlays, seeded rewards or user performance claims. Capture launch flags disable analytics and reset only the dedicated test app. Rendering preserves source proportions. iPhone export canvases share the same genuine iPhone capture; iPad uses its own tablet capture.",
+  "resourcePolicy": "Capture one simulator at a time; stop it before starting the next. Reuse completed device/locale panels. ImageMagick rendering is limited to two threads and runs after simulators are shut down."
+}

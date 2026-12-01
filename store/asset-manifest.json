@@ -1,98 +1,930 @@
 [
   {
-    "locale": "en-US",
-    "asset": "store/listings/en-US/images/phoneScreenshots/01-home.png",
-    "source": "store/raw/en-US/01-home.png",
-    "alt": "Your journey. A growing city. Explore colorful districts, ten stops at a time."
-  },
-  {
-    "locale": "en-US",
-    "asset": "store/listings/en-US/images/phoneScreenshots/02-guided.png",
-    "source": "store/raw/en-US/02-guided.png",
-    "alt": "See the wheel. Understand the turn. Full turns, tire angles and easy pedals."
-  },
-  {
-    "locale": "en-US",
-    "asset": "store/listings/en-US/images/phoneScreenshots/03-editor.png",
-    "source": "store/raw/en-US/03-editor.png",
-    "alt": "Your parking spot. Your rehearsal. Move cars, walls and the space. Set dimensions."
-  },
-  {
-    "locale": "en-US",
-    "asset": "store/listings/en-US/images/phoneScreenshots/04-plan.png",
-    "source": "store/raw/en-US/04-plan.png",
-    "alt": "Find one way in. Watch it first. Try a maneuver in your approximate layout."
-  },
-  {
-    "locale": "en-US",
-    "asset": "store/listings/en-US/images/phoneScreenshots/05-success.png",
-    "source": "store/raw/en-US/05-success.png",
-    "alt": "Your first park. Your first win. Earn stars. Build experience. Try again."
-  },
-  {
-    "locale": "en-US",
-    "asset": "store/listings/en-US/images/phoneScreenshots/06-progress.png",
-    "source": "store/raw/en-US/06-progress.png",
-    "alt": "Small steps. Visible progress. Completed stops, stars and practice history."
-  },
-  {
-    "locale": "en-US",
-    "asset": "store/listings/en-US/images/phoneScreenshots/07-checkpoint.png",
-    "source": "store/raw/en-US/07-checkpoint.png",
-    "alt": "A whole block. You did it! A checkpoint reveals ten new challenges."
-  },
-  {
-    "locale": "en-US",
-    "asset": "store/listings/en-US/images/phoneScreenshots/08-journal.png",
-    "source": "store/raw/en-US/08-journal.png",
-    "alt": "A city full of your progress. Open the atlas. Revisit every district."
-  },
-  {
+    "store": "google-play",
+    "platform": "android",
+    "family": "phoneScreenshots",
     "locale": "ru-RU",
-    "asset": "store/listings/ru-RU/images/phoneScreenshots/01-home.png",
-    "source": "store/raw/ru-RU/01-home.png",
-    "alt": "Твой путь. Твой растущий город. Разные районы. По десять остановок за раз."
+    "position": 1,
+    "asset": "store/listings/ru-RU/images/phoneScreenshots/01-trajectories.png",
+    "source": "store/sources/0.4.0/android/ru-RU/01-trajectories.png",
+    "sourceSha256": "ee8de0712af9e5c1246c7c42762a35bd30d6c521896d7ded028e05b5678fdb0a",
+    "size": [
+      1080,
+      1920
+    ],
+    "sourceSize": [
+      1080,
+      2400
+    ],
+    "screenSize": [
+      696,
+      1546
+    ],
+    "screenPlacement": [
+      192,
+      346
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Увидь траектории. Пойми поворот. Куда пойдут углы кузова при движении назад.",
+    "mode": "normal practice"
   },
   {
+    "store": "google-play",
+    "platform": "android",
+    "family": "phoneScreenshots",
     "locale": "ru-RU",
-    "asset": "store/listings/ru-RU/images/phoneScreenshots/02-guided.png",
-    "source": "store/raw/ru-RU/02-guided.png",
-    "alt": "Видишь руль — понимаешь поворот. Обороты, положение колёс и удобные педали."
+    "position": 2,
+    "asset": "store/listings/ru-RU/images/phoneScreenshots/02-steps.png",
+    "source": "store/sources/0.4.0/android/ru-RU/02-steps.png",
+    "sourceSha256": "c4459db19a1c93de36e71c3f1191b35ab6a5b7c557060341c8ff7e5191d30061",
+    "size": [
+      1080,
+      1920
+    ],
+    "sourceSize": [
+      1080,
+      2400
+    ],
+    "screenSize": [
+      696,
+      1546
+    ],
+    "screenPlacement": [
+      192,
+      346
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Когда крутить руль? Подсказки по шагам. Остановки в точках смены руля.",
+    "mode": "normal practice"
   },
   {
+    "store": "google-play",
+    "platform": "android",
+    "family": "phoneScreenshots",
     "locale": "ru-RU",
-    "asset": "store/listings/ru-RU/images/phoneScreenshots/03-editor.png",
-    "source": "store/raw/ru-RU/03-editor.png",
-    "alt": "Твоё место. Твоя репетиция. Расставь машины и препятствия. Задай размеры."
+    "position": 3,
+    "asset": "store/listings/ru-RU/images/phoneScreenshots/03-rewind.png",
+    "source": "store/sources/0.4.0/android/ru-RU/03-rewind.png",
+    "sourceSha256": "2c8aede002bd7507c7b74bc250acdeb25ab2ac2de2f45fefbd292f0e1dbb1531",
+    "size": [
+      1080,
+      1920
+    ],
+    "sourceSize": [
+      1080,
+      2400
+    ],
+    "screenSize": [
+      696,
+      1546
+    ],
+    "screenPlacement": [
+      192,
+      346
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Ошибся? Откати и попробуй. Место касания видно. Можно зайти иначе.",
+    "mode": "normal practice"
   },
   {
+    "store": "google-play",
+    "platform": "android",
+    "family": "phoneScreenshots",
     "locale": "ru-RU",
-    "asset": "store/listings/ru-RU/images/phoneScreenshots/04-plan.png",
-    "source": "store/raw/ru-RU/04-plan.png",
-    "alt": "Найди вариант. Сначала посмотри. Попробуй манёвр в своей примерной схеме."
+    "position": 4,
+    "asset": "store/listings/ru-RU/images/phoneScreenshots/04-your-spot.png",
+    "source": "store/sources/0.4.0/android/ru-RU/04-your-spot.png",
+    "sourceSha256": "b7bac9e274e984b6c0f604f25d15b4cd4758af609b543615edf0389a8642bf6a",
+    "size": [
+      1080,
+      1920
+    ],
+    "sourceSize": [
+      1080,
+      2400
+    ],
+    "screenSize": [
+      696,
+      1546
+    ],
+    "screenPlacement": [
+      192,
+      346
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Твоя парковка. Спокойная репетиция. Собери знакомую ситуацию и попробуй заехать.",
+    "mode": "layout editor"
   },
   {
-    "locale": "ru-RU",
-    "asset": "store/listings/ru-RU/images/phoneScreenshots/05-success.png",
-    "source": "store/raw/ru-RU/05-success.png",
-    "alt": "Первая парковка — первая победа. Зарабатывай звёзды и опыт. Пробуй ещё."
+    "store": "google-play",
+    "platform": "android",
+    "family": "phoneScreenshots",
+    "locale": "en-US",
+    "position": 1,
+    "asset": "store/listings/en-US/images/phoneScreenshots/01-trajectories.png",
+    "source": "store/sources/0.4.0/android/en-US/01-trajectories.png",
+    "sourceSha256": "89c18101d261affba64432c6e676bb3664a40c9d700f433c00e7d417f2ab9f06",
+    "size": [
+      1080,
+      1920
+    ],
+    "sourceSize": [
+      1080,
+      2400
+    ],
+    "screenSize": [
+      696,
+      1546
+    ],
+    "screenPlacement": [
+      192,
+      346
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "See the trajectories. Understand the turn. See where the corners go as you reverse.",
+    "mode": "normal practice"
   },
   {
-    "locale": "ru-RU",
-    "asset": "store/listings/ru-RU/images/phoneScreenshots/06-progress.png",
-    "source": "store/raw/ru-RU/06-progress.png",
-    "alt": "Маленькие шаги. Заметный прогресс. Пройденные задачи, звёзды и история практики."
+    "store": "google-play",
+    "platform": "android",
+    "family": "phoneScreenshots",
+    "locale": "en-US",
+    "position": 2,
+    "asset": "store/listings/en-US/images/phoneScreenshots/02-steps.png",
+    "source": "store/sources/0.4.0/android/en-US/02-steps.png",
+    "sourceSha256": "1e039b6f933507cc4612466f513cb63b6bfaeaa44fecea5177501f4e6ed63246",
+    "size": [
+      1080,
+      1920
+    ],
+    "sourceSize": [
+      1080,
+      2400
+    ],
+    "screenSize": [
+      696,
+      1546
+    ],
+    "screenPlacement": [
+      192,
+      346
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "When should you turn? Follow each step. Pause at steering changes. See what comes next.",
+    "mode": "normal practice"
   },
   {
-    "locale": "ru-RU",
-    "asset": "store/listings/ru-RU/images/phoneScreenshots/07-checkpoint.png",
-    "source": "store/raw/ru-RU/07-checkpoint.png",
-    "alt": "Целый квартал. Ты справился! На чекпоинте откроются десять новых задач."
+    "store": "google-play",
+    "platform": "android",
+    "family": "phoneScreenshots",
+    "locale": "en-US",
+    "position": 3,
+    "asset": "store/listings/en-US/images/phoneScreenshots/03-rewind.png",
+    "source": "store/sources/0.4.0/android/en-US/03-rewind.png",
+    "sourceSha256": "ebb1d8ce226a23f6ac5e5f9f6dc6ca3363312b506deb2801fcd0aa28b8cdeb91",
+    "size": [
+      1080,
+      1920
+    ],
+    "sourceSize": [
+      1080,
+      2400
+    ],
+    "screenSize": [
+      696,
+      1546
+    ],
+    "screenPlacement": [
+      192,
+      346
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Made a mistake? Rewind. Try again. See the contact point. Try another approach.",
+    "mode": "normal practice"
   },
   {
+    "store": "google-play",
+    "platform": "android",
+    "family": "phoneScreenshots",
+    "locale": "en-US",
+    "position": 4,
+    "asset": "store/listings/en-US/images/phoneScreenshots/04-your-spot.png",
+    "source": "store/sources/0.4.0/android/en-US/04-your-spot.png",
+    "sourceSha256": "77e3645df738fc3b8611b4357968bb187a474c1e4057234c8ac962e1966a3d04",
+    "size": [
+      1080,
+      1920
+    ],
+    "sourceSize": [
+      1080,
+      2400
+    ],
+    "screenSize": [
+      696,
+      1546
+    ],
+    "screenPlacement": [
+      192,
+      346
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Your parking spot. Room to rehearse. Build a familiar layout and try the maneuver.",
+    "mode": "layout editor"
+  },
+  {
+    "store": "app-store",
+    "platform": "iphone",
+    "family": "iphone-6.9",
     "locale": "ru-RU",
-    "asset": "store/listings/ru-RU/images/phoneScreenshots/08-journal.png",
-    "source": "store/raw/ru-RU/08-journal.png",
-    "alt": "Город твоих достижений. Открывай атлас. Возвращайся в пройденные районы."
+    "position": 1,
+    "asset": "store/app-store/ru-RU/screenshots/iphone-6.9/01-trajectories.png",
+    "source": "store/sources/0.4.0/iphone/ru-RU/01-trajectories.png",
+    "sourceSha256": "6fb09c68d5fdbd17237c721813870829e4509cbd571659d92b84e4a70b62b63d",
+    "size": [
+      1320,
+      2868
+    ],
+    "sourceSize": [
+      1320,
+      2868
+    ],
+    "screenSize": [
+      1063,
+      2309
+    ],
+    "screenPlacement": [
+      128,
+      516
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Увидь траектории. Пойми поворот. Куда пойдут углы кузова при движении назад.",
+    "mode": "normal practice"
+  },
+  {
+    "store": "app-store",
+    "platform": "iphone",
+    "family": "iphone-6.9",
+    "locale": "ru-RU",
+    "position": 2,
+    "asset": "store/app-store/ru-RU/screenshots/iphone-6.9/02-steps.png",
+    "source": "store/sources/0.4.0/iphone/ru-RU/02-steps.png",
+    "sourceSha256": "fc8e3985c15242a22492d778558a4d8299cf37dc39e24b136b2e922dac98ee27",
+    "size": [
+      1320,
+      2868
+    ],
+    "sourceSize": [
+      1320,
+      2868
+    ],
+    "screenSize": [
+      1063,
+      2309
+    ],
+    "screenPlacement": [
+      128,
+      516
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Когда крутить руль? Подсказки по шагам. Остановки в точках смены руля.",
+    "mode": "normal practice"
+  },
+  {
+    "store": "app-store",
+    "platform": "iphone",
+    "family": "iphone-6.9",
+    "locale": "ru-RU",
+    "position": 3,
+    "asset": "store/app-store/ru-RU/screenshots/iphone-6.9/03-rewind.png",
+    "source": "store/sources/0.4.0/iphone/ru-RU/03-rewind.png",
+    "sourceSha256": "7b6fdfa566719b11006e4084ecf3e05998c8101f5d8292a1ce50144db8ba90ac",
+    "size": [
+      1320,
+      2868
+    ],
+    "sourceSize": [
+      1320,
+      2868
+    ],
+    "screenSize": [
+      1063,
+      2309
+    ],
+    "screenPlacement": [
+      128,
+      516
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Ошибся? Откати и попробуй. Место касания видно. Можно зайти иначе.",
+    "mode": "normal practice"
+  },
+  {
+    "store": "app-store",
+    "platform": "iphone",
+    "family": "iphone-6.9",
+    "locale": "ru-RU",
+    "position": 4,
+    "asset": "store/app-store/ru-RU/screenshots/iphone-6.9/04-your-spot.png",
+    "source": "store/sources/0.4.0/iphone/ru-RU/04-your-spot.png",
+    "sourceSha256": "5ca7072b1487d2133fc87179a8db20588b2af0340d53e7d6da57a5329acf1624",
+    "size": [
+      1320,
+      2868
+    ],
+    "sourceSize": [
+      1320,
+      2868
+    ],
+    "screenSize": [
+      1063,
+      2309
+    ],
+    "screenPlacement": [
+      128,
+      516
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Твоя парковка. Спокойная репетиция. Собери знакомую ситуацию и попробуй заехать.",
+    "mode": "layout editor"
+  },
+  {
+    "store": "app-store",
+    "platform": "iphone",
+    "family": "iphone-6.9",
+    "locale": "en-US",
+    "position": 1,
+    "asset": "store/app-store/en-US/screenshots/iphone-6.9/01-trajectories.png",
+    "source": "store/sources/0.4.0/iphone/en-US/01-trajectories.png",
+    "sourceSha256": "31ee711948ce8fc08a54776bd613e349f9babe29e51c1b536cfd310e6d45826b",
+    "size": [
+      1320,
+      2868
+    ],
+    "sourceSize": [
+      1320,
+      2868
+    ],
+    "screenSize": [
+      1063,
+      2309
+    ],
+    "screenPlacement": [
+      128,
+      516
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "See the trajectories. Understand the turn. See where the corners go as you reverse.",
+    "mode": "normal practice"
+  },
+  {
+    "store": "app-store",
+    "platform": "iphone",
+    "family": "iphone-6.9",
+    "locale": "en-US",
+    "position": 2,
+    "asset": "store/app-store/en-US/screenshots/iphone-6.9/02-steps.png",
+    "source": "store/sources/0.4.0/iphone/en-US/02-steps.png",
+    "sourceSha256": "450b32e67399bc2058fed528c363735a54344d3ecf5a6d47d4e20447044975fc",
+    "size": [
+      1320,
+      2868
+    ],
+    "sourceSize": [
+      1320,
+      2868
+    ],
+    "screenSize": [
+      1063,
+      2309
+    ],
+    "screenPlacement": [
+      128,
+      516
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "When should you turn? Follow each step. Pause at steering changes. See what comes next.",
+    "mode": "normal practice"
+  },
+  {
+    "store": "app-store",
+    "platform": "iphone",
+    "family": "iphone-6.9",
+    "locale": "en-US",
+    "position": 3,
+    "asset": "store/app-store/en-US/screenshots/iphone-6.9/03-rewind.png",
+    "source": "store/sources/0.4.0/iphone/en-US/03-rewind.png",
+    "sourceSha256": "cee2771842b709060322c6ad2f60d587ffc12e412fc9a617ef28e65b93bffe6a",
+    "size": [
+      1320,
+      2868
+    ],
+    "sourceSize": [
+      1320,
+      2868
+    ],
+    "screenSize": [
+      1063,
+      2309
+    ],
+    "screenPlacement": [
+      128,
+      516
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Made a mistake? Rewind. Try again. See the contact point. Try another approach.",
+    "mode": "normal practice"
+  },
+  {
+    "store": "app-store",
+    "platform": "iphone",
+    "family": "iphone-6.9",
+    "locale": "en-US",
+    "position": 4,
+    "asset": "store/app-store/en-US/screenshots/iphone-6.9/04-your-spot.png",
+    "source": "store/sources/0.4.0/iphone/en-US/04-your-spot.png",
+    "sourceSha256": "717d730b2f0b8a686ff5125597f02a8e3631c4e4eea3dc25960a8fd91e26d8fc",
+    "size": [
+      1320,
+      2868
+    ],
+    "sourceSize": [
+      1320,
+      2868
+    ],
+    "screenSize": [
+      1063,
+      2309
+    ],
+    "screenPlacement": [
+      128,
+      516
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Your parking spot. Room to rehearse. Build a familiar layout and try the maneuver.",
+    "mode": "layout editor"
+  },
+  {
+    "store": "app-store",
+    "platform": "iphone",
+    "family": "iphone-6.3",
+    "locale": "ru-RU",
+    "position": 1,
+    "asset": "store/app-store/ru-RU/screenshots/iphone-6.3/01-trajectories.png",
+    "source": "store/sources/0.4.0/iphone/ru-RU/01-trajectories.png",
+    "sourceSha256": "6fb09c68d5fdbd17237c721813870829e4509cbd571659d92b84e4a70b62b63d",
+    "size": [
+      1206,
+      2622
+    ],
+    "sourceSize": [
+      1320,
+      2868
+    ],
+    "screenSize": [
+      972,
+      2111
+    ],
+    "screenPlacement": [
+      117,
+      472
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Увидь траектории. Пойми поворот. Куда пойдут углы кузова при движении назад.",
+    "mode": "normal practice"
+  },
+  {
+    "store": "app-store",
+    "platform": "iphone",
+    "family": "iphone-6.3",
+    "locale": "ru-RU",
+    "position": 2,
+    "asset": "store/app-store/ru-RU/screenshots/iphone-6.3/02-steps.png",
+    "source": "store/sources/0.4.0/iphone/ru-RU/02-steps.png",
+    "sourceSha256": "fc8e3985c15242a22492d778558a4d8299cf37dc39e24b136b2e922dac98ee27",
+    "size": [
+      1206,
+      2622
+    ],
+    "sourceSize": [
+      1320,
+      2868
+    ],
+    "screenSize": [
+      972,
+      2111
+    ],
+    "screenPlacement": [
+      117,
+      472
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Когда крутить руль? Подсказки по шагам. Остановки в точках смены руля.",
+    "mode": "normal practice"
+  },
+  {
+    "store": "app-store",
+    "platform": "iphone",
+    "family": "iphone-6.3",
+    "locale": "ru-RU",
+    "position": 3,
+    "asset": "store/app-store/ru-RU/screenshots/iphone-6.3/03-rewind.png",
+    "source": "store/sources/0.4.0/iphone/ru-RU/03-rewind.png",
+    "sourceSha256": "7b6fdfa566719b11006e4084ecf3e05998c8101f5d8292a1ce50144db8ba90ac",
+    "size": [
+      1206,
+      2622
+    ],
+    "sourceSize": [
+      1320,
+      2868
+    ],
+    "screenSize": [
+      972,
+      2111
+    ],
+    "screenPlacement": [
+      117,
+      472
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Ошибся? Откати и попробуй. Место касания видно. Можно зайти иначе.",
+    "mode": "normal practice"
+  },
+  {
+    "store": "app-store",
+    "platform": "iphone",
+    "family": "iphone-6.3",
+    "locale": "ru-RU",
+    "position": 4,
+    "asset": "store/app-store/ru-RU/screenshots/iphone-6.3/04-your-spot.png",
+    "source": "store/sources/0.4.0/iphone/ru-RU/04-your-spot.png",
+    "sourceSha256": "5ca7072b1487d2133fc87179a8db20588b2af0340d53e7d6da57a5329acf1624",
+    "size": [
+      1206,
+      2622
+    ],
+    "sourceSize": [
+      1320,
+      2868
+    ],
+    "screenSize": [
+      972,
+      2111
+    ],
+    "screenPlacement": [
+      117,
+      472
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Твоя парковка. Спокойная репетиция. Собери знакомую ситуацию и попробуй заехать.",
+    "mode": "layout editor"
+  },
+  {
+    "store": "app-store",
+    "platform": "iphone",
+    "family": "iphone-6.3",
+    "locale": "en-US",
+    "position": 1,
+    "asset": "store/app-store/en-US/screenshots/iphone-6.3/01-trajectories.png",
+    "source": "store/sources/0.4.0/iphone/en-US/01-trajectories.png",
+    "sourceSha256": "31ee711948ce8fc08a54776bd613e349f9babe29e51c1b536cfd310e6d45826b",
+    "size": [
+      1206,
+      2622
+    ],
+    "sourceSize": [
+      1320,
+      2868
+    ],
+    "screenSize": [
+      972,
+      2111
+    ],
+    "screenPlacement": [
+      117,
+      472
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "See the trajectories. Understand the turn. See where the corners go as you reverse.",
+    "mode": "normal practice"
+  },
+  {
+    "store": "app-store",
+    "platform": "iphone",
+    "family": "iphone-6.3",
+    "locale": "en-US",
+    "position": 2,
+    "asset": "store/app-store/en-US/screenshots/iphone-6.3/02-steps.png",
+    "source": "store/sources/0.4.0/iphone/en-US/02-steps.png",
+    "sourceSha256": "450b32e67399bc2058fed528c363735a54344d3ecf5a6d47d4e20447044975fc",
+    "size": [
+      1206,
+      2622
+    ],
+    "sourceSize": [
+      1320,
+      2868
+    ],
+    "screenSize": [
+      972,
+      2111
+    ],
+    "screenPlacement": [
+      117,
+      472
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "When should you turn? Follow each step. Pause at steering changes. See what comes next.",
+    "mode": "normal practice"
+  },
+  {
+    "store": "app-store",
+    "platform": "iphone",
+    "family": "iphone-6.3",
+    "locale": "en-US",
+    "position": 3,
+    "asset": "store/app-store/en-US/screenshots/iphone-6.3/03-rewind.png",
+    "source": "store/sources/0.4.0/iphone/en-US/03-rewind.png",
+    "sourceSha256": "cee2771842b709060322c6ad2f60d587ffc12e412fc9a617ef28e65b93bffe6a",
+    "size": [
+      1206,
+      2622
+    ],
+    "sourceSize": [
+      1320,
+      2868
+    ],
+    "screenSize": [
+      972,
+      2111
+    ],
+    "screenPlacement": [
+      117,
+      472
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Made a mistake? Rewind. Try again. See the contact point. Try another approach.",
+    "mode": "normal practice"
+  },
+  {
+    "store": "app-store",
+    "platform": "iphone",
+    "family": "iphone-6.3",
+    "locale": "en-US",
+    "position": 4,
+    "asset": "store/app-store/en-US/screenshots/iphone-6.3/04-your-spot.png",
+    "source": "store/sources/0.4.0/iphone/en-US/04-your-spot.png",
+    "sourceSha256": "717d730b2f0b8a686ff5125597f02a8e3631c4e4eea3dc25960a8fd91e26d8fc",
+    "size": [
+      1206,
+      2622
+    ],
+    "sourceSize": [
+      1320,
+      2868
+    ],
+    "screenSize": [
+      972,
+      2111
+    ],
+    "screenPlacement": [
+      117,
+      472
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Your parking spot. Room to rehearse. Build a familiar layout and try the maneuver.",
+    "mode": "layout editor"
+  },
+  {
+    "store": "app-store",
+    "platform": "ipad",
+    "family": "ipad-13",
+    "locale": "ru-RU",
+    "position": 1,
+    "asset": "store/app-store/ru-RU/screenshots/ipad-13/01-trajectories.png",
+    "source": "store/sources/0.4.0/ipad/ru-RU/01-trajectories.png",
+    "sourceSha256": "0d0a285230473e30e1cf5bc7cc8c830bb01cb8df6e577a71599e8dddedaa168e",
+    "size": [
+      2064,
+      2752
+    ],
+    "sourceSize": [
+      2064,
+      2752
+    ],
+    "screenSize": [
+      1661,
+      2215
+    ],
+    "screenPlacement": [
+      201,
+      495
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Увидь траектории. Пойми поворот. Куда пойдут углы кузова при движении назад.",
+    "mode": "normal practice"
+  },
+  {
+    "store": "app-store",
+    "platform": "ipad",
+    "family": "ipad-13",
+    "locale": "ru-RU",
+    "position": 2,
+    "asset": "store/app-store/ru-RU/screenshots/ipad-13/02-steps.png",
+    "source": "store/sources/0.4.0/ipad/ru-RU/02-steps.png",
+    "sourceSha256": "a43fb51f505089ff084e919c44d3947da41b6309b29eff11bffd0171f35dcb2c",
+    "size": [
+      2064,
+      2752
+    ],
+    "sourceSize": [
+      2064,
+      2752
+    ],
+    "screenSize": [
+      1661,
+      2215
+    ],
+    "screenPlacement": [
+      201,
+      495
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Когда крутить руль? Подсказки по шагам. Остановки в точках смены руля.",
+    "mode": "normal practice"
+  },
+  {
+    "store": "app-store",
+    "platform": "ipad",
+    "family": "ipad-13",
+    "locale": "ru-RU",
+    "position": 3,
+    "asset": "store/app-store/ru-RU/screenshots/ipad-13/03-rewind.png",
+    "source": "store/sources/0.4.0/ipad/ru-RU/03-rewind.png",
+    "sourceSha256": "3247c70fe6d49d10270a5704325e68a7cfded6eb0428de46ff29a735adf420ae",
+    "size": [
+      2064,
+      2752
+    ],
+    "sourceSize": [
+      2064,
+      2752
+    ],
+    "screenSize": [
+      1661,
+      2215
+    ],
+    "screenPlacement": [
+      201,
+      495
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Ошибся? Откати и попробуй. Место касания видно. Можно зайти иначе.",
+    "mode": "normal practice"
+  },
+  {
+    "store": "app-store",
+    "platform": "ipad",
+    "family": "ipad-13",
+    "locale": "ru-RU",
+    "position": 4,
+    "asset": "store/app-store/ru-RU/screenshots/ipad-13/04-your-spot.png",
+    "source": "store/sources/0.4.0/ipad/ru-RU/04-your-spot.png",
+    "sourceSha256": "6686f32500396c6c5cc0713cb7a4c22f274ccb0ec8193f05e3fe01d03192dced",
+    "size": [
+      2064,
+      2752
+    ],
+    "sourceSize": [
+      2064,
+      2752
+    ],
+    "screenSize": [
+      1661,
+      2215
+    ],
+    "screenPlacement": [
+      201,
+      495
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Твоя парковка. Спокойная репетиция. Собери знакомую ситуацию и попробуй заехать.",
+    "mode": "layout editor"
+  },
+  {
+    "store": "app-store",
+    "platform": "ipad",
+    "family": "ipad-13",
+    "locale": "en-US",
+    "position": 1,
+    "asset": "store/app-store/en-US/screenshots/ipad-13/01-trajectories.png",
+    "source": "store/sources/0.4.0/ipad/en-US/01-trajectories.png",
+    "sourceSha256": "0c1d082351635836b4e52336ee797db91ae204528873db63ef611695cbf63ae8",
+    "size": [
+      2064,
+      2752
+    ],
+    "sourceSize": [
+      2064,
+      2752
+    ],
+    "screenSize": [
+      1661,
+      2215
+    ],
+    "screenPlacement": [
+      201,
+      495
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "See the trajectories. Understand the turn. See where the corners go as you reverse.",
+    "mode": "normal practice"
+  },
+  {
+    "store": "app-store",
+    "platform": "ipad",
+    "family": "ipad-13",
+    "locale": "en-US",
+    "position": 2,
+    "asset": "store/app-store/en-US/screenshots/ipad-13/02-steps.png",
+    "source": "store/sources/0.4.0/ipad/en-US/02-steps.png",
+    "sourceSha256": "606b00cf33c2c09721a2232628fb07ace7e4f722b6e21e271d72a5124839b19b",
+    "size": [
+      2064,
+      2752
+    ],
+    "sourceSize": [
+      2064,
+      2752
+    ],
+    "screenSize": [
+      1661,
+      2215
+    ],
+    "screenPlacement": [
+      201,
+      495
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "When should you turn? Follow each step. Pause at steering changes. See what comes next.",
+    "mode": "normal practice"
+  },
+  {
+    "store": "app-store",
+    "platform": "ipad",
+    "family": "ipad-13",
+    "locale": "en-US",
+    "position": 3,
+    "asset": "store/app-store/en-US/screenshots/ipad-13/03-rewind.png",
+    "source": "store/sources/0.4.0/ipad/en-US/03-rewind.png",
+    "sourceSha256": "12840d9c813442ba5d20cc34b668ff430d7abd10903b4b86bdfcf64c1628715f",
+    "size": [
+      2064,
+      2752
+    ],
+    "sourceSize": [
+      2064,
+      2752
+    ],
+    "screenSize": [
+      1661,
+      2215
+    ],
+    "screenPlacement": [
+      201,
+      495
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Made a mistake? Rewind. Try again. See the contact point. Try another approach.",
+    "mode": "normal practice"
+  },
+  {
+    "store": "app-store",
+    "platform": "ipad",
+    "family": "ipad-13",
+    "locale": "en-US",
+    "position": 4,
+    "asset": "store/app-store/en-US/screenshots/ipad-13/04-your-spot.png",
+    "source": "store/sources/0.4.0/ipad/en-US/04-your-spot.png",
+    "sourceSha256": "12f9ea9c0e93ebcb623a2096023adc9b6949782e771ef65e03b474e71cc3557d",
+    "size": [
+      2064,
+      2752
+    ],
+    "sourceSize": [
+      2064,
+      2752
+    ],
+    "screenSize": [
+      1661,
+      2215
+    ],
+    "screenPlacement": [
+      201,
+      495
+    ],
+    "taglineRegionFraction": 0.165,
+    "alt": "Your parking spot. Room to rehearse. Build a familiar layout and try the maneuver.",
+    "mode": "layout editor"
   }
 ]

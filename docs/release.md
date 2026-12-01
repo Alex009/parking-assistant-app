@@ -29,13 +29,13 @@ Before submission, check the highest versionCode already used in Play Console; 7
 
 ## Google Play content
 
-Copy the localized title, short description, full description and release notes from `store/listings/en-US` and `store/listings/ru-RU`. Upload the corresponding `images/icon.png` (512×512), `images/featureGraphic.png` (1024×500), and `images/phoneScreenshots/01…08` (1080×1920).
+Copy the localized title, short description, full description and release notes from `store/listings/en-US` and `store/listings/ru-RU`. Upload the corresponding `images/icon.png` (512×512), `images/featureGraphic.png` (1024×500), and four `images/phoneScreenshots/01…04` panels (1080×1920). Their genuine Android captures use a modern 1080×2400 screen; the interface is fitted into the store canvas without stretching. App Store text and native iPhone/iPad panels are in `store/app-store`. See `store/README.md` for the per-store mapping and `store/submission-notes.md` for the remaining account-specific fields. Run `python3 scripts/package_store.py` to create the current store-only ZIP; old videos are excluded.
 
-The two silent 1280×720 promo files are ready for a separately authorized YouTube upload; Play's preview field takes a video URL, not an MP4. No upload or publication has been performed.
+The earlier silent 1280×720 promo files are retained as legacy material and excluded from the current store-only package. The current package uses four still images, without a video preview. No upload or publication has been performed.
 
 The privacy policy source is `store/privacy-policy.html`. Host it at a public HTTPS URL under your control and use that URL in Console, or reconcile it with the existing policy destination. Local file paths are not valid public policy URLs. Its statements now describe Firebase usage analytics, pseudonymous installation/device data, local preferences, the collection switch, user-initiated sharing, no ads/accounts and no camera/location/microphone access. Publish the updated policy and revise Play Data safety / App Store privacy declarations before distributing this analytics-enabled build. See `analytics.md` for collected fields and Firebase setup.
 
-The listing describes the generated city with ten visual district themes, a moving car, a persistent city atlas, the ten-stop procedural journey, local layout editor with bounded route search, and visible multi-turn wheel/pedals. The app's application ID and installed-user update path are preserved. The simulator does not claim to find parking spaces or to replace practical driving instruction.
+The listing prioritizes learning value: corner trajectories, steering changes, rewinding a mistake and rehearsing a familiar parking situation. Four benefit-led screenshots show genuine normal training and the editor. The app's application ID and installed-user update path are preserved. The simulator does not claim to find parking spaces or to replace practical driving instruction.
 
 ## Validation evidence
 

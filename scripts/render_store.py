@@ -1,77 +1,130 @@
 #!/usr/bin/env python3
-"""Compose Play artwork around unmodified captures of the running app (ImageMagick)."""
-import json, os, shutil, subprocess
+"""Render four benefit-led store panels from genuine native practice captures."""
+import argparse
+import hashlib
+import json
+import os
+import subprocess
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
-TMP=ROOT/'.local/store-render'; TMP.mkdir(parents=True,exist_ok=True)
+
+ROOT = Path(__file__).resolve().parents[1]
+TMP = ROOT/'.local/store-render'
+TMP.mkdir(parents=True, exist_ok=True)
 os.environ.setdefault('XDG_CACHE_HOME', str(TMP/'cache'))
-FONT=Path('/System/Library/Fonts/Supplemental/Arial.ttf')
-BOLD=Path('/System/Library/Fonts/Supplemental/Arial Bold.ttf')
-if not FONT.exists():
-    import os
-    FONT=Path(os.environ['STORE_FONT']); BOLD=Path(os.environ.get('STORE_FONT_BOLD',str(FONT)))
-def run(*args): subprocess.run([str(x) for x in args],check=True)
-def magick(*args): run('magick',*args)
-def fit(text,size,width):
-    while size>20:
-        result=subprocess.check_output(['magick','-font',str(BOLD),'-pointsize',str(size),'label:'+text,'-format','%w','info:'])
-        if int(result)<=width: break
-        size-=2
-    return size
-COPY={
-'en-US':[
-('01-home','Your journey.\nA growing city.','Explore colorful districts, ten stops at a time.'),
-('02-guided','See the wheel.\nUnderstand the turn.','Full turns, tire angles and easy pedals.'),
-('03-editor','Your parking spot.\nYour rehearsal.','Move cars, walls and the space. Set dimensions.'),
-('04-plan','Find one way in.\nWatch it first.','Try a maneuver in your approximate layout.'),
-('05-success','Your first park.\nYour first win.','Earn stars. Build experience. Try again.'),
-('06-progress','Small steps.\nVisible progress.','Completed stops, stars and practice history.'),
-('07-checkpoint','A whole block.\nYou did it!','A checkpoint reveals ten new challenges.'),
-('08-journal','A city full\nof your progress.','Open the atlas. Revisit every district.')],
-'ru-RU':[
-('01-home','Твой путь.\nТвой растущий город.','Разные районы. По десять остановок за раз.'),
-('02-guided','Видишь руль —\nпонимаешь поворот.','Обороты, положение колёс и удобные педали.'),
-('03-editor','Твоё место.\nТвоя репетиция.','Расставь машины и препятствия. Задай размеры.'),
-('04-plan','Найди вариант.\nСначала посмотри.','Попробуй манёвр в своей примерной схеме.'),
-('05-success','Первая парковка —\nпервая победа.','Зарабатывай звёзды и опыт. Пробуй ещё.'),
-('06-progress','Маленькие шаги.\nЗаметный прогресс.','Пройденные задачи, звёзды и история практики.'),
-('07-checkpoint','Целый квартал.\nТы справился!','На чекпоинте откроются десять новых задач.'),
-('08-journal','Город твоих\nдостижений.','Открывай атлас. Возвращайся в пройденные районы.')]
+os.environ.setdefault('MAGICK_THREAD_LIMIT', '2')
+FONT = Path(os.environ.get('STORE_FONT', '/System/Library/Fonts/Supplemental/Arial.ttf'))
+BOLD = Path(os.environ.get('STORE_FONT_BOLD', '/System/Library/Fonts/Supplemental/Arial Bold.ttf'))
+NAMES = ['01-trajectories', '02-steps', '03-rewind', '04-your-spot']
+COPY = {
+    'ru-RU': [
+        ('Увидь траектории.', 'Пойми поворот.', 'Куда пойдут углы кузова при движении назад.'),
+        ('Когда крутить руль?', 'Подсказки по шагам.', 'Остановки в точках смены руля.'),
+        ('Ошибся?', 'Откати и попробуй.', 'Место касания видно. Можно зайти иначе.'),
+        ('Твоя парковка.', 'Спокойная репетиция.', 'Собери знакомую ситуацию и попробуй заехать.'),
+    ],
+    'en-US': [
+        ('See the trajectories.', 'Understand the turn.', 'See where the corners go as you reverse.'),
+        ('When should you turn?', 'Follow each step.', 'Pause at steering changes. See what comes next.'),
+        ('Made a mistake?', 'Rewind. Try again.', 'See the contact point. Try another approach.'),
+        ('Your parking spot.', 'Room to rehearse.', 'Build a familiar layout and try the maneuver.'),
+    ],
 }
-manifest=[]
-for locale,items in COPY.items():
-    images=ROOT/'store/listings'/locale/'images'; shots=images/'phoneScreenshots'; shots.mkdir(parents=True,exist_ok=True)
-    for previous in shots.glob('*.png'): previous.unlink()
-    shutil.copy2(ROOT/'store/graphics/icon-512.png',images/'icon.png')
-    for i,(name,title,subtitle) in enumerate(items):
-        raw=ROOT/'store/raw'/locale/(name+'.png')
-        if not raw.exists():
-            if name!='07-contact': raise FileNotFoundError(raw)
+# Apple sizes verified against current App Store Connect specifications.
+FORMATS = [
+    ('google-play', 'android', 'phoneScreenshots', 1080, 1920),
+    ('app-store', 'iphone', 'iphone-6.9', 1320, 2868),
+    ('app-store', 'iphone', 'iphone-6.3', 1206, 2622),
+    ('app-store', 'ipad', 'ipad-13', 2064, 2752),
+]
+
+
+def magick(*args):
+    subprocess.run(['magick', *map(str, args)], check=True)
+
+
+def dimensions(path):
+    return tuple(map(int, subprocess.check_output(['magick', 'identify', '-format', '%w %h', str(path)]).split()))
+
+
+def fit(text, size, width, font=BOLD):
+    while size > 16:
+        measured = int(subprocess.check_output(['magick', '-font', str(font), '-pointsize', str(size), 'label:'+text, '-format', '%w', 'info:']))
+        if measured <= width:
+            return size
+        size -= 1
+    raise ValueError('Copy does not fit: '+text)
+
+
+def png(path):
+    return 'PNG24:'+str(path)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--google-play-only', action='store_true')
+    args = parser.parse_args()
+    manifest = []
+    for store, platform, family, w, h in (FORMATS[:1] if args.google_play_only else FORMATS):
+        for locale, items in COPY.items():
+            target = ROOT/'store/listings'/locale/'images/phoneScreenshots' if store == 'google-play' else ROOT/'store/app-store'/locale/'screenshots'/family
+            target.mkdir(parents=True, exist_ok=True)
+            sources = ROOT/'store/sources/0.4.0'/platform/locale
+            # Fail before replacing any artwork if a native capture is missing.
+            for name in NAMES:
+                if not (sources/(name+'.png')).exists():
+                    raise FileNotFoundError(sources/(name+'.png'))
+            for previous in target.glob('*.png'):
+                previous.unlink()
+            for index, (name, (line1, line2, sub)) in enumerate(zip(NAMES, items)):
+                source = sources/(name+'.png')
+                screen = TMP/f'{platform}-{locale}-{family}-{name}.png'
+                # Preserve native aspect ratio: never use ImageMagick's ! resize.
+                magick(source, '-resize', f'{round(w*.89)}x{round(h*.805)}', screen)
+                sw, sh = dimensions(screen)
+                x, y = (w-sw)//2, round(h*.18)
+                radius = round(w*.025)
+                magick(screen, '(', '-size', f'{sw}x{sh}', 'xc:none', '-fill', 'white', '-draw', f'roundrectangle 0,0 {sw-1},{sh-1} {radius},{radius}', ')', '-alpha', 'off', '-compose', 'CopyOpacity', '-composite', screen)
+                title_size = min(fit(line1, round(w*.067), w*.87), fit(line2, round(w*.067), w*.87))
+                out = target/(name+'.png')
+                magick('-size', f'{w}x{h}', 'xc:#172F40',
+                    '-font', BOLD, '-pointsize', title_size, '-fill', '#F3F6F8', '-annotate', f'+{round(w*.065)}+{round(h*.065)}', line1,
+                    '-fill', '#5CE0BB', '-annotate', f'+{round(w*.065)}+{round(h*.065+w*.075)}', line2,
+                    '-font', FONT, '-pointsize', fit(sub, round(w*.027), w*.87, FONT), '-fill', '#BCD0DB', '-annotate', f'+{round(w*.065)}+{round(h*.153)}', sub,
+                    '-fill', '#0B202C', '-draw', f'roundrectangle {x-9},{y-9} {x+sw+9},{y+sh+9} {radius+8},{radius+8}',
+                    screen, '-geometry', f'+{x}+{y}', '-compose', 'Over', '-composite', '-alpha', 'off', '-strip', png(out))
+                manifest.append({'store': store, 'platform': platform, 'family': family, 'locale': locale, 'position': index+1,
+                    'asset': str(out.relative_to(ROOT)), 'source': str(source.relative_to(ROOT)),
+                    'sourceSha256': hashlib.sha256(source.read_bytes()).hexdigest(),
+                    'size': [w, h], 'sourceSize': list(dimensions(source)), 'screenSize': [sw, sh],
+                    'screenPlacement': [x, y], 'taglineRegionFraction': .165,
+                    'alt': line1+' '+line2+' '+sub,
+                    'mode': 'normal practice' if index < 3 else 'layout editor'})
+    for locale in COPY:
+        images = ROOT/'store/listings'/locale/'images'
+        magick(ROOT/'store/graphics/icon-512.png', '-alpha', 'off', '-strip', png(images/'icon.png'))
+        # Feature graphic: a genuine crop of the normal-training map, no invented paths.
+        source = ROOT/'store/sources/0.4.0/android'/locale/'01-trajectories.png'
+        crop = TMP/f'feature-map-{locale}.png'
+        magick(source, '-crop', '900x1200+100+260', '+repage', '-resize', '430x410', crop)
+        cw, ch = dimensions(crop)
+        lines = ('Увидь траектории.', 'Пойми парковку.') if locale == 'ru-RU' else ('See the trajectories.', 'Understand parking.')
+        magick('-size', '1024x500', 'xc:#172F40', '-font', BOLD, '-fill', '#F3F6F8', '-pointsize', '20', '-annotate', '+48+76', 'PARKING COACH',
+            '-pointsize', min(fit(t, 43, 560) for t in lines), '-annotate', '+48+220', lines[0], '-fill', '#5CE0BB', '-annotate', '+48+280', lines[1],
+            crop, '-geometry', f'+{1000-cw}+{(500-ch)//2}', '-compose', 'Over', '-composite', '-alpha', 'off', '-strip', png(images/'featureGraphic.png'))
+    icon = ROOT/'store/app-store/icon-1024.png'
+    icon.parent.mkdir(parents=True, exist_ok=True)
+    magick(ROOT/'iosApp/iosApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png', '-alpha', 'off', '-strip', png(icon))
+    (ROOT/'store/asset-manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+'\n')
+    for store, family, filename in [('google-play', 'phoneScreenshots', 'preview.jpg'), ('app-store', 'iphone-6.9', 'app-store/preview-iphone.jpg'), ('app-store', 'ipad-13', 'app-store/preview-ipad.jpg')]:
+        entries = [e for e in manifest if e['store'] == store and e['family'] == family]
+        if not entries:
             continue
-        screen=TMP/(locale+'-'+name+'.png')
-        magick(raw,'-resize','820x1458!','(', '-size','820x1458','xc:none','-fill','white','-draw','roundrectangle 0,0 819,1457 28,28',')',
-            '-alpha','off','-compose','CopyOpacity','-composite',screen)
-        dark=i==0; background='#172F40' if dark else '#F3F6F8'; ink='#F3F6F8' if dark else '#172F40'; muted='#BBD0DA' if dark else '#617584'
-        out=shots/(name+'.png')
-        magick('-size','1080x1920','xc:'+background,
-            '-font',BOLD,'-pointsize','27','-fill','#5CE0BB' if dark else '#087F6D','-annotate','+70+78','PARKING COACH',
-            '-font',BOLD,'-pointsize',str(fit(title,72,940)),'-fill',ink,'-interline-spacing','8','-annotate','+70+175',title,
-            '-font',FONT,'-pointsize',str(fit(subtitle,30,940)),'-fill',muted,'-annotate','+70+318',subtitle,
-            '-fill','#0B202C','-draw','roundrectangle 114,362 966,1854 44,44',screen,'-geometry','+130+380','-compose','Over','-composite',
-            '-alpha','off',out)
-        manifest.append({'locale':locale,'asset':str(out.relative_to(ROOT)),'source':str(raw.relative_to(ROOT)),'alt':title.replace('\n',' ')+' '+subtitle})
-    raw=ROOT/'store/raw'/locale/'02-guided.png'; crop=TMP/(locale+'-map.png')
-    a,b,c,d=json.loads((ROOT/'store/raw'/locale/'map-bounds.json').read_text())
-    magick(raw,'-crop',f'{c-a}x{d-b}+{a}+{b}','+repage','-resize','440x284!', '(', '-size','440x284','xc:none','-fill','white','-draw','roundrectangle 0,0 439,283 28,28',')','-alpha','off','-compose','CopyOpacity','-composite',crop)
-    title='Parking makes\nsense.' if locale=='en-US' else 'Парковка\nстанет понятнее.'
-    sub='See the path. Try it yourself.' if locale=='en-US' else 'Увидь траекторию. Попробуй сам.'
-    badge='Steering · Trajectory · Practice' if locale=='en-US' else 'Руль · Траектория · Практика'
-    magick('-size','1024x500','xc:#172F40','-fill','#5CE0BB','-font',BOLD,'-pointsize','20','-annotate','+48+65','PARKING COACH',
-        '-fill','#F3F6F8','-pointsize',str(fit(title,58,480)),'-interline-spacing','6','-annotate','+48+170',title,
-        '-font',FONT,'-pointsize','23','-fill','#BCD0DB','-annotate','+48+310',sub,
-        '-fill','#5CE0BB','-pointsize','21','-annotate','+48+427',badge,
-        crop,'-geometry','+550+115','-compose','Over','-composite','-alpha','off',images/'featureGraphic.png')
-(ROOT/'store/asset-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
-# A review sheet only; individual files above are the upload assets.
-magick('montage',*[ROOT/entry['asset'] for entry in manifest],'-thumbnail','216x384','-tile','8x','-geometry','+10+10','-background','#DDE5EA',ROOT/'store/preview.jpg')
-print(f'Rendered {len(manifest)} screenshots, two feature graphics and two icons.')
+        magick('montage', *[ROOT/e['asset'] for e in entries], '-thumbnail', '270x520', '-tile', '4x', '-geometry', '+10+10', '-background', '#E3E9ED', ROOT/'store'/filename)
+        if store == 'google-play':
+            for locale in COPY:
+                magick('montage', *[ROOT/e['asset'] for e in entries if e['locale'] == locale], '-thumbnail', '270x480', '-tile', '4x', '-geometry', '+10+10', '-background', '#E3E9ED', ROOT/'store'/f'preview-{locale}.jpg')
+    print(f'Rendered {len(manifest)} panels: four benefits per locale and format.')
+
+
+if __name__ == '__main__':
+    main()

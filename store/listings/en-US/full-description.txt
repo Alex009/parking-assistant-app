@@ -1,25 +1,14 @@
-When should you turn the wheel? How does the front of the car swing out in reverse? Parking Coach makes the geometry visible — and gives you room to try.
+When should you turn the wheel? Where does the front of the car swing in reverse? Parking Coach makes parking geometry visible and gives you room to practice.
 
-A CITY THAT GROWS WITH YOU
-Follow winding streets past buildings, gardens and local landmarks. Explore ten district styles, from the old town and riverside to a harbor and city lights. Each block has its own generated layout. Your car marks the next stop, and a colored lane traces the road already travelled. Complete a block of ten challenges to celebrate a checkpoint and reveal the next neighborhood. Every completed district stays in your city atlas: open its map and revisit any stop. Earn stars and experience, revisit past stops and improve your result.
+• See corner trajectories. Explore how steering changes the path and the space the car needs to turn.
+• Watch a maneuver step by step. Pause, scrub and follow the steering wheel and gear. Then try it yourself.
+• Learn from a mistake. See where the car made contact, rewind and try another approach.
+• Rehearse a familiar spot. Arrange cars and obstacles, enter approximate dimensions and try your own parking layout.
 
-FRESH SITUATIONS TO PRACTICE
-Procedural layouts vary the vehicle, approach, parking space, nearby cars, curbs, columns and orientation. Practice parallel, reverse-bay, forward-bay and angled parking, tighter spaces and pulling out. Levels are built around a checked reference maneuver.
+Practice parallel parking, forward and reverse bays, tighter spaces and pulling out. Start with basic lessons and explore fresh practice situations.
 
-REHEARSE YOUR OWN PARKING SPOT
-Start with a layout, then drag your car, the target space, other cars, posts or walls into position. Rotate objects and adjust dimensions. Set approximate car length, width, wheelbase, turning radius and steering-wheel travel. Your latest layout is saved locally.
+No ads, purchases or sign-up. Lessons and the editor work offline. Usage analytics can be disabled in Settings.
 
-Try the maneuver yourself or ask the app to find one possible path in the model. Watch, pause and scrub through a found maneuver, then rehearse it. If the bounded search finds no route, adjust the layout or practice manually; this does not establish that parking is impossible.
+This is an educational model based on approximate measurements. It does not replace practical instruction or checking your real surroundings. Rehearse while safely stopped, before you begin driving.
 
-A WHEEL YOU CAN UNDERSTAND
-Rotate a visible steering wheel. A center stripe, angle readout, full-turn counter and front-wheel diagram show its position. Choose R or D, then hold the accelerator pedal to move. Release it or use STOP to stop. Precision pace helps with small adjustments. The wheel keeps its position until you turn it back.
-
-WATCH, TRY, IMPROVE
-Guided practice includes checkpoints for steering changes and a button to apply the indicated gear and steering. See corner trajectories, identify a contact and rewind a mistake. Turn hints off for independent practice. Six basic lessons and a daily exercise are also included.
-
-MADE FOR PHONE PRACTICE
-Zoom in to examine clearances and choose a comfortable screen orientation. Rehearse while safely parked, before beginning a real maneuver.
-
-Parking Coach is an educational low-speed model using approximate measurements. It does not reproduce the view from a real driver's seat, verify the actual space around a real car, or replace practical instruction. It does not find or reserve parking spaces.
-
-Feedback: parking-assistant@icerock.dev
+Support: parking-assistant@icerock.dev

@@ -7,8 +7,10 @@
 - `release/parking-coach-0.4.0-review.apk` — APK для тестового устройства/эмулятора.
 - `release/parking-coach-0.4.0-unsigned.aab` — релизный пакет без подписи.
 - `release/parking-coach-0.4.0-release.zip` — полный набор для передачи и проверки.
-- `store/preview.jpg` — 16 скриншотов на одном изображении.
-- `store/listings/ru-RU` и `store/listings/en-US` — тексты, изображения и проморолики.
+- `store/preview.jpg` — четыре карточки обучения для Google Play, на русском и английском.
+- `store/listings/ru-RU` и `store/listings/en-US` — тексты и графика Google Play.
+- `store/app-store` — тексты App Store и отдельные изображения iPhone/iPad.
+- `release/parking-coach-0.4.0-store-assets.zip` — актуальный комплект материалов без старых видео; порядок загрузки и размеры — в `store/README.md`.
 - `docs/v0.4-city.md` — новая карта, генерация окружения и атлас.
 - `docs/v0.3-design.md` — устройство пути, генерации, редактора и управления.
 - `docs/verification.md` — проверки и их практические ограничения.

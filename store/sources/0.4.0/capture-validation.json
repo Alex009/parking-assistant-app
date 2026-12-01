@@ -1,0 +1,29 @@
+{
+  "checkedOn": "2026-12-02",
+  "android": {
+    "command": "python3 scripts/capture_store_android.py",
+    "result": "Passed",
+    "captures": 8
+  },
+  "nativeResumption": [
+    {
+      "platform": "iphone",
+      "result": "Passed",
+      "passedTests": 1,
+      "failedTests": 0,
+      "resultBundle": ".local/store-phone-ru-only.xcresult"
+    },
+    {
+      "platform": "ipad",
+      "result": "Passed",
+      "passedTests": 1,
+      "failedTests": 0,
+      "resultBundle": ".local/store-tablet-remaining.xcresult"
+    }
+  ],
+  "baseEnglishCaptures": {
+    "iphone": 4,
+    "ipad": 2,
+    "note": "Recovered completed named screenshots from the earlier interrupted runs; no simulator was rerun for those captures."
+  }
+}

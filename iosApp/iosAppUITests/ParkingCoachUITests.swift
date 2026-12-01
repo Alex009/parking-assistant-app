@@ -39,6 +39,75 @@ final class ParkingCoachUITests: XCTestCase {
         tree.name = "\(name)-accessibility"; tree.lifetime = .keepAlways; add(tree)
     }
 
+    // Capture states independently so interrupted work can resume without rerunning
+    // completed devices/locales. Run only one simulator at a time.
+    func testStoreLearningScreenshots() throws {
+        try requireStoreCapture()
+        for language in ["en", "ru"] { captureStoreLearning(language: language) }
+    }
+
+    func testStoreRussianPhoneScreenshots() throws {
+        try requireStoreCapture()
+        captureStoreLearning(language: "ru")
+    }
+
+    func testStoreRemainingTabletScreenshots() throws {
+        try requireStoreCapture()
+        captureStoreLearning(language: "en", panels: [3, 4])
+        captureStoreLearning(language: "ru")
+    }
+
+    private func requireStoreCapture() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["STORE_CAPTURE"] == "1",
+            "Store capture is opt-in: set TEST_RUNNER_STORE_CAPTURE=1 and select one capture test.")
+    }
+
+    private func captureStoreLearning(language: String, panels: Set<Int> = [1, 2, 3, 4]) {
+        func named(_ en: String, _ ru: String) -> XCUIElement {
+            app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", language == "ru" ? ru : en)).firstMatch
+        }
+        func settleCapture(_ name: String) {
+            RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.6))
+            capture("store-\(language)-" + name)
+        }
+        func fullRight() {
+            let wheel = element("steering-wheel")
+            XCTAssertTrue(wheel.waitForExistence(timeout: 10))
+            // Resolve the wheel once; repeated semantic lookups are expensive while
+            // Compose redraws. Coordinates still execute real steering gestures.
+            let frame = wheel.frame
+            let origin = app.coordinate(withNormalizedOffset: .zero)
+            let start = origin.withOffset(CGVector(dx: frame.midX, dy: frame.minY + frame.height * 0.12))
+            let end = origin.withOffset(CGVector(dx: frame.minX + frame.width * 0.88, dy: frame.midY))
+            for _ in 0..<9 { start.press(forDuration: 0.05, thenDragTo: end) }
+            XCTAssertEqual(wheel.value as? String, "540°")
+        }
+        if panels.contains(1) || panels.contains(2) {
+            launch(lesson: "parallel", language: language)
+            fullRight()
+            element("pedal-go").press(forDuration: 2)
+            XCTAssertFalse(element("demo-timeline").exists)
+            if panels.contains(1) { settleCapture("01-trajectories") }
+            if panels.contains(2) {
+                element("pedal-go").press(forDuration: 4)
+                named("Step hints", "Подсказки шагов").coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+                settleCapture("02-steps")
+            }
+        }
+        if panels.contains(3) {
+            launch(lesson: "first-move", language: language)
+            fullRight()
+            element("pedal-go").press(forDuration: 10)
+            XCTAssertTrue(named("Rewind", "Откатить попытку").waitForExistence(timeout: 5), app.debugDescription)
+            settleCapture("03-rewind")
+        }
+        if panels.contains(4) {
+            launch(page: "custom", language: language)
+            XCTAssertTrue(element("editor-save").waitForExistence(timeout: 10))
+            settleCapture("04-your-spot")
+        }
+    }
+
     func testNavigationSettingsAndSafeArea() {
         launch()
         XCTAssertTrue(element("tab-learn").waitForExistence(timeout: 15))
