@@ -35,7 +35,33 @@ class SessionTests {
         s.steering = -1f; s.direction = -1
         repeat(150) { s.tick(.02f) { } }
         s.direction = 0; s.tick(.02f) { }
-        assertTrue(s.complete); assertEquals(2, s.stars)
+        assertTrue(s.complete); assertEquals(3, s.stars)
+    }
+    @Test fun contactRatingSurvivesRewindButRestartAllowsAFullScore() {
+        for (contacts in 1..3) {
+            val s = DriveSession(lessons()[0], true)
+            repeat(contacts) {
+                s.pose = Pose(3f, -1.7f); s.direction = -1
+                s.tick(.03f) { fail("Cannot complete after contact") }
+                assertTrue(s.contact)
+                s.undo()
+            }
+            assertEquals(contacts, s.hits)
+            s.direction = -1; repeat(180) { s.tick(.03f) { } }
+            s.direction = 0; var awarded = 0; s.tick(.02f) { awarded = it }
+            assertTrue(s.complete); assertEquals(if (contacts == 1) 2 else 1, awarded)
+            s.reset(); assertTrue(s.hints)
+            s.direction = -1; repeat(180) { s.tick(.03f) { } }
+            s.direction = 0; s.tick(.02f) { awarded = it }
+            assertTrue(s.complete); assertEquals(3, awarded)
+        }
+    }
+    @Test fun enablingGuidanceAndPrecisionPaceStillAllowsThreeStars() {
+        val s = DriveSession(lessons()[0], false)
+        s.hints = true; s.slow = true; s.direction = -1
+        repeat(360) { s.tick(.03f) { } }
+        s.direction = 0; s.tick(.02f) { }
+        assertTrue(s.complete); assertEquals(0, s.hits); assertEquals(3, s.stars)
     }
     @Test fun dailyExerciseIsStableWithinDayButChangesNextDay() {
         val a = dailyLesson("2026-11-25"); val b = dailyLesson("2026-11-25"); val c = dailyLesson("2026-11-26")

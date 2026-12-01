@@ -6,6 +6,9 @@ import android.os.Build
 import android.view.inspector.WindowInspector
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.compose.setContent
+import androidx.compose.material.MaterialTheme
+import androidx.compose.material.lightColors
 import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.TextLayoutResult
@@ -30,10 +33,26 @@ class TextFitDeviceTest {
         prefs.edit().putString("progress",progress.copy(celebratedChapter=if(page=="checkpoint") progress.chapter-1 else progress.chapter).encode()).commit()
         val launchPage=when(page) {"custom","dimensions"->"custom";"progress"->"progress";else->"learn"}
         val intent=Intent(context,MainActivity::class.java).putExtra("language",language).putExtra("page",launchPage)
-        if(page=="driving" || page=="demo") intent.putExtra("lesson","route1-1")
+        val drivingPage=page in listOf("driving","demo","hints","driving-options")
+        if(drivingPage) intent.putExtra("lesson","route1-1")
         ActivityScenario.launch<MainActivity>(intent).use { scenario ->
             SystemClock.sleep(700)
             InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+            if (page == "completion") {
+                val fixture = DriveSession(lessons()[0], true)
+                fixture.hits = (args.getString("contacts") ?: "0").toInt().coerceIn(0, 3)
+                fixture.direction = -1; repeat(180) { fixture.tick(.03f) { } }
+                fixture.direction = 0; fixture.tick(.02f) { }
+                assertTrue("Completion fixture must finish through the motion model", fixture.complete)
+                scenario.onActivity { activity ->
+                    activity.setContent {
+                        MaterialTheme(colors = lightColors(primary = Mint, onSurface = Ink)) {
+                            ParkingResultDialog(fixture, Copy(language), {}, {})
+                        }
+                    }
+                }
+                InstrumentationRegistry.getInstrumentation().waitForIdleSync(); SystemClock.sleep(300)
+            }
             fun tap(label:String) {
                 var clicked=false
                 scenario.onActivity { activity ->
@@ -65,10 +84,21 @@ class TextFitDeviceTest {
                 "settings" -> tap(if(ru) "Настройки и язык" else "Settings and language")
                 "dimensions" -> tap(if(ru) "Размеры" else "Dimensions")
                 "demo" -> { tap(if(ru) "Управление и подсказки" else "Driving options and hints");tap(if(ru) "Показать манёвр" else "Show maneuver") }
+                "hints" -> tap(if(ru) "Подсказки шагов" else "Step hints")
+                "driving-options" -> tap(if(ru) "Управление и подсказки" else "Driving options and hints")
             }
-            var checked=0;var nav=0;val problems=mutableListOf<String>()
+            var checked=0;var nav=0;var starRows=0;val problems=mutableListOf<String>()
+            val resultBounds=mutableMapOf<String, androidx.compose.ui.geometry.Rect>()
             scenario.onActivity { activity ->
                 fun visitText(node:SemanticsNode) {
+                    node.config.getOrNull(SemanticsProperties.TestTag)?.let { tag ->
+                        if(page=="completion" && tag.startsWith("result-")) resultBounds[tag]=node.boundsInWindow
+                    }
+                    if (page=="completion" && node.config.getOrNull(SemanticsProperties.TestTag)=="result-stars") {
+                        starRows++
+                        if (node.boundsInWindow.height+1f<node.size.height || node.boundsInWindow.width+1f<node.size.width)
+                            problems += "Clipped result stars"
+                    }
                     val results=mutableListOf<TextLayoutResult>()
                     node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(results)
                     for(result in results) {
@@ -81,6 +111,8 @@ class TextFitDeviceTest {
                         val clipped=result.multiParagraph.didExceedMaxLines || result.multiParagraph.height>result.size.height+1f ||
                             (0 until result.lineCount).any { result.isLineEllipsized(it) }
                         if(tooWide || clipped) problems += "Overflow: $text (${result.size}, ${result.lineCount} lines)"
+                        if(page=="completion" && text==(if(ru) "Получилось!" else "You parked it!") && node.boundsInWindow.height+1f<result.size.height)
+                            problems += "Clipped result heading"
 
                         if(node.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("nav-")==true) {
                             nav++;if(node.boundsInWindow.height+1f<result.size.height) problems += "Clipped navigation: $text"
@@ -102,8 +134,14 @@ class TextFitDeviceTest {
                     bitmap.recycle()
                 }
             }
-            assertTrue("No text inspected on $page",checked>5)
-            if(page!="driving" && page!="demo") assertEquals("Missing navigation labels",3,nav)
+            assertTrue("Too few text labels inspected on $page: $checked",checked>=if(page=="demo") 5 else 6)
+            if(page=="completion") assertEquals("Missing result stars",1,starRows)
+            if(page=="completion") {
+                val heading=resultBounds.getValue("result-heading"); val stars=resultBounds.getValue("result-stars"); val score=resultBounds.getValue("result-score")
+                assertTrue("Result heading overlaps stars",heading.bottom<=stars.top+1f)
+                assertTrue("Result stars overlap score",stars.bottom<=score.top+1f)
+            }
+            if(!drivingPage && page!="completion") assertEquals("Missing navigation labels",3,nav)
             assertTrue("$language/$page: ${problems.joinToString("; ")}",problems.isEmpty())
         }
     }

@@ -12,7 +12,6 @@ private data class Snapshot(val pose: Pose, val steering: Float, val distance: F
     var braking by mutableStateOf(false)
     var slow by mutableStateOf(false)
     var hints by mutableStateOf(hintsInitially)
-    var usedHints by mutableStateOf(hintsInitially)
     var contact by mutableStateOf(false)
     var impact by mutableStateOf<ContactInfo?>(null)
     var boundary by mutableStateOf(false)
@@ -37,7 +36,7 @@ private data class Snapshot(val pose: Pose, val steering: Float, val distance: F
         pose = lesson.initial; steering = 0f; direction = 0; contact = false; boundary = false; impact = null
         gear = if ((lesson.steps.firstOrNull()?.distance ?: -1f) < 0) -1 else 1; braking = false
         hits = 0; distance = 0f; changes = 0; lastDirection = 0; demonstration = false; demoPlaying = false
-        guideTravel=0f; followsReference=true; demoIndex = 0f; demoPause=0f; complete = false; usedHints = hints; trail = listOf(pose); guidedStage = 0; checkpoint = false
+        guideTravel=0f; followsReference=true; demoIndex = 0f; demoPause=0f; complete = false; trail = listOf(pose); guidedStage = 0; checkpoint = false
         history = mutableListOf(Snapshot(pose, steering, 0f, 0, 0, gear=gear)); historyClock = 0f
     }
     fun demo() { reset(); demonstration = true; demoPlaying = true }
@@ -109,7 +108,7 @@ private data class Snapshot(val pose: Pose, val steering: Float, val distance: F
         }
         if (direction != 0 && !braking && !contact && !boundary) move(direction * dt * (if (slow) .5f else .95f), dt, direction)
         else if (direction == 0 && !contact && !boundary && distance > .5f && lesson.goal.contains(pose)) {
-            complete = true; stars = if (hits > 0) 1 else if (usedHints) 2 else 3; finish(stars)
+            complete = true; stars = when (hits) { 0 -> 3; 1 -> 2; else -> 1 }; finish(stars)
         }
     }
 }

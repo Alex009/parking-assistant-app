@@ -1,38 +1,39 @@
 package ru.alex009.apps.parking.assistant
 
 import androidx.compose.foundation.*
-import androidx.compose.foundation.interaction.*
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInParent
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
+import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.*
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import kotlin.math.abs
+import kotlinx.coroutines.delay
 
 @Composable fun DrivingScreen(lesson: Lesson, copy: Copy, hintsInitially: Boolean, onBack: () -> Unit,
     onComplete: (Int) -> Unit, onNext: () -> Unit, onEdit: (() -> Unit)? = null) {
     val session = remember { DriveSession(lesson, hintsInitially) }; val latestFinish by rememberUpdatedState(onComplete)
-    val largeFont = LocalDensity.current.fontScale > 1.15f
     var options by remember { mutableStateOf(false) }
+    var showHints by remember { mutableStateOf(false) }
+    fun openHints() {
+        showHints = true
+    }
+    LaunchedEffect(options, showHints) {
+        if (options || showHints) { session.direction = 0; session.demoPlaying = false }
+    }
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner, session) {
         val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_PAUSE) { session.direction = 0; session.demoPlaying = false } }
@@ -46,74 +47,109 @@ import kotlin.math.abs
         }
     }
     BoxWithConstraints(Modifier.fillMaxSize()) {
-    val readablePortrait=LocalDensity.current.fontScale>=1.5f && maxWidth<520.dp
-    val accessibleScroll=rememberScrollState()
-    var mapTop by remember { mutableStateOf(0f) }
-    LaunchedEffect(readablePortrait,mapTop) { if(readablePortrait && mapTop>0) accessibleScroll.scrollTo(mapTop.toInt()) }
-    Column(Modifier.fillMaxSize().then(if(readablePortrait) Modifier.verticalScroll(accessibleScroll) else Modifier)) {
-        Row(Modifier.fillMaxWidth().padding(start = 6.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, copy.t("Back to lessons", "К урокам")) }
-            Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
-                Eyebrow(if (lesson.custom) copy.t("YOUR OWN SITUATION", "ТВОЯ СИТУАЦИЯ") else if (campaignIndex(lesson.id) != null) copy.t("BLOCK ${campaignIndex(lesson.id)!! / 10 + 1} · ${campaignIndex(lesson.id)!! % 10 + 1}/10", "КВАРТАЛ ${campaignIndex(lesson.id)!! / 10 + 1} · ${campaignIndex(lesson.id)!! % 10 + 1}/10") else if (lesson.number == 0) copy.t("DAILY PRACTICE", "ПРАКТИКА ДНЯ") else copy.t("LESSON ${lesson.number} OF 6", "УРОК ${lesson.number} ИЗ 6"))
-                Text(copy.title(lesson), fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = Int.MAX_VALUE)
-            }
-            Box {
-                IconButton(onClick={options=true}) {Icon(Icons.Default.MoreVert,copy.t("Driving options and hints","Управление и подсказки"),tint=Muted)}
+    val landscape = maxWidth > maxHeight && maxWidth > 520.dp
+    val compactControls = maxWidth <= 360.dp || landscape
+    val scene: @Composable (Modifier) -> Unit = { modifier ->
+        MapPanel(lesson, session, copy, modifier, onHints = ::openHints) {
+            Box(Modifier.align(Alignment.TopEnd).padding(8.dp)) {
+                Surface(color = Ink.copy(alpha = .94f), shape = CircleShape) {
+                    IconButton(onClick={options=true}) {Icon(Icons.Default.MoreVert,copy.t("Driving options and hints","Управление и подсказки"),tint=Color.White)}
+                }
                 DropdownMenu(expanded=options,onDismissRequest={options=false}) {
+                    Text(copy.title(lesson), Modifier.widthIn(max = 260.dp).padding(16.dp), fontWeight = FontWeight.Bold)
+                    DropdownMenuItem(onClick={options=false;onBack()}) {Text(copy.t("Back to lessons", "К урокам"))}
+                    Divider()
+                    DropdownMenuItem(onClick={options=false;openHints()}) {Text(copy.t("Step hints", "Подсказки шагов"))}
                     DropdownMenuItem(onClick={options=false;if(lesson.steps.isNotEmpty())session.demo()else onEdit?.invoke()}) {Text(copy.t(if(lesson.steps.isNotEmpty())"Show maneuver"else"Edit layout",if(lesson.steps.isNotEmpty())"Показать манёвр"else"Изменить схему"))}
-                    DropdownMenuItem(onClick={options=false;session.hints=!session.hints;if(session.hints)session.usedHints=true}) {Text(copy.t(if(session.hints)"Turn hints off"else"Turn hints on",if(session.hints)"Выключить помощь"else"Включить помощь"))}
+                    DropdownMenuItem(onClick={options=false;session.hints=!session.hints}) {Text(copy.t(if(session.hints)"Turn hints off"else"Turn hints on",if(session.hints)"Выключить помощь"else"Включить помощь"))}
                     DropdownMenuItem(onClick={options=false;session.undo()},enabled=session.distance>0||session.contact||session.boundary) {Text(copy.t("Rewind", "Откатить попытку"))}
                     DropdownMenuItem(onClick={options=false;session.slow=!session.slow}) {Text(copy.t(if(session.slow)"Normal pace"else"Precision pace",if(session.slow)"Обычная скорость"else"Очень медленная скорость"))}
                     DropdownMenuItem(onClick={options=false;session.reset()}) {Text(copy.t("Restart attempt", "Начать заново"))}
                 }
             }
         }
-        if(readablePortrait) {
-            HintPanel(lesson,session,copy)
-            MapPanel(lesson,session,copy,Modifier.fillMaxWidth().height(180.dp).padding(horizontal=12.dp).onGloballyPositioned { mapTop=it.positionInParent().y })
-            DrivingControls(session,copy,compact=true,onFindPlan=if(lesson.custom) onEdit else null)
-        } else BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-            val compactControls = maxWidth <= 360.dp || largeFont
-            if (maxWidth > maxHeight && maxWidth > 520.dp) {
-                Row(Modifier.fillMaxSize().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Column(Modifier.weight(1f).fillMaxHeight()) {
-                        HintPanel(lesson, session, copy)
-                        MapPanel(lesson, session, copy, Modifier.weight(1f).fillMaxWidth())
+    }
+    if (landscape) {
+        Row(Modifier.fillMaxSize()) {
+            scene(Modifier.weight(1f).fillMaxHeight())
+            Column(Modifier.width(280.dp).fillMaxHeight().background(Color.White).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.Center) {
+                DrivingControls(session, copy, compact = true)
+            }
+        }
+    } else Column(Modifier.fillMaxSize()) {
+        scene(Modifier.weight(1f).fillMaxWidth())
+        DrivingControls(session, copy, compact = compactControls)
+    }
+    }
+    if (showHints) AlertDialog(onDismissRequest = { showHints = false }, shape = Rounded,
+        title = { Text(copy.title(lesson), fontWeight = FontWeight.Bold) },
+        text = { Column(Modifier.verticalScroll(rememberScrollState())) {
+            HintPanel(lesson, session, copy)
+            Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(copy.t("Guidance on the scene", "Помощь на сцене"), Modifier.weight(1f))
+                Switch(checked = session.hints, onCheckedChange = { session.hints = it },
+                    modifier = Modifier.semantics { contentDescription = copy.t("Guidance on the scene", "Помощь на сцене") })
+            }
+            Text(copy.t("Shows the route and turning space. Stops at each turning point when you follow the steps.",
+                "Показывает маршрут и место для поворота. Останавливает в точках поворота, если ехать по шагам."), fontSize = 12.sp, color = Muted)
+            Spacer(Modifier.height(20.dp))
+            Eyebrow(copy.t("CONTROLS", "УПРАВЛЕНИЕ"))
+            Spacer(Modifier.height(6.dp))
+            Text(copy.t("Drag the steering wheel by its rim. Select R to reverse or D to drive forward. Hold GO to move; release it or press STOP to stop.",
+                "Вращай руль за обод. Выбери R для движения назад или D для движения вперёд. Держи ГАЗ, чтобы ехать; отпусти его или нажми СТОП, чтобы остановиться."), fontSize = 13.sp, lineHeight = 19.sp)
+            Spacer(Modifier.height(20.dp))
+            Eyebrow(copy.t("STARS", "ЗВЁЗДЫ"))
+            Spacer(Modifier.height(6.dp))
+            Text(copy.starRules(), fontSize = 13.sp, lineHeight = 21.sp)
+            Spacer(Modifier.height(8.dp))
+            Text(copy.starHelp(), fontSize = 12.sp, lineHeight = 18.sp, color = Muted)
+        } },
+        confirmButton = { TextButton(onClick = { showHints = false }) { Text(copy.t("Back to driving", "К движению")) } })
+    if (session.complete) ParkingResultDialog(session, copy, onBack, onNext)
+}
+@Composable internal fun ParkingResultDialog(session: DriveSession, copy: Copy, onBack: () -> Unit, onNext: () -> Unit) {
+    val lesson = session.lesson
+    Dialog(onDismissRequest = { }) {
+        Surface(shape = Rounded, color = MaterialTheme.colors.surface) {
+            Column(Modifier.padding(24.dp)) {
+                Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                    Text(copy.t("You parked it!", "Получилось!"), Modifier.testTag("result-heading"), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(12.dp))
+                    Row(Modifier.testTag("result-stars").semantics { contentDescription = copy.t("${session.stars} of 3 stars", "Звёзд: ${session.stars} из 3") }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        repeat(3) { Icon(Icons.Default.Star, null, Modifier.size(32.dp), tint = if (it < session.stars) Mint else Muted.copy(alpha = .35f)) }
                     }
-                    Column(Modifier.width(300.dp).verticalScroll(rememberScrollState())) { DrivingControls(session, copy, compact = true, onFindPlan = if (lesson.custom) onEdit else null) }
+                    Spacer(Modifier.height(16.dp))
+                    Text(copy.t("${session.stars} of 3 stars", "${session.stars} из 3 звёзд"), Modifier.testTag("result-score"), fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Mint)
+                    Spacer(Modifier.height(8.dp))
+                    Text(copy.starReason(session.hits), fontSize = 14.sp, lineHeight = 21.sp)
+                    Spacer(Modifier.height(16.dp))
+                    Text(copy.starRules(), fontSize = 13.sp, lineHeight = 21.sp)
+                    Spacer(Modifier.height(8.dp))
+                    Text(copy.starHelp(), color = Muted, fontSize = 12.sp, lineHeight = 18.sp)
                 }
-            } else Column(Modifier.fillMaxSize()) {
-                HintPanel(lesson, session, copy)
-                MapPanel(lesson, session, copy, Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp))
-                DrivingControls(session, copy, compact = compactControls, onFindPlan = if (lesson.custom) onEdit else null)
+                Spacer(Modifier.height(20.dp))
+                Primary(copy.t(if (campaignIndex(lesson.id) != null && campaignIndex(lesson.id)!! % 10 == 9) "To the checkpoint" else if (campaignIndex(lesson.id) != null) "Next stop" else if (lesson.number in 1..5) "Next lesson" else "Back to lessons", if (campaignIndex(lesson.id) != null && campaignIndex(lesson.id)!! % 10 == 9) "К чекпоинту" else if (campaignIndex(lesson.id) != null) "Следующая задача" else if (lesson.number in 1..5) "Следующий урок" else "К урокам"), compactText = copy.t("Continue", "Дальше"), onClick = onNext)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = onBack, modifier = Modifier.weight(1f)) { ActionLabel(copy.t("Home", "Главная"), copy.t("Home", "Домой"), fontSize = 14.sp) }
+                    TextButton(onClick = { session.reset() }, modifier = Modifier.weight(1f)) {
+                        ActionLabel(copy.t("Try again", "Повторить"), copy.t("Retry", "Ещё раз"), fontSize = 14.sp)
+                    }
+                }
             }
         }
     }
-    }
-    if (session.complete) AlertDialog(onDismissRequest = { }, shape = Rounded,
-        title = { Column {
-            Row(Modifier.semantics { contentDescription=copy.t("${session.stars} of 3 stars", "Звёзд: ${session.stars} из 3") },horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                repeat(3) { Icon(Icons.Default.Star,null,Modifier.size(32.dp),tint=if(it<session.stars) Mint else Muted.copy(alpha=.35f)) }
-            }
-            Spacer(Modifier.height(12.dp)); Text(copy.t("You parked it!", "Получилось!"), fontSize = 28.sp, fontWeight = FontWeight.Bold)
-        } }, text = { Column(Modifier.verticalScroll(rememberScrollState())) {
-            Text(copy.t("${copy.title(lesson)} — complete.", "${copy.title(lesson)} — пройдено."), fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(10.dp)); Text(copy.t("Direction changes: ${session.changes}\nContacts: ${session.hits}", "Смен направления: ${session.changes}\nКасаний: ${session.hits}"), lineHeight = 23.sp)
-            Spacer(Modifier.height(12.dp)); Text(copy.t(
-                if (session.hits > 0) "Good recovery. Try again for a contact-free park." else if (session.usedHints) "Now try the same maneuver without hints." else "Great control. Try a different maneuver next.",
-                if (session.hits > 0) "Ты исправил ошибку. Попробуй ещё раз без касаний." else if (session.usedHints) "Теперь попробуй этот же манёвр без подсказок." else "Отличный контроль. Попробуй другой манёвр."), color = Muted, lineHeight = 21.sp)
-        } }, confirmButton = { Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
-            Primary(copy.t(if (campaignIndex(lesson.id) != null && campaignIndex(lesson.id)!! % 10 == 9) "To the checkpoint" else if (campaignIndex(lesson.id) != null) "Next stop" else if (lesson.number in 1..5) "Next lesson" else "Back to lessons", if (campaignIndex(lesson.id) != null && campaignIndex(lesson.id)!! % 10 == 9) "К чекпоинту" else if (campaignIndex(lesson.id) != null) "Следующая задача" else if (lesson.number in 1..5) "Следующий урок" else "К урокам"), compactText=copy.t("Continue", "Дальше"), onClick = onNext)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                TextButton(onClick = onBack) { Text(copy.t("Home", "Главная")) }
-                TextButton(onClick = { session.hints = false; session.reset() }) { Text(copy.t("Try again", "Повторить")) }
-            }
-        } })
 }
-@Composable private fun MapPanel(lesson: Lesson, s: DriveSession, copy: Copy, modifier: Modifier) {
+
+@Composable private fun MapPanel(lesson: Lesson, s: DriveSession, copy: Copy, modifier: Modifier,
+    onHints: () -> Unit, menu: @Composable BoxScope.() -> Unit) {
     var camera by remember(lesson.id) { mutableStateOf(MapCamera.fit(lesson)) }
     var pixels by remember { mutableStateOf(IntSize(1, 1)) }
-    Box(modifier.clip(Rounded).onSizeChanged { pixels = it }) {
+    var turningPointVisible by remember { mutableStateOf(false) }
+    LaunchedEffect(s.checkpoint) {
+        turningPointVisible = s.checkpoint
+        if (s.checkpoint) { delay(4000); turningPointVisible = false }
+    }
+    Box(modifier.clipToBounds().onSizeChanged { pixels = it }) {
         ParkingMap(lesson, s.pose, s.steering, s.hints || s.demonstration, s.trail, s.contact,
             camera = camera, modifier = Modifier.fillMaxSize().pointerInput(lesson.id) {
                 detectTransformGestures { _, pan, zoom, _ ->
@@ -121,50 +157,61 @@ import kotlin.math.abs
                     camera = camera.copy(x = camera.x - pan.x / t.scale, y = camera.y - pan.y / t.scale, zoom = (camera.zoom * zoom).coerceIn(.4f, 4f))
                 }
             }, impact = s.impact?.point, description = copy.t("Parking map. Your car is mint green. Park fully in the outlined green space.", "Схема парковки. Твоя машина мятного цвета. Поставь её целиком в зелёную зону."))
-        Row(Modifier.align(Alignment.TopStart).padding(12.dp).clip(CircleShape).background(Ink.copy(alpha = .9f)).padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(6.dp).clip(CircleShape).background(BrightMint)); Spacer(Modifier.width(6.dp))
-            Text(copy.t(if (s.demonstration) "DEMONSTRATION" else "YOUR TURN", if (s.demonstration) "ПОКАЗ МАНЁВРА" else "ТВОЯ ПОПЫТКА"), color = Color.White, fontSize = 9.sp, letterSpacing = .8.sp)
+        Surface(Modifier.align(Alignment.TopStart).padding(8.dp), color = Ink.copy(alpha = .94f), shape = CircleShape) {
+            IconButton(onClick = onHints) {
+                Icon(Icons.Default.Info, copy.t("Step hints", "Подсказки шагов"), tint = if (s.checkpoint) BrightMint else Color.White)
+            }
         }
-        Row(Modifier.align(Alignment.TopEnd).padding(8.dp)) {
+        Column(Modifier.align(Alignment.BottomEnd).padding(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             MapButton("+", copy.t("Zoom in", "Приблизить")) { camera = camera.copy(zoom = (camera.zoom * 1.3f).coerceAtMost(4f)) }
-            Spacer(Modifier.width(4.dp)); MapButton("⊙", copy.t("Fit layout", "Вся схема")) { camera = MapCamera.fit(lesson) }
+            MapButton("⊙", copy.t("Fit layout", "Вся схема")) { camera = MapCamera.fit(lesson) }
         }
         Text(copy.t("1 m · top view", "1 м · вид сверху"), color = Color(0xFFBCD0DB), fontSize = 9.sp, modifier = Modifier.align(Alignment.BottomStart).padding(start = 14.dp, bottom = 18.dp))
-        if (lesson.goal.contains(s.pose) && !s.demonstration && s.distance > .5f) Text(copy.t("Release to finish ✓", "Отпусти кнопку для завершения ✓"), color = Ink, fontSize = 12.sp, fontWeight = FontWeight.Bold,
-            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 14.dp).clip(CircleShape).background(BrightMint).padding(10.dp))
+        if (s.contact || s.boundary) Surface(Modifier.align(Alignment.BottomCenter).padding(start = 12.dp, end = 64.dp, bottom = 42.dp).widthIn(max = 400.dp), color = Color(0xFFFFE9DF), shape = SmallRounded) {
+            Column(Modifier.padding(12.dp).heightIn(max = 160.dp).verticalScroll(rememberScrollState())) {
+                Text(if (s.contact) contactExplanation(s.impact, copy) else copy.t("You reached the edge of the practice area.", "Ты достиг края площадки."), fontSize = 12.sp, lineHeight = 17.sp,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                TextButton(onClick = { s.undo() }) { Text(copy.t("Rewind", "Откатить попытку")) }
+            }
+        } else if (turningPointVisible) TextButton(onClick = onHints,
+            modifier = Modifier.align(Alignment.BottomCenter).padding(start = 12.dp, end = 64.dp, bottom = 42.dp).widthIn(max = 360.dp),
+            shape = SmallRounded, colors = ButtonDefaults.textButtonColors(backgroundColor = Ink, contentColor = BrightMint)) {
+            Text(copy.t("Turning point · step hint", "Точка поворота · подсказка шага"), fontSize = 12.sp,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+        } else if (lesson.goal.contains(s.pose) && !s.demonstration && s.distance > .5f) Text(copy.t("Release to finish ✓", "Отпусти кнопку для завершения ✓"), color = Ink, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+            modifier = Modifier.align(Alignment.BottomCenter).padding(start = 12.dp, end = 64.dp, bottom = 42.dp).clip(SmallRounded).background(BrightMint).padding(10.dp))
+        menu()
     }
 }
 @Composable private fun HintPanel(lesson: Lesson, s: DriveSession, copy: Copy) {
     val stage = if (s.demonstration) lesson.route[s.demoIndex.toInt()].stage else if (s.hints) s.guidedStage else lesson.nearestStage(s.pose)
     val warning = s.contact || s.boundary
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).clip(SmallRounded).background(if (warning) Color(0xFFFFE9DF) else Color.White).padding(12.dp)) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment=Alignment.CenterVertically) {
-            Box(Modifier.weight(1f)) {
+    Column(Modifier.fillMaxWidth()) {
         Eyebrow(when {
             s.contact -> copy.t("CONTACT · LET'S FIX IT", "КАСАНИЕ · ДАВАЙ ИСПРАВИМ")
             s.boundary -> copy.t("EDGE OF THE PRACTICE AREA", "КРАЙ ПЛОЩАДКИ")
             s.demonstration -> copy.t("WATCH THE WHEEL AND FRONT CORNERS", "СЛЕДИ ЗА РУЛЁМ И УГЛАМИ МАШИНЫ")
             s.checkpoint -> copy.t("TURNING POINT · PAUSE AND ADJUST", "ТОЧКА ПОВОРОТА · СМЕНИ ПОЛОЖЕНИЕ РУЛЯ")
-            s.hints && lesson.steps.isNotEmpty() -> copy.t("STEP ${stage + 1} / ${lesson.steps.size}", "ШАГ ${stage + 1} / ${lesson.steps.size}")
+            lesson.steps.isNotEmpty() -> copy.t("STEP ${stage + 1} / ${lesson.steps.size}", "ШАГ ${stage + 1} / ${lesson.steps.size}")
             else -> copy.t("INDEPENDENT PRACTICE", "САМОСТОЯТЕЛЬНАЯ ПРАКТИКА")
         }, if (warning) Color(0xFF9A4628) else Mint)
-            }
-            if(s.hints && !s.demonstration && !warning && lesson.steps.isNotEmpty()) {
-                val step=lesson.steps[stage]
-                TextButton(onClick={s.direction=0; s.steering=step.steering; s.gear=if(step.distance<0) -1 else 1}, contentPadding=PaddingValues(4.dp),
-                    modifier=Modifier.semantics { contentDescription=copy.t("Apply this step's gear and steering", "Выставить передачу и руль для этого шага") }) {
-                    Text("${if(step.distance<0) "R" else "D"} · ${(step.steering*lesson.vehicle.maxHandwheelAngle).toInt()}°", fontSize=11.sp)
-                }
-            }
-        }
         Spacer(Modifier.height(5.dp))
         Text(when {
             s.contact -> contactExplanation(s.impact, copy)
             s.boundary -> copy.t("Rewind or restart to return to the practice area.", "Откати назад или начни заново, чтобы вернуться на площадку.")
             s.demonstration && !s.demoPlaying && s.demoIndex >= lesson.route.lastIndex -> copy.t("That's the whole maneuver. Ready to try?", "Вот и весь манёвр. Попробуешь сам?")
-            (s.hints || s.demonstration) && lesson.steps.isNotEmpty() -> copy.step(lesson.steps[stage])
+            lesson.steps.isNotEmpty() -> copy.step(lesson.steps[stage])
             else -> copy.t("Park fully in the green space, straighten up and release the drive button.", "Встань целиком в зелёную зону, выровняйся и отпусти кнопку движения.")
         }, color = Ink, fontSize = 12.sp, lineHeight = 17.sp)
+        if (lesson.steps.isNotEmpty()) {
+            Spacer(Modifier.height(20.dp))
+            Eyebrow(copy.t("ALL STEPS", "ВСЕ ШАГИ"))
+            lesson.steps.forEachIndexed { index, step ->
+                Text("${index + 1}. ${copy.step(step)}", Modifier.fillMaxWidth().padding(top = 10.dp),
+                    color = if (index == stage) Mint else Ink, fontWeight = if (index == stage) FontWeight.Bold else FontWeight.Normal,
+                    fontSize = 13.sp, lineHeight = 19.sp)
+            }
+        }
     }
 }
 private fun contactExplanation(impact: ContactInfo?, copy: Copy): String {

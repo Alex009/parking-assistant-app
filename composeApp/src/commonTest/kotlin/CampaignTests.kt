@@ -44,7 +44,18 @@ class CampaignTests {
     }
     @Test fun oldProgressMigratesWithoutLoss() {
         val p = LearningProgress.decode("1|3|parallel|2026-11-25|parallel:2")
-        assertEquals(3, p.practices); assertEquals(2, p.best["parallel"]); assertEquals(0, p.chapter)
+        assertEquals(3, p.practices); assertEquals(3, p.best["parallel"]); assertEquals(0, p.chapter)
+    }
+    @Test fun onlyLegacyAssistedScoresAreUpgradedAndCurrentTwoStarScoresPersist() {
+        val migrated = LearningProgress.decode("2|7|parallel|2026-11-25|first-move:1,parallel:2,reverse-bay:3|2")
+        assertEquals(mapOf("first-move" to 1, "parallel" to 3, "reverse-bay" to 3), migrated.best)
+        assertEquals(7, migrated.practices); assertEquals(2, migrated.celebratedChapter)
+        assertEquals(setOf("2026-11-25"), migrated.days); assertEquals("parallel", migrated.lastLesson)
+        assertEquals(migrated, LearningProgress.decode(migrated.encode()))
+        val current = LearningProgress().record(lessons()[0], 2, "2026-11-25")
+        assertEquals(current, LearningProgress.decode(current.encode()))
+        val improved = current.record(lessons()[0], 3, "2026-11-26").record(lessons()[0], 2, "2026-11-26")
+        assertEquals(3, improved.best["first-move"])
     }
     @Test fun customDimensionsAndRotatedObstaclesAffectGeometry() {
         val d = ParkingDraft.preset(0)

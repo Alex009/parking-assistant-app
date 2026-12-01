@@ -1,0 +1,164 @@
+[
+  {
+    "configuration": "small",
+    "fontScale": 1,
+    "language": "ru",
+    "contacts": 0,
+    "stars": 3,
+    "passed": true,
+    "screenshot": "store/raw/stars/small-ru-0-contacts.png"
+  },
+  {
+    "configuration": "small",
+    "fontScale": 1,
+    "language": "ru",
+    "contacts": 1,
+    "stars": 2,
+    "passed": true,
+    "screenshot": "store/raw/stars/small-ru-1-contacts.png"
+  },
+  {
+    "configuration": "small",
+    "fontScale": 1,
+    "language": "ru",
+    "contacts": 2,
+    "stars": 1,
+    "passed": true,
+    "screenshot": "store/raw/stars/small-ru-2-contacts.png"
+  },
+  {
+    "configuration": "small",
+    "fontScale": 1,
+    "language": "en",
+    "contacts": 0,
+    "stars": 3,
+    "passed": true,
+    "screenshot": "store/raw/stars/small-en-0-contacts.png"
+  },
+  {
+    "configuration": "small",
+    "fontScale": 1,
+    "language": "en",
+    "contacts": 1,
+    "stars": 2,
+    "passed": true,
+    "screenshot": "store/raw/stars/small-en-1-contacts.png"
+  },
+  {
+    "configuration": "small",
+    "fontScale": 1,
+    "language": "en",
+    "contacts": 2,
+    "stars": 1,
+    "passed": true,
+    "screenshot": "store/raw/stars/small-en-2-contacts.png"
+  },
+  {
+    "configuration": "large-font",
+    "fontScale": 2,
+    "language": "ru",
+    "contacts": 0,
+    "stars": 3,
+    "passed": true,
+    "screenshot": "store/raw/stars/large-font-ru-0-contacts.png"
+  },
+  {
+    "configuration": "large-font",
+    "fontScale": 2,
+    "language": "ru",
+    "contacts": 1,
+    "stars": 2,
+    "passed": true,
+    "screenshot": "store/raw/stars/large-font-ru-1-contacts.png"
+  },
+  {
+    "configuration": "large-font",
+    "fontScale": 2,
+    "language": "ru",
+    "contacts": 2,
+    "stars": 1,
+    "passed": true,
+    "screenshot": "store/raw/stars/large-font-ru-2-contacts.png"
+  },
+  {
+    "configuration": "large-font",
+    "fontScale": 2,
+    "language": "en",
+    "contacts": 0,
+    "stars": 3,
+    "passed": true,
+    "screenshot": "store/raw/stars/large-font-en-0-contacts.png"
+  },
+  {
+    "configuration": "large-font",
+    "fontScale": 2,
+    "language": "en",
+    "contacts": 1,
+    "stars": 2,
+    "passed": true,
+    "screenshot": "store/raw/stars/large-font-en-1-contacts.png"
+  },
+  {
+    "configuration": "large-font",
+    "fontScale": 2,
+    "language": "en",
+    "contacts": 2,
+    "stars": 1,
+    "passed": true,
+    "screenshot": "store/raw/stars/large-font-en-2-contacts.png"
+  },
+  {
+    "configuration": "landscape",
+    "fontScale": 1.3,
+    "language": "ru",
+    "contacts": 0,
+    "stars": 3,
+    "passed": true,
+    "screenshot": "store/raw/stars/landscape-ru-0-contacts.png"
+  },
+  {
+    "configuration": "landscape",
+    "fontScale": 1.3,
+    "language": "ru",
+    "contacts": 1,
+    "stars": 2,
+    "passed": true,
+    "screenshot": "store/raw/stars/landscape-ru-1-contacts.png"
+  },
+  {
+    "configuration": "landscape",
+    "fontScale": 1.3,
+    "language": "ru",
+    "contacts": 2,
+    "stars": 1,
+    "passed": true,
+    "screenshot": "store/raw/stars/landscape-ru-2-contacts.png"
+  },
+  {
+    "configuration": "landscape",
+    "fontScale": 1.3,
+    "language": "en",
+    "contacts": 0,
+    "stars": 3,
+    "passed": true,
+    "screenshot": "store/raw/stars/landscape-en-0-contacts.png"
+  },
+  {
+    "configuration": "landscape",
+    "fontScale": 1.3,
+    "language": "en",
+    "contacts": 1,
+    "stars": 2,
+    "passed": true,
+    "screenshot": "store/raw/stars/landscape-en-1-contacts.png"
+  },
+  {
+    "configuration": "landscape",
+    "fontScale": 1.3,
+    "language": "en",
+    "contacts": 2,
+    "stars": 1,
+    "passed": true,
+    "screenshot": "store/raw/stars/landscape-en-2-contacts.png"
+  }
+]
