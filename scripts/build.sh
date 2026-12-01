@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ -z "${JAVA_HOME:-}" ]] && [[ -x /usr/libexec/java_home ]]; then
+if [[ ! -x "${JAVA_HOME:-}/bin/java" ]] && [[ -x /usr/libexec/java_home ]]; then
   export JAVA_HOME="$(/usr/libexec/java_home -v 17)"
 fi
 export GRADLE_USER_HOME="${GRADLE_USER_HOME:-$PWD/.local/gradle-home}"

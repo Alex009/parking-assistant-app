@@ -10,6 +10,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
@@ -32,7 +38,7 @@ import androidx.compose.ui.window.Dialog
                     SelectionContainer { Text(link, Modifier.testTag("parking-share-link"), fontSize = 11.sp, lineHeight = 16.sp, color = Muted) }
                 }
                 Spacer(Modifier.height(20.dp))
-                Primary(copy.t(T.share), onClick = {
+                Primary(copy.t(T.share), modifier = Modifier.testTag("parking-share-system"), onClick = {
                     Analytics.event("share_requested", "content_type" to "parking_link")
                     try { shareParkingLink(link); Analytics.event("share", "content_type" to "parking_link", "method" to "system", "status" to "sheet_opened") }
                     catch (_: Exception) { Analytics.event("share_error", "content_type" to "parking_link") }
@@ -40,7 +46,7 @@ import androidx.compose.ui.window.Dialog
                 TextButton(onClick = { clipboard.setText(AnnotatedString(link)); copied = true; Analytics.event("share", "content_type" to "parking_link", "method" to "clipboard", "status" to "copied") }, modifier = Modifier.fillMaxWidth()) {
                     Text(copy.t(if (copied) T.link_copied else T.copy_link))
                 }
-                TextButton(onClick = close, modifier = Modifier.fillMaxWidth()) { Text(copy.t(T.done)) }
+                TextButton(onClick = close, modifier = Modifier.fillMaxWidth().testTag("parking-share-close")) { Text(copy.t(T.done)) }
             }
         }
     }
@@ -60,12 +66,16 @@ import androidx.compose.ui.window.Dialog
     }
     val clipboard = LocalClipboardManager.current
     Dialog(onDismissRequest = close) {
+        val focus = LocalFocusManager.current
+        val keyboard = LocalSoftwareKeyboardController.current
         Surface(shape = Rounded) {
             Column(Modifier.padding(24.dp)) {
                 Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
                     Text(copy.t(T.add_shared_parking), fontSize = 20.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(12.dp))
                     OutlinedTextField(link, onValueChange = { link = it.take(ParkingLinks.MAX_LENGTH + 1) }, singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, autoCorrectEnabled = false, imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = { focus.clearFocus(); keyboard?.hide() }),
                         label = { Text(copy.t(T.link)) }, modifier = Modifier.fillMaxWidth().testTag("parking-import-link"))
                     TextButton(onClick = { link = clipboard.getText()?.text.orEmpty().take(ParkingLinks.MAX_LENGTH + 1) }) {
                         Text(copy.t(T.paste_link))
@@ -86,7 +96,7 @@ import androidx.compose.ui.window.Dialog
                     ActionLabel(copy.t(if (existing == null) T.add_to_saved else T.show_saved),
                         copy.t(if (existing == null) T.add else T.open))
                 }
-                TextButton(onClick = close, modifier = Modifier.fillMaxWidth()) { Text(copy.t(T.cancel)) }
+                TextButton(onClick = close, modifier = Modifier.fillMaxWidth().testTag("parking-import-cancel")) { Text(copy.t(T.cancel)) }
             }
         }
     }

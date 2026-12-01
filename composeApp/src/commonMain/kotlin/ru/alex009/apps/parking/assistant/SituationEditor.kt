@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -208,8 +209,8 @@ import kotlin.math.*
             Text(copy.t(T.parking_layout), fontSize = 20.sp, fontWeight = FontWeight.Bold)
             Text(saved?.name ?: copy.t(T.new_parking), fontSize = 11.sp, color = Muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
             FlowRow(verticalArrangement = Arrangement.Center, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                IconButton(onClick = { showSaved = true }) { Icon(Icons.Default.List, copy.t(T.saved_parkings), tint = Mint) }
-                TextButton(onClick = { saving = true }) { Text(copy.t(T.save), fontSize = 11.sp) }
+                IconButton(onClick = { showSaved = true }, modifier = Modifier.testTag("editor-library")) { Icon(Icons.Default.List, copy.t(T.saved_parkings), tint = Mint) }
+                TextButton(onClick = { saving = true }, modifier = Modifier.testTag("editor-save")) { Text(copy.t(T.save), fontSize = 11.sp) }
                 TextButton(onClick = { templates = true }) { Text(copy.t(T.templates), fontSize = 11.sp) }
             }
             Text(copy.t(T.drag_your_car_space_or_obstacles_one_grid_square), color = Muted, fontSize = 11.sp, lineHeight = 15.sp,
@@ -220,8 +221,8 @@ import kotlin.math.*
                 Text(copy.t(T.parking_layout), fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 Text(saved?.name ?: copy.t(T.new_parking), fontSize = 11.sp, color = Muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
-            IconButton(onClick = { showSaved = true }) { Icon(Icons.Default.List, copy.t(T.saved_parkings), tint = Mint) }
-            TextButton(onClick = { saving = true }) { Text(copy.t(T.save), fontSize = 12.sp) }
+            IconButton(onClick = { showSaved = true }, modifier = Modifier.testTag("editor-library")) { Icon(Icons.Default.List, copy.t(T.saved_parkings), tint = Mint) }
+            TextButton(onClick = { saving = true }, modifier = Modifier.testTag("editor-save")) { Text(copy.t(T.save), fontSize = 12.sp) }
         }
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(copy.t(T.drag_your_car_space_or_obstacles_one_grid_square), color = Muted, fontSize = 11.sp, lineHeight = 15.sp,

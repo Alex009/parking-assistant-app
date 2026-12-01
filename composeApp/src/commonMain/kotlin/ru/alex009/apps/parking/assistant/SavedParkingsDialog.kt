@@ -13,6 +13,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
@@ -68,7 +73,7 @@ import androidx.compose.ui.window.Dialog
                 Primary(copy.t(T.new_parking), compactText = copy.t(T.create),
                     modifier = Modifier.testTag("saved-new").semantics { contentDescription = copy.t(T.new_parking) }, onClick = create)
                 TextButton(onClick = importLink, modifier = Modifier.fillMaxWidth()) { Text(copy.t(T.add_from_link)) }
-                TextButton(onClick = close, modifier = Modifier.fillMaxWidth()) { Text(copy.t(T.back_to_editor)) }
+                TextButton(onClick = close, modifier = Modifier.fillMaxWidth().testTag("saved-close")) { Text(copy.t(T.back_to_editor)) }
             }
         }
     }
@@ -79,6 +84,8 @@ import androidx.compose.ui.window.Dialog
     var name by remember { mutableStateOf(initialName) }
     var separate by remember { mutableStateOf(false) }
     Dialog(onDismissRequest = dismiss) {
+        val focus = LocalFocusManager.current
+        val keyboard = LocalSoftwareKeyboardController.current
         Surface(shape = Rounded) {
             Column(Modifier.padding(24.dp)) {
                 Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
@@ -86,6 +93,8 @@ import androidx.compose.ui.window.Dialog
                     Spacer(Modifier.height(16.dp))
                     OutlinedTextField(name, onValueChange = { if (it.length <= 80) name = it },
                         label = { Text(copy.t(T.field_name)) }, singleLine = true,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = { focus.clearFocus(); keyboard?.hide() }),
                         modifier = Modifier.fillMaxWidth().testTag("parking-name"))
                     if (canSaveCopy) Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(copy.t(T.save_as_a_separate_variant), Modifier.weight(1f), fontSize = 13.sp)
@@ -96,7 +105,7 @@ import androidx.compose.ui.window.Dialog
                 }
                 Spacer(Modifier.height(20.dp))
                 Button(onClick = { save(name.trim(), separate) }, enabled = name.isNotBlank(), shape = SmallRounded,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { ActionLabel(copy.t(T.save)) }
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("parking-save-confirm")) { ActionLabel(copy.t(T.save)) }
                 TextButton(onClick = dismiss, modifier = Modifier.fillMaxWidth()) { Text(copy.t(T.cancel)) }
             }
         }

@@ -19,13 +19,15 @@ Default tasks: Android unit tests, debug lint, review APK and release AAB. The A
 - `composeApp/build/outputs/apk/debug/composeApp-debug.apk` — installable review build, signed with a development key; not an update for the published app.
 - `composeApp/build/outputs/bundle/release/composeApp-release.aab` — release bundle, requires the existing upload key before submission.
 
-For iOS, use Xcode with `iosApp/iosApp.xcodeproj` or compile shared sources:
+For iOS, open `iosApp/iosApp.xcodeproj` and select the shared `ParkingCoach` scheme, or compile shared sources:
 
 ```sh
 ./scripts/build.sh :composeApp:compileKotlinIosSimulatorArm64
 ```
 
 See [release instructions](docs/release.md) for signing. Do not replace or commit credentials. The checked-in keystore has not been changed.
+
+See [iOS setup and UI checks](docs/ios.md) for native integration, simulator tests and device archives.
 
 ## Review the release
 

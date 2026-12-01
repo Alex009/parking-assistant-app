@@ -26,6 +26,15 @@ private final class FirebaseSink: NSObject, AnalyticsSink {
 @main
 struct iOSApp: App {
     init() {
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("--ui-testing") {
+            if arguments.contains("--reset-state"), let bundle = Bundle.main.bundleIdentifier {
+                UserDefaults.standard.removePersistentDomain(forName: bundle)
+            }
+            UserDefaults.standard.set("false", forKey: "analyticsEnabled")
+        }
+        #endif
         Localization.shared.install(factory: SystemLocalizerFactory())
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("--check-localization") {

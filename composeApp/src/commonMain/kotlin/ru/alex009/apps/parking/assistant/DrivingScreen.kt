@@ -73,7 +73,7 @@ import kotlinx.coroutines.*
                 }
                 DropdownMenu(expanded=options,onDismissRequest={options=false}) {
                     Text(copy.title(lesson), Modifier.widthIn(max = 260.dp).padding(16.dp), fontWeight = FontWeight.Bold)
-                    DropdownMenuItem(onClick={options=false;onBack()}) {Text(copy.t(if (lesson.custom) T.back_to_editor else T.back_to_lessons))}
+                    DropdownMenuItem(onClick={options=false;onBack()}, modifier=Modifier.testTag("driving-back")) {Text(copy.t(if (lesson.custom) T.back_to_editor else T.back_to_lessons))}
                     Divider()
                     DropdownMenuItem(onClick={options=false;openHints()}) {Text(copy.t(T.step_hints))}
                     DropdownMenuItem(onClick={options=false;if(lesson.steps.isNotEmpty())session.demo()else onEdit?.invoke()}, modifier=Modifier.testTag("show-demonstration")) {Text(copy.t(if (lesson.steps.isNotEmpty()) T.show_maneuver else T.edit_layout))}
@@ -186,7 +186,7 @@ import kotlinx.coroutines.*
                             nextAction(Modifier.fillMaxWidth()); shareAction(Modifier.fillMaxWidth())
                         }
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            TextButton(onClick = onBack, modifier = Modifier.weight(1f)) { ActionLabel(copy.t(if (lesson.custom) T.editor else T.home_2), copy.t(if (lesson.custom) T.back else T.home), fontSize = 14.sp) }
+                            TextButton(onClick = onBack, modifier = Modifier.weight(1f).testTag("result-back")) { ActionLabel(copy.t(if (lesson.custom) T.editor else T.home_2), copy.t(if (lesson.custom) T.back else T.home), fontSize = 14.sp) }
                             TextButton(onClick = { Analytics.feature("result", "retry"); session.reset() }, modifier = Modifier.weight(1f)) {
                                 ActionLabel(copy.t(T.try_again), copy.t(T.retry), fontSize = 14.sp)
                             }

@@ -1,0 +1,105 @@
+{
+  "verifiedOn": "2026-12-01",
+  "toolchain": {
+    "xcode": "26.1.1",
+    "kotlin": "2.1.21",
+    "composeMultiplatform": "1.7.3"
+  },
+  "iphone": {
+    "model": "iPhone 17 Pro",
+    "os": "iOS 26.1",
+    "systemTextSize": "extra-extra-extra-large",
+    "result": {
+      "result": "Passed",
+      "totalTestCount": 5,
+      "passedTests": 5,
+      "failedTests": 0,
+      "skippedTests": 0
+    },
+    "artifact": ".local/ios-phone-final-15.xcresult"
+  },
+  "ipad": {
+    "model": "iPad mini (A17 Pro)",
+    "os": "iPadOS 18.5",
+    "systemTextSize": "large",
+    "initialRun": {
+      "result": "Failed",
+      "totalTestCount": 5,
+      "passedTests": 4,
+      "failedTests": 1,
+      "skippedTests": 0
+    },
+    "savedParkingRerun": {
+      "result": "Passed",
+      "totalTestCount": 1,
+      "passedTests": 1,
+      "failedTests": 0,
+      "skippedTests": 0
+    },
+    "artifacts": [
+      ".local/ios-ipad-final-14.xcresult",
+      ".local/ios-ipad-save-18.xcresult"
+    ],
+    "finalDistinctScenariosPassed": 5,
+    "note": "Four scenarios passed in the full run. Saving was rerun after replacing ambiguous numeric keyboard keys in the test with real alphabet-key taps; it passed, including Unicode names, Done, persistence, native sharing and warm/cold links."
+  },
+  "uiScenarios": [
+    "navigation, settings and safe areas",
+    "real pedal hold, earned result and native image print preview",
+    "landscape steering and leading-edge back, including RTL",
+    "native keyboard editing, Done, save/relaunch, native link share, valid/invalid warm links and cold import",
+    "Russian, German, Arabic and unsupported Polish fallback layouts"
+  ],
+  "nativeCommonUnitTests": {
+    "tests": 52,
+    "failures": 0
+  },
+  "androidCommonUnitTests": {
+    "tests": 52,
+    "failures": 0
+  },
+  "androidLint": "passed, no errors",
+  "androidUiRegression": {
+    "distinctTestsPassed": 5,
+    "initialRun": {
+      "tests": 5,
+      "failures": 1
+    },
+    "cameraRerun": {
+      "tests": 1,
+      "failures": 0,
+      "cameraCompositionChanges": 2
+    },
+    "note": "The initial camera test recorded 3 composition changes against a budget of 2 on a freshly booted emulator. A targeted rerun passed without changing the budget.",
+    "poseUpdates": 60,
+    "poseCompositionChanges": 0,
+    "changedCarPixelSamples": 5847,
+    "existingAndNewNavigationIdsPresent": true
+  },
+  "releaseArchive": {
+    "path": ".local/ios-release/ParkingCoach.xcarchive",
+    "configuration": "Release",
+    "platform": "iPhoneOS",
+    "architecture": "arm64",
+    "minimumOS": "15.3",
+    "version": "0.4.0",
+    "build": "7",
+    "signed": false,
+    "binarySha256": "f7a448808d5a5d0f3149bbdb35d2ba7e59a8c08990eb8c61c4ecd3fe256276b1",
+    "bundleValidation": "passed: Firebase bundle ID, URL registration, 12 language catalogs, app icon and required-reason manifest"
+  },
+  "physicalIos": {
+    "model": "iPhone 12 mini",
+    "tested": false,
+    "note": "Device access attempt returned DeviceLocked. Distribution/device installation also requires selecting a valid signing team and provisioning profile in Xcode; no account or team was switched."
+  },
+  "lgUpdate": {
+    "model": "LG K200",
+    "package": "dev.icerock.parking.assistant",
+    "installedWithDataReset": false,
+    "signing": "same development certificate as the installed app",
+    "apk": ".local/parking-coach-review.apk",
+    "apkSha256": "131aceaacc52afe32d3840381e44c374b48e9015903ea3a93d25cd3bc8eec714",
+    "installedApkVerifiedBySha256": true
+  }
+}

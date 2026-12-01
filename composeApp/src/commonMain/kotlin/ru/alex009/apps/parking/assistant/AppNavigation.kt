@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.*
                 ids.forEachIndexed { index,id ->
                     val tint=if(page==id) Mint else Muted
                     Column(Modifier.weight(measured[index]+space).fillMaxHeight()
+                        .testTag("tab-$id")
                         .selectable(selected=page==id,role=Role.Tab,onClick={select(id)})
                         .semantics { contentDescription=names[index] }
                         .padding(vertical=6.dp),verticalArrangement=Arrangement.Center,horizontalAlignment=Alignment.CenterHorizontally) {
