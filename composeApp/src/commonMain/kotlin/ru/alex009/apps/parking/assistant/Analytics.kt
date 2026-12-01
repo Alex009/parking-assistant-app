@@ -80,7 +80,7 @@ object Analytics {
         if (!enabled) return
         val stage = when (progress.routeCompleted) { 0 -> "new"; in 1..9 -> "first_block"; in 10..29 -> "blocks_2_3"; else -> "established" }
         runCatching {
-            sink?.property("app_language", if (language == "ru") "ru" else "en")
+            sink?.property("app_language", supportedLanguage(language))
             sink?.property("progress_stage", stage)
         }
     }

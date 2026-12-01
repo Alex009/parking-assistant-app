@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>contact_reason</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%2$@ contact. Garez-vous sans contact pour obtenir les 3 étoiles.</string>
+			<key>other</key>
+			<string>%2$@ contacts. Garez-vous sans contact pour obtenir les 3 étoiles.</string>
+			<key>many</key>
+			<string>%2$@ contacts. Garez-vous sans contact pour obtenir les 3 étoiles.</string>
+		</dict>
+	</dict>
+	<key>parks_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>stationnement réussi</string>
+			<key>other</key>
+			<string>stationnements réussis</string>
+			<key>many</key>
+			<string>stationnements réussis</string>
+		</dict>
+	</dict>
+	<key>attempts_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>essai d’entraînement réussi</string>
+			<key>other</key>
+			<string>essais d’entraînement réussis</string>
+			<key>many</key>
+			<string>essais d’entraînement réussis</string>
+		</dict>
+	</dict>
+	<key>route_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>étape du parcours terminée</string>
+			<key>other</key>
+			<string>étapes du parcours terminées</string>
+			<key>many</key>
+			<string>étapes du parcours terminées</string>
+		</dict>
+	</dict>
+	<key>lessons_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>leçon terminée</string>
+			<key>other</key>
+			<string>leçons terminées</string>
+			<key>many</key>
+			<string>leçons terminées</string>
+		</dict>
+	</dict>
+	<key>stars_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>étoile</string>
+			<key>other</key>
+			<string>étoiles</string>
+			<key>many</key>
+			<string>étoiles</string>
+		</dict>
+	</dict>
+	<key>stops_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>étape terminée</string>
+			<key>other</key>
+			<string>étapes terminées</string>
+			<key>many</key>
+			<string>étapes terminées</string>
+		</dict>
+	</dict>
+	<key>wheel_turns</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%2$@ %3$@° · %4$@ tour + %5$@°</string>
+			<key>other</key>
+			<string>%2$@ %3$@° · %4$@ tours + %5$@°</string>
+			<key>many</key>
+			<string>%2$@ %3$@° · %4$@ tours + %5$@°</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

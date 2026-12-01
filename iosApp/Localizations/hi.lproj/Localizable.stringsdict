@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>contact_reason</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%2$@ टक्कर। पूरे 3 सितारों के लिए बिना टक्कर पार्क करें।</string>
+			<key>other</key>
+			<string>%2$@ टक्कर। पूरे 3 सितारों के लिए बिना टक्कर पार्क करें।</string>
+		</dict>
+	</dict>
+	<key>parks_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>सफल पार्किंग</string>
+			<key>other</key>
+			<string>सफल पार्किंग</string>
+		</dict>
+	</dict>
+	<key>attempts_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>सफल अभ्यास का प्रयास</string>
+			<key>other</key>
+			<string>सफल अभ्यास के प्रयास</string>
+		</dict>
+	</dict>
+	<key>route_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>रास्ते का पड़ाव पूरा</string>
+			<key>other</key>
+			<string>रास्ते के पड़ाव पूरे</string>
+		</dict>
+	</dict>
+	<key>lessons_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>पाठ पूरा</string>
+			<key>other</key>
+			<string>पाठ पूरे</string>
+		</dict>
+	</dict>
+	<key>stars_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>सितारा</string>
+			<key>other</key>
+			<string>सितारे</string>
+		</dict>
+	</dict>
+	<key>stops_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>पड़ाव पूरा</string>
+			<key>other</key>
+			<string>पड़ाव पूरे</string>
+		</dict>
+	</dict>
+	<key>wheel_turns</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%2$@ %3$@° · %4$@ चक्कर + %5$@°</string>
+			<key>other</key>
+			<string>%2$@ %3$@° · %4$@ चक्कर + %5$@°</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

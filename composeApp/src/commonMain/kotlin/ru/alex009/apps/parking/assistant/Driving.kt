@@ -1,5 +1,7 @@
 package ru.alex009.apps.parking.assistant
 
+import ru.alex009.apps.parking.assistant.TextKey as T
+
 import kotlin.math.*
 
 /** Metres, radians, rear axle origin. Heading zero points up the map. */
@@ -64,11 +66,11 @@ data class ParkingGoal(val pose: Pose, val width: Float = 2.6f, val length: Floa
         }
     }
 }
-data class Maneuver(val steering: Float, val distance: Float, val en: String, val ru: String)
+data class Maneuver(val steering: Float, val distance: Float, val instruction: LocalizedText)
 data class RoutePoint(val pose: Pose, val stage: Int)
 data class ContactInfo(val point: Point, val corner: Int, val car: Boolean)
-data class Lesson(val id: String, val number: Int, val en: String, val ru: String,
-    val detailEn: String, val detailRu: String, val initial: Pose, val goal: ParkingGoal,
+data class Lesson(val id: String, val number: Int, val title: LocalizedText,
+    val description: LocalizedText, val initial: Pose, val goal: ParkingGoal,
     val barriers: List<Barrier>, val steps: List<Maneuver>,
     val minX: Float, val minY: Float, val maxX: Float, val maxY: Float,
     val vehicle: Vehicle = trainingCar, val custom: Boolean = false) {
@@ -103,45 +105,27 @@ fun parallelLesson(tight: Boolean = false, dailyOffset: Float = 0f): Lesson {
     val r = trainingCar.radius; val turn = radians(45f); val end = Pose(2.2f, 2.6f)
     val start = Pose(end.x - 2 * r * (1 - cos(turn)), end.y - 2 * r * sin(turn) - dailyOffset)
     val steps = buildList {
-        if (dailyOffset > 0) add(Maneuver(0f, -dailyOffset, "Reverse straight to the turning point", "Сдай назад до точки начала поворота"))
-        add(Maneuver(1f, -r * turn, "Reverse slowly with the wheel fully right", "Медленно сдавай назад, руль до упора вправо"))
-        add(Maneuver(-1f, -r * turn, "Keep reversing, turn the wheel fully left", "Продолжай назад, руль до упора влево"))
+        if (dailyOffset > 0) add(Maneuver(0f, -dailyOffset, T.reverse_straight_to_the_turning_point))
+        add(Maneuver(1f, -r * turn, T.reverse_slowly_with_the_wheel_fully_right))
+        add(Maneuver(-1f, -r * turn, T.keep_reversing_turn_the_wheel_fully_left))
     }
-    return Lesson(if (tight) "parallel-tight" else "parallel", if (tight) 5 else 2,
-        if (tight) "A tighter space" else "Parallel parking", if (tight) "Меньше места" else "Параллельная парковка",
-        if (tight) "Same maneuver. Smaller margins." else "Learn when to turn and countersteer.",
-        if (tight) "Тот же манёвр. Меньше запас." else "Разберись, когда поворачивать руль обратно.", start,
-        ParkingGoal(end, if (tight) 2.3f else 2.7f, if (tight) 5.2f else 6f),
-        listOf(parked(2.2f, if (tight) -4f else -4.2f), parked(2.2f, if (tight) 7.6f else 8.4f),
+    return Lesson(if (tight) "parallel-tight" else "parallel", if (tight) 5 else 2, if (tight) T.a_tighter_space else T.parallel_parking, if (tight) T.same_maneuver_smaller_margins else T.learn_when_to_turn_and_countersteer, start, ParkingGoal(end, if (tight) 2.3f else 2.7f, if (tight) 5.2f else 6f), listOf(parked(2.2f, if (tight) -4f else -4.2f), parked(2.2f, if (tight) 7.6f else 8.4f),
             Barrier(3.65f, -9f, .25f, 20f)), steps, -4.5f, -8.4f, 4.4f, 10f)
 }
 fun lessons(): List<Lesson> {
     val r = trainingCar.radius; val quarter = r * PI.toFloat() / 2
     val parallel = parallelLesson()
     val exitSteps = parallel.steps.reversed().map { it.copy(distance = -it.distance,
-        en = if (it.steering < 0) "Drive forward, steering left. Watch the front corner." else "Drive forward, steering right to straighten.",
-        ru = if (it.steering < 0) "Вперёд, руль влево. Следи за передним углом." else "Вперёд, руль вправо, чтобы выровняться.") }
+        instruction = if (it.steering < 0) T.drive_forward_steering_left_watch_the_front_corner else T.drive_forward_steering_right_to_straighten) }
     return listOf(
-        Lesson("first-move", 1, "Your first parking", "Первая парковка", "Reverse into the green space. Take your time.",
-            "Сдай назад в зелёную зону. Не спеши.", Pose(0f, -2.8f), ParkingGoal(Pose(0f, 2.6f), 3f, 6f),
-            listOf(parked(-3f, 2.6f), parked(3f, 2.6f)),
-            listOf(Maneuver(0f, -5.4f, "Keep the wheel centered and hold REVERSE", "Держи руль прямо и нажми НАЗАД")), -5f, -7.5f, 5f, 7f),
+        Lesson("first-move", 1, T.your_first_parking, T.reverse_into_the_green_space_take_your_time, Pose(0f, -2.8f), ParkingGoal(Pose(0f, 2.6f), 3f, 6f), listOf(parked(-3f, 2.6f), parked(3f, 2.6f)), listOf(Maneuver(0f, -5.4f, T.keep_the_wheel_centered_and_hold_reverse)), -5f, -7.5f, 5f, 7f),
         parallel,
-        Lesson("reverse-bay", 3, "Reverse into a bay", "Задним ходом в бокс", "Make room to turn, then straighten up.",
-            "Оставь место для поворота, затем выровняйся.", Pose(1.3f + r, 3.2f - r - 2f, PI.toFloat() / 2),
-            ParkingGoal(Pose(1.3f, 3.2f)), listOf(parked(-1.5f, 3.2f), parked(4.1f, 3.2f)),
-            listOf(Maneuver(1f, -quarter, "Reverse with the wheel right until you face the bay", "Сдавай назад с рулём вправо, пока не встанешь вдоль бокса"),
-                Maneuver(0f, -2f, "Center the wheel and reverse into the green space", "Выпрями руль и сдай назад в зелёную зону")), -4f, -6f, 10f, 6f),
-        Lesson("forward-bay", 4, "Forward into a bay", "Передом в бокс", "Watch the front swing as you enter.",
-            "Следи за передним углом при въезде.", Pose(1.3f - r, 3.2f + r + 2.4f, PI.toFloat() / 2),
-            ParkingGoal(Pose(1.3f, 3.2f)), listOf(parked(-1.5f, 2.5f), parked(4.1f, 2.5f)),
-            listOf(Maneuver(-1f, quarter, "Drive forward with the wheel left to face the bay", "Езжай вперёд с рулём влево, чтобы встать вдоль бокса"),
-                Maneuver(0f, 2.4f, "Center the wheel and drive into the green space", "Выпрями руль и заезжай в зелёную зону")), -5f, -3f, 8f, 11.5f),
+        Lesson("reverse-bay", 3, T.reverse_into_a_bay, T.make_room_to_turn_then_straighten_up, Pose(1.3f + r, 3.2f - r - 2f, PI.toFloat() / 2), ParkingGoal(Pose(1.3f, 3.2f)), listOf(parked(-1.5f, 3.2f), parked(4.1f, 3.2f)), listOf(Maneuver(1f, -quarter, T.reverse_with_the_wheel_right_until_you_face_the),
+                Maneuver(0f, -2f, T.center_the_wheel_and_reverse_into_the_green_space)), -4f, -6f, 10f, 6f),
+        Lesson("forward-bay", 4, T.forward_into_a_bay, T.watch_the_front_swing_as_you_enter, Pose(1.3f - r, 3.2f + r + 2.4f, PI.toFloat() / 2), ParkingGoal(Pose(1.3f, 3.2f)), listOf(parked(-1.5f, 2.5f), parked(4.1f, 2.5f)), listOf(Maneuver(-1f, quarter, T.drive_forward_with_the_wheel_left_to_face_the),
+                Maneuver(0f, 2.4f, T.center_the_wheel_and_drive_into_the_green_space)), -5f, -3f, 8f, 11.5f),
         parallelLesson(true),
-        Lesson("pull-out", 6, "Leave a tight space", "Выезд с парковки", "Learn how the front of the car swings out.",
-            "Пойми, как передняя часть машины выходит наружу.", parallel.goal.pose,
-            ParkingGoal(parallel.initial, 3f, 6f), parallel.barriers, exitSteps,
-            parallel.minX, parallel.minY, parallel.maxX, parallel.maxY)
+        Lesson("pull-out", 6, T.leave_a_tight_space, T.learn_how_the_front_of_the_car_swings_out, parallel.goal.pose, ParkingGoal(parallel.initial, 3f, 6f), parallel.barriers, exitSteps, parallel.minX, parallel.minY, parallel.maxX, parallel.maxY)
     )
 }
 fun dailyLesson(day: String): Lesson {
@@ -153,19 +137,16 @@ fun dailyLesson(day: String): Lesson {
     val direction = sign(base.steps.first().distance)
     val initial = advance(base.initial, -extra * direction, 0f)
     val initialBody = footprint(initial)
-    return base.copy(id = "daily-$day", number = 0, en = "Today's parking", ru = "Парковка дня",
-        initial = initial, steps = listOf(Maneuver(0f, extra * direction,
-            if (direction < 0) "Reverse straight to the turning point" else "Drive straight to the turning point",
-            if (direction < 0) "Сдай назад до точки начала поворота" else "Езжай прямо до точки начала поворота")) + base.steps,
+    return base.copy(id = "daily-$day", number = 0, title = T.today_s_parking,
+        initial = initial, steps = listOf(Maneuver(0f, extra * direction, if (direction < 0) T.reverse_straight_to_the_turning_point else T.drive_straight_to_the_turning_point)) + base.steps,
         minX = min(base.minX, initialBody.minOf { it.x } - .5f), maxX = max(base.maxX, initialBody.maxOf { it.x } + .5f),
         minY = min(base.minY, initialBody.minOf { it.y } - .5f), maxY = max(base.maxY, initialBody.maxOf { it.y } + .5f),
-        detailEn = "A fresh starting point. Can you park without hints?", detailRu = "Новая стартовая позиция. Справишься без подсказок?")
+        description = T.a_fresh_starting_point_can_you_park_without_hints)
 }
 fun Lesson.mirrored(): Lesson {
     fun mirror(p: Pose) = p.copy(x = -p.x, heading = -p.heading)
-    fun directions(s: String, left: String, right: String) = s.replace(left, "{side}").replace(right, left).replace("{side}", right)
     return copy(initial = mirror(initial), goal = goal.copy(pose = mirror(goal.pose)),
         barriers = barriers.map { it.copy(x = -it.x - it.width, angle = -it.angle) },
-        steps = steps.map { it.copy(steering = -it.steering, en = directions(it.en, "left", "right"), ru = directions(it.ru, "влево", "вправо")) },
+        steps = steps.map { it.copy(steering = -it.steering, instruction = it.instruction.mirrored()) },
         minX = -maxX, maxX = -minX)
 }

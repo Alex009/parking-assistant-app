@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>contact_reason</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>zero</key>
+			<string>دون ملامسات. اركن دون ملامسة لتحصل على النجوم الثلاثة.</string>
+			<key>one</key>
+			<string>ملامسة واحدة. اركن دون ملامسة لتحصل على النجوم الثلاثة.</string>
+			<key>two</key>
+			<string>ملامستان. اركن دون ملامسة لتحصل على النجوم الثلاثة.</string>
+			<key>few</key>
+			<string>%2$@ ملامسات. اركن دون ملامسة لتحصل على النجوم الثلاثة.</string>
+			<key>many</key>
+			<string>%2$@ ملامسة. اركن دون ملامسة لتحصل على النجوم الثلاثة.</string>
+			<key>other</key>
+			<string>%2$@ ملامسة. اركن دون ملامسة لتحصل على النجوم الثلاثة.</string>
+		</dict>
+	</dict>
+	<key>parks_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>zero</key>
+			<string>عمليات ركن ناجحة</string>
+			<key>one</key>
+			<string>عملية ركن ناجحة</string>
+			<key>two</key>
+			<string>عمليتا ركن ناجحتان</string>
+			<key>few</key>
+			<string>عمليات ركن ناجحة</string>
+			<key>many</key>
+			<string>عملية ركن ناجحة</string>
+			<key>other</key>
+			<string>عملية ركن ناجحة</string>
+		</dict>
+	</dict>
+	<key>attempts_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>zero</key>
+			<string>محاولات تدريب ناجحة</string>
+			<key>one</key>
+			<string>محاولة تدريب ناجحة</string>
+			<key>two</key>
+			<string>محاولتا تدريب ناجحتان</string>
+			<key>few</key>
+			<string>محاولات تدريب ناجحة</string>
+			<key>many</key>
+			<string>محاولة تدريب ناجحة</string>
+			<key>other</key>
+			<string>محاولة تدريب ناجحة</string>
+		</dict>
+	</dict>
+	<key>route_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>zero</key>
+			<string>مراحل مسار مكتملة</string>
+			<key>one</key>
+			<string>مرحلة مسار مكتملة</string>
+			<key>two</key>
+			<string>مرحلتَا مسار مكتملتان</string>
+			<key>few</key>
+			<string>مراحل مسار مكتملة</string>
+			<key>many</key>
+			<string>مرحلة مسار مكتملة</string>
+			<key>other</key>
+			<string>مرحلة مسار مكتملة</string>
+		</dict>
+	</dict>
+	<key>lessons_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>zero</key>
+			<string>دروس مكتملة</string>
+			<key>one</key>
+			<string>درس مكتمل</string>
+			<key>two</key>
+			<string>درسان مكتملان</string>
+			<key>few</key>
+			<string>دروس مكتملة</string>
+			<key>many</key>
+			<string>درس مكتمل</string>
+			<key>other</key>
+			<string>درس مكتمل</string>
+		</dict>
+	</dict>
+	<key>stars_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>zero</key>
+			<string>نجوم</string>
+			<key>one</key>
+			<string>نجمة</string>
+			<key>two</key>
+			<string>نجمتان</string>
+			<key>few</key>
+			<string>نجوم</string>
+			<key>many</key>
+			<string>نجمة</string>
+			<key>other</key>
+			<string>نجمة</string>
+		</dict>
+	</dict>
+	<key>stops_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>zero</key>
+			<string>مراحل مكتملة</string>
+			<key>one</key>
+			<string>مرحلة مكتملة</string>
+			<key>two</key>
+			<string>مرحلتان مكتملتان</string>
+			<key>few</key>
+			<string>مراحل مكتملة</string>
+			<key>many</key>
+			<string>مرحلة مكتملة</string>
+			<key>other</key>
+			<string>مرحلة مكتملة</string>
+		</dict>
+	</dict>
+	<key>wheel_turns</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>zero</key>
+			<string>%2$@ %3$@° · دون دورات كاملة + %5$@°</string>
+			<key>one</key>
+			<string>%2$@ %3$@° · دورة واحدة + %5$@°</string>
+			<key>two</key>
+			<string>%2$@ %3$@° · دورتان + %5$@°</string>
+			<key>few</key>
+			<string>%2$@ %3$@° · %4$@ دورات + %5$@°</string>
+			<key>many</key>
+			<string>%2$@ %3$@° · %4$@ دورة + %5$@°</string>
+			<key>other</key>
+			<string>%2$@ %3$@° · %4$@ دورة + %5$@°</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

@@ -1,5 +1,7 @@
 package ru.alex009.apps.parking.assistant
 
+import ru.alex009.apps.parking.assistant.TextKey as T
+
 import kotlin.math.*
 
 const val CHAPTER_SIZE = 10
@@ -13,7 +15,7 @@ private class LevelRandom(seed: Int) {
 fun campaignIndex(id: String): Int? = id.removePrefix("route1-").takeIf { id.startsWith("route1-") }?.toIntOrNull()?.takeIf { it >= 0 }
 fun chapterName(index: Int, copy: Copy) = cityTheme(index).title(copy)
 
-fun campaignTitle(index: Int, copy: Copy) = copy.t("Block ${index + 1}", "Квартал ${index + 1}")
+fun campaignTitle(index: Int, copy: Copy) = copy.t(T.block, index + 1)
 
 // Consume the same seed prefix for both the map label and the full driving scene.
 // Reading a stop's name must not build routes, footprints or collision geometry.
@@ -24,19 +26,17 @@ private class CampaignSeed(index: Int) {
         trainingCar, Vehicle(1.74f, 4.05f, 2.45f, .72f), Vehicle(1.94f, 4.78f, 2.8f, .88f))[random.pick(3)]
     val kind = if (index == 0) 0 else if (index < 6) index else 1 + random.pick(6)
 }
-private fun campaignNames(kind: Int): Pair<String, String> = when (kind) {
-    0 -> "The first small win" to "Первая маленькая победа"
-    1 -> "Along the curb" to "Вдоль бордюра"
-    2 -> "Reverse between cars" to "Задним ходом между машинами"
-    3 -> "Enter nose first" to "Заехать передом"
-    4 -> "A little more precision" to "Чуть больше точности"
-    5 -> "Find your way out" to "Выбраться с парковки"
-    else -> "An angled parking bay" to "Парковка под углом"
+internal fun campaignName(kind: Int): T = when (kind) {
+    0 -> T.the_first_small_win
+    1 -> T.along_the_curb
+    2 -> T.reverse_between_cars
+    3 -> T.enter_nose_first
+    4 -> T.a_little_more_precision
+    5 -> T.find_your_way_out
+    else -> T.an_angled_parking_bay
 }
-fun campaignLessonTitle(index: Int, copy: Copy): String {
-    val names = campaignNames(CampaignSeed(index).kind)
-    return copy.t(names.first, names.second)
-}
+internal fun campaignLessonName(index: Int): T = campaignName(CampaignSeed(index).kind)
+fun campaignLessonTitle(index: Int, copy: Copy): String = copy.t(campaignLessonName(index))
 
 /** Construct a valid maneuver first, then place obstacles outside its swept body.
  * The versioned seed is stable. No catalog limit, network, retries or random unsolvable layouts. */
@@ -55,18 +55,17 @@ fun campaignLesson(index: Int): Lesson {
         else -> Pose(0f, 0f)
     }
     val steps = when (kind) {
-        0 -> listOf(Maneuver(0f, -random.between(4f, 5.4f), "Keep the wheels straight and hold the pedal in R", "Колёса прямо, выбери R и удерживай газ"))
-        2, 6 -> listOf(Maneuver(steering, -radius * (if(kind==6) PI.toFloat()/3 else PI.toFloat()/2), "Reverse, wheel right, until you face the bay", "Назад, руль вправо, пока не встанешь вдоль бокса"),
-            Maneuver(0f, -(1.8f + extra), "Straighten the wheel and reverse into the bay", "Выпрями руль и сдай назад в бокс"))
-        3 -> listOf(Maneuver(-steering, radius * PI.toFloat() / 2, "Drive forward and turn left toward the bay", "Вперёд, руль влево, чтобы встать вдоль бокса"),
-            Maneuver(0f, 2.5f + extra, "Straighten the wheel and enter the bay", "Выпрями руль и заезжай в бокс"))
-        else -> listOf(Maneuver(steering, -radius * turn, "Reverse with the wheel to the right", "Сдавай назад с рулём вправо"),
-            Maneuver(0f, -extra * .45f, "Straighten the wheels and reverse a little", "Выпрями колёса и немного сдай назад"),
-            Maneuver(-steering, -radius * turn, "Reverse with the wheel left to straighten the car", "Продолжай назад с рулём влево, чтобы выровнять машину"))
+        0 -> listOf(Maneuver(0f, -random.between(4f, 5.4f), T.keep_the_wheels_straight_and_hold_the_pedal_in))
+        2, 6 -> listOf(Maneuver(steering, -radius * (if(kind==6) PI.toFloat()/3 else PI.toFloat()/2), T.reverse_wheel_right_until_you_face_the_bay),
+            Maneuver(0f, -(1.8f + extra), T.straighten_the_wheel_and_reverse_into_the_bay))
+        3 -> listOf(Maneuver(-steering, radius * PI.toFloat() / 2, T.drive_forward_and_turn_left_toward_the_bay),
+            Maneuver(0f, 2.5f + extra, T.straighten_the_wheel_and_enter_the_bay))
+        else -> listOf(Maneuver(steering, -radius * turn, T.reverse_with_the_wheel_to_the_right),
+            Maneuver(0f, -extra * .45f, T.straighten_the_wheels_and_reverse_a_little),
+            Maneuver(-steering, -radius * turn, T.reverse_with_the_wheel_left_to_straighten_the_car))
     }
     var end = start; steps.forEach { end = advance(end, it.distance, it.steering, vehicle) }
-    val base = Lesson("route1-$index", 0, "", "", "", "", start,
-        ParkingGoal(end, vehicle.width + (if(kind==4) random.between(.4f,.7f) else random.between(.55f - difficulty * .15f, 1.15f - difficulty * .3f)),
+    val base = Lesson("route1-$index", 0, campaignName(kind), T.a_new_layout_watch_the_corners_and_take_your, start, ParkingGoal(end, vehicle.width + (if(kind==4) random.between(.4f,.7f) else random.between(.55f - difficulty * .15f, 1.15f - difficulty * .3f)),
             vehicle.length + random.between(.8f, 1.7f), vehicle), emptyList(), steps, -20f, -20f, 20f, 20f, vehicle)
     val bodyPath = base.route.map { footprint(it.pose, vehicle) }
     val obstacles = mutableListOf<Barrier>()
@@ -105,13 +104,12 @@ fun campaignLesson(index: Int): Lesson {
             addSafe(Barrier(p.x - random.between(1f, 2f), p.y + random.between(-1f, 1f), .4f, .4f), -.17f, 0f)
         }
     }
-    val names = campaignNames(kind)
-    var lesson = base.copy(barriers = obstacles, en = names.first, ru = names.second,
-        detailEn = "A new layout. Watch the corners and take your time.", detailRu = "Новая расстановка. Следи за углами и не спеши.")
+    val name = campaignName(kind)
+    var lesson = base.copy(barriers = obstacles, title = name,
+        description = T.a_new_layout_watch_the_corners_and_take_your)
     if (kind == 5) lesson = lesson.copy(initial = end, goal = ParkingGoal(start, vehicle.width + 1f, vehicle.length + 1.7f, vehicle),
         steps = steps.reversed().map { it.copy(distance = -it.distance,
-            en = if (it.steering < 0) "Forward, wheel left; watch the front corner" else if (it.steering > 0) "Forward, wheel right to straighten" else "Move forward with the wheels straight",
-            ru = if (it.steering < 0) "Вперёд, руль влево; следи за передним углом" else if (it.steering > 0) "Вперёд, руль вправо, чтобы выровняться" else "Вперёд с прямыми колёсами") })
+            instruction = if (it.steering < 0) T.forward_wheel_left_watch_the_front_corner else if (it.steering > 0) T.forward_wheel_right_to_straighten else T.move_forward_with_the_wheels_straight) })
     if (index > 0 && random.pick(2) == 1) lesson = lesson.mirrored()
     if(index>25) lesson=lesson.rotated(random.pick(4)*PI.toFloat()/2)
     return lesson.fitBounds()

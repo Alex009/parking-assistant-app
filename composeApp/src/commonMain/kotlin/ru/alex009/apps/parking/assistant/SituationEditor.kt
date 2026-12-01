@@ -1,5 +1,7 @@
 package ru.alex009.apps.parking.assistant
 
+import ru.alex009.apps.parking.assistant.TextKey as T
+
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.*
 import androidx.compose.foundation.layout.*
@@ -98,9 +100,9 @@ import kotlin.math.*
     }
     val problem = remember(draft) { draft.problem() }
     val problemCopy = when (problem) {
-        "start-contact" -> copy.t("Your car overlaps an obstacle. Move either one.", "Твоя машина пересекает препятствие. Раздвинь объекты.")
-        "goal-contact" -> copy.t("An obstacle is inside the target car position.", "В целевой позиции машина заденет препятствие.")
-        "already-parked" -> copy.t("Move the car or the target to try a maneuver.", "Перемести машину или цель, чтобы попробовать манёвр.")
+        "start-contact" -> copy.t(T.your_car_overlaps_an_obstacle_move_either_one)
+        "goal-contact" -> copy.t(T.an_obstacle_is_inside_the_target_car_position)
+        "already-parked" -> copy.t(T.move_the_car_or_the_target_to_try_a)
         else -> null
     }
     val mapContent: @Composable (Modifier) -> Unit = { modifier ->
@@ -115,8 +117,8 @@ import kotlin.math.*
             }
             ParkingMap(canvasLesson,draft.initial,0f,false,selected=selected,camera=camera,
                 modifier=Modifier.fillMaxSize().semantics {
-                    contentDescription=copy.t("Editable parking layout. Select objects on the map or use the object buttons below.","Редактор парковки. Выбирай объекты на схеме или кнопками ниже.")
-                    customActions=current.barriers.mapIndexed { i,b -> CustomAccessibilityAction(copy.t("Select obstacle ${i+1}","Выбрать препятствие ${i+1}")) {selected=i;true} }
+                    contentDescription=copy.t(T.editable_parking_layout_select_objects_on_the_map_or)
+                    customActions=current.barriers.mapIndexed { i,b -> CustomAccessibilityAction(copy.t(T.select_obstacle, i+1)) {selected=i;true} }
                 }.pointerInput(Unit) { detectTapGestures {hit(it)?.let {item->selected=item}} }
                 .pointerInput(Unit) {
                     detectDragGestures(onDragStart={dragged=hit(it);dragged?.let {item->selected=item}},onDragEnd={dragged=null},onDragCancel={dragged=null}) {event,amount->
@@ -132,9 +134,9 @@ import kotlin.math.*
                     }
                 })
             Column(Modifier.align(Alignment.TopEnd).padding(8.dp)) {
-                MapButton("+",copy.t("Zoom in","Приблизить")){camera=camera.copy(zoom=(camera.zoom*1.3f).coerceAtMost(4f))}
-                MapButton("−",copy.t("Zoom out","Отдалить")){camera=camera.copy(zoom=(camera.zoom/1.3f).coerceAtLeast(.4f))}
-                MapButton("⊙",copy.t("Fit layout","Показать всю схему")){
+                MapButton("+",copy.t(T.zoom_in)){camera=camera.copy(zoom=(camera.zoom*1.3f).coerceAtMost(4f))}
+                MapButton("−",copy.t(T.zoom_out)){camera=camera.copy(zoom=(camera.zoom/1.3f).coerceAtLeast(.4f))}
+                MapButton("⊙",copy.t(T.fit_layout_2)){
                     val base=mapTransform(canvasLesson,mapSize.width.toFloat(),mapSize.height.toFloat(),MapCamera.fit(lesson))
                     val desired=mapTransform(lesson,mapSize.width.toFloat(),mapSize.height.toFloat())
                     camera=MapCamera.fit(lesson).copy(zoom=(desired.scale/base.scale).coerceIn(.2f,5f))
@@ -146,16 +148,16 @@ import kotlin.math.*
     val toolContent: @Composable () -> Unit = {
         Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)) {
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                TextButton(onClick = { selected = -1 }, contentPadding = PaddingValues(3.dp)) { Text(copy.t("Car", "Авто"), fontSize = 11.sp, fontWeight = if (selected == -1) FontWeight.Bold else FontWeight.Normal) }
-                TextButton(onClick = { selected = -2 }, contentPadding = PaddingValues(3.dp)) { Text(copy.t("Target", "Цель"), fontSize = 11.sp, fontWeight = if (selected == -2) FontWeight.Bold else FontWeight.Normal) }
-                TextButton(onClick = { dimensions = true }, contentPadding = PaddingValues(3.dp)) { Text(copy.t("Dimensions", "Размеры"), fontSize = 11.sp) }
+                TextButton(onClick = { selected = -1 }, contentPadding = PaddingValues(3.dp)) { Text(copy.t(T.car_3), fontSize = 11.sp, fontWeight = if (selected == -1) FontWeight.Bold else FontWeight.Normal) }
+                TextButton(onClick = { selected = -2 }, contentPadding = PaddingValues(3.dp)) { Text(copy.t(T.target), fontSize = 11.sp, fontWeight = if (selected == -2) FontWeight.Bold else FontWeight.Normal) }
+                TextButton(onClick = { dimensions = true }, contentPadding = PaddingValues(3.dp)) { Text(copy.t(T.dimensions), fontSize = 11.sp) }
                 Row {
-                IconButton(onClick = { rotation = true }) { Icon(Icons.Default.Refresh, copy.t("Rotate selected object", "Повернуть выбранный объект"), Modifier.size(20.dp)) }
-                IconButton(onClick = { if (selected >= 0) { update(draft.copy(barriers = draft.barriers.filterIndexed { i,_ -> i != selected }), "remove_obstacle"); selected = -1 } }, enabled = selected >= 0) { Icon(Icons.Default.Delete, copy.t("Remove selected obstacle", "Удалить выбранное препятствие"), Modifier.size(20.dp)) }
+                IconButton(onClick = { rotation = true }) { Icon(Icons.Default.Refresh, copy.t(T.rotate_selected_object), Modifier.size(20.dp)) }
+                IconButton(onClick = { if (selected >= 0) { update(draft.copy(barriers = draft.barriers.filterIndexed { i,_ -> i != selected }), "remove_obstacle"); selected = -1 } }, enabled = selected >= 0) { Icon(Icons.Default.Delete, copy.t(T.remove_selected_obstacle), Modifier.size(20.dp)) }
                 }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                listOf(copy.t("+ Car", "+ Машина"), copy.t("+ Post", "+ Столб"), copy.t("+ Wall", "+ Стена")).forEachIndexed { kind,label ->
+                listOf(copy.t(T.car_2), copy.t(T.post), copy.t(T.wall)).forEachIndexed { kind,label ->
                     TextButton(onClick = {
                         val w = if(kind == 0) 1.8f else if(kind == 1) .45f else .25f
                         val h = if(kind == 0) 4.4f else if(kind == 1) .45f else 5f
@@ -178,8 +180,8 @@ import kotlin.math.*
                             Analytics.event("planner_result", "status" to if(result is PlanResult.Found) "found" else "not_found",
                                 "elapsed_ms" to planStarted.elapsedNow().inWholeMilliseconds, "obstacle_count" to snapshot.barriers.size)
                             if (draft == snapshot) when(result) {
-                                is PlanResult.Found -> { persistWorking(); open(snapshot.lesson(result.steps).copy(id = snapshotLesson.id, en = snapshotLesson.en, ru = snapshotLesson.ru), true) }
-                                is PlanResult.NotFound -> message = copy.t("No path found in this search. Try adjusting the layout, or rehearse manually.", "За это время путь не найден. Уточни схему или попробуй манёвр сам.")
+                                is PlanResult.Found -> { persistWorking(); open(snapshot.lesson(result.steps).copy(id = snapshotLesson.id, title = snapshotLesson.title), true) }
+                                is PlanResult.NotFound -> message = copy.t(T.no_path_found_in_this_search_try_adjusting_the)
                             }
                         } catch (cancelled: CancellationException) {
                             Analytics.event("planner_result", "status" to "cancelled", "elapsed_ms" to planStarted.elapsedNow().inWholeMilliseconds)
@@ -191,39 +193,39 @@ import kotlin.math.*
                     }
                 }, enabled = problem == null && !planning, modifier = Modifier.weight(1f).heightIn(min = 52.dp), shape = SmallRounded, contentPadding = PaddingValues(6.dp)) {
                     if (planning) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                    else ActionLabel(copy.t("Find path", "Найти путь"), copy.t("Plan", "Маршрут"),fontSize=12.sp)
+                    else ActionLabel(copy.t(T.find_path), copy.t(T.plan),fontSize=12.sp)
                 }
                 Button(onClick = { editorEvent("rehearse"); persistWorking(); open(lesson, true) }, enabled = problem == null,
                     modifier = Modifier.weight(1f).heightIn(min = 52.dp), shape = SmallRounded, elevation = ButtonDefaults.elevation(0.dp), contentPadding = PaddingValues(6.dp)) {
-                    ActionLabel(copy.t("Rehearse", "Попробовать"), copy.t("Manual", "Вручную"),fontSize=13.sp)
+                    ActionLabel(copy.t(T.rehearse), copy.t(T.manual),fontSize=13.sp)
                 }
             }
         }
     }
     Column(Modifier.fillMaxSize()) {
         if (textScale >= 1.5f) Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-            Text(copy.t("Parking layout", "Своя схема"), fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            Text(saved?.name ?: copy.t("New parking", "Новая парковка"), fontSize = 11.sp, color = Muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(copy.t(T.parking_layout), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text(saved?.name ?: copy.t(T.new_parking), fontSize = 11.sp, color = Muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
             FlowRow(verticalArrangement = Arrangement.Center, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                IconButton(onClick = { showSaved = true }) { Icon(Icons.Default.List, copy.t("Saved parkings", "Сохранённые парковки"), tint = Mint) }
-                TextButton(onClick = { saving = true }) { Text(copy.t("Save", "Сохранить"), fontSize = 11.sp) }
-                TextButton(onClick = { templates = true }) { Text(copy.t("Templates", "Шаблон"), fontSize = 11.sp) }
+                IconButton(onClick = { showSaved = true }) { Icon(Icons.Default.List, copy.t(T.saved_parkings), tint = Mint) }
+                TextButton(onClick = { saving = true }) { Text(copy.t(T.save), fontSize = 11.sp) }
+                TextButton(onClick = { templates = true }) { Text(copy.t(T.templates), fontSize = 11.sp) }
             }
-            Text(copy.t("Drag your car, space or obstacles. One grid square = 1 m.", "Перетаскивай авто, место и препятствия. Клетка = 1 м."), color = Muted, fontSize = 11.sp, lineHeight = 15.sp,
+            Text(copy.t(T.drag_your_car_space_or_obstacles_one_grid_square), color = Muted, fontSize = 11.sp, lineHeight = 15.sp,
                 modifier = Modifier.padding(vertical = 6.dp))
         } else {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(copy.t("Parking layout", "Своя схема"), fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                Text(saved?.name ?: copy.t("New parking", "Новая парковка"), fontSize = 11.sp, color = Muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(copy.t(T.parking_layout), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Text(saved?.name ?: copy.t(T.new_parking), fontSize = 11.sp, color = Muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
-            IconButton(onClick = { showSaved = true }) { Icon(Icons.Default.List, copy.t("Saved parkings", "Сохранённые парковки"), tint = Mint) }
-            TextButton(onClick = { saving = true }) { Text(copy.t("Save", "Сохранить"), fontSize = 12.sp) }
+            IconButton(onClick = { showSaved = true }) { Icon(Icons.Default.List, copy.t(T.saved_parkings), tint = Mint) }
+            TextButton(onClick = { saving = true }) { Text(copy.t(T.save), fontSize = 12.sp) }
         }
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(copy.t("Drag your car, space or obstacles. One grid square = 1 m.", "Перетаскивай авто, место и препятствия. Клетка = 1 м."), color = Muted, fontSize = 11.sp, lineHeight = 15.sp,
+            Text(copy.t(T.drag_your_car_space_or_obstacles_one_grid_square), color = Muted, fontSize = 11.sp, lineHeight = 15.sp,
                 modifier = Modifier.weight(1f).padding(vertical = 6.dp))
-            TextButton(onClick = { templates = true }) { Text(copy.t("Templates", "Шаблон"), fontSize = 12.sp) }
+            TextButton(onClick = { templates = true }) { Text(copy.t(T.templates), fontSize = 12.sp) }
         }
         }
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
@@ -241,10 +243,10 @@ import kotlin.math.*
             }
         }
     }
-    if (templates) AlertDialog(onDismissRequest = { templates = false }, title = { Text(copy.t("Start with a layout", "Начни с расстановки")) },
-        text = { Column { listOf(copy.t("Parallel parking", "Параллельная парковка"), copy.t("Reverse into a bay", "Задним ходом в бокс"), copy.t("Forward into a bay", "Передом в бокс")).forEachIndexed { i,text ->
+    if (templates) AlertDialog(onDismissRequest = { templates = false }, title = { Text(copy.t(T.start_with_a_layout)) },
+        text = { Column { listOf(copy.t(T.parallel_parking), copy.t(T.reverse_into_a_bay), copy.t(T.forward_into_a_bay)).forEachIndexed { i,text ->
             TextButton(onClick = { requestReplacement { Analytics.event("editor_template", "template" to i); replaceWorking(ParkingDraft.preset(i), null) } }, Modifier.fillMaxWidth()) { Text(text) }
-        } } }, confirmButton = { TextButton(onClick = { templates = false }) { Text(copy.t("Keep my layout", "Оставить мою схему")) } })
+        } } }, confirmButton = { TextButton(onClick = { templates = false }) { Text(copy.t(T.keep_my_layout)) } })
     if (rotation) {
         val angle=when(selected) {-1->draft.initial.heading;-2->draft.target.heading;else->draft.barriers.getOrNull(selected)?.angle?:0f}
         fun rotateTo(value: Float) {
@@ -257,18 +259,18 @@ import kotlin.math.*
             update(when(selected) {-1->d.copy(initial=rotated(d.initial));-2->d.copy(target=rotated(d.target))
                 else->d.copy(barriers=d.barriers.mapIndexed {i,b->if(i==selected)b.copy(angle=value)else b})}, "rotate_object")
         }
-        AlertDialog(onDismissRequest={rotation=false},title={Text(copy.t("Object direction", "Направление объекта"))},
+        AlertDialog(onDismissRequest={rotation=false},title={Text(copy.t(T.object_direction))},
             text={Column {
                 val degrees=((angle*180f/PI.toFloat())%360+360)%360
-                Text("${degrees.roundToInt()}°",fontSize=24.sp,fontWeight=FontWeight.Bold)
+                Text(copy.t(T.label_1,degrees.roundToInt()),fontSize=24.sp,fontWeight=FontWeight.Bold)
                 Slider(degrees,onValueChange={rotateTo(radians((it/5).roundToInt()*5f))},valueRange=0f..359f,
-                    modifier=Modifier.semantics {contentDescription=copy.t("Object angle", "Угол объекта")})
+                    modifier=Modifier.semantics {contentDescription=copy.t(T.object_angle)})
                 Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly) {
-                    TextButton(onClick={rotateTo(angle-radians(15f))}) {Text("−15°")}
-                    TextButton(onClick={rotateTo(0f)}) {Text("0°")}
-                    TextButton(onClick={rotateTo(angle+radians(15f))}) {Text("+15°")}
+                    TextButton(onClick={rotateTo(angle-radians(15f))}) {Text("−${copy.n(15)}°")}
+                    TextButton(onClick={rotateTo(0f)}) {Text(copy.t(T.label_1,0))}
+                    TextButton(onClick={rotateTo(angle+radians(15f))}) {Text("+${copy.n(15)}°")}
                 }
-            }},confirmButton={TextButton(onClick={rotation=false}){Text(copy.t("Done", "Готово"))}})
+            }},confirmButton={TextButton(onClick={rotation=false}){Text(copy.t(T.done))}})
     }
     if (dimensions) DimensionsDialog(draft, selected, copy, change = { update(it, "dimensions") }, close = { dimensions = false })
     if (showSaved) SavedParkingsDialog(library, copy, close = { showSaved = false },
@@ -278,32 +280,32 @@ import kotlin.math.*
         share = { id -> sharing = library.entries.firstOrNull { it.id == id } },
         importLink = { showSaved = false; ParkingLinkInbox.receive("") })
     sharing?.let { entry -> ParkingShareDialog(entry, copy) { sharing = null } }
-    if (saving) SaveParkingDialog(copy, saved?.name ?: copy.t("Parking ${library.nextId}", "Парковка ${library.nextId}"), saved != null,
+    if (saving) SaveParkingDialog(copy, saved?.name ?: copy.t(T.parking_2, library.nextId), saved != null,
         dismiss = { saving = false; pendingAction = null }) { name, separate ->
             Analytics.event("saved_parking", "action" to if(separate) "copy" else if(savedId != null) "update" else "create",
                 "obstacle_count" to draft.barriers.size, "library_count" to library.entries.size)
             val updated = library.save(name, draft, if (separate) null else savedId)
             writePreference("customLibrary", updated.encode()); library = updated; savedId = updated.entries.first().id
-            persistWorking(); saving = false; message = copy.t("Parking saved", "Парковка сохранена")
+            persistWorking(); saving = false; message = copy.t(T.parking_saved)
             val action = pendingAction; pendingAction = null; action?.invoke()
         }
     if (pendingAction != null && !saving) ParkingChoiceDialog(
-        title = copy.t("Save your changes?", "Сохранить изменения?"),
-        message = copy.t("Save this layout so you can return to it later.", "Сохрани эту схему, чтобы вернуться к ней позже."),
-        confirmLabel = copy.t("Save", "Сохранить"), confirm = { saving = true },
-        dismissLabel = copy.t("Cancel", "Отмена"), dismiss = { pendingAction = null },
-        alternateLabel = copy.t("Continue without saving", "Продолжить без сохранения"), alternate = {
+        title = copy.t(T.save_your_changes),
+        message = copy.t(T.save_this_layout_so_you_can_return_to_it),
+        confirmLabel = copy.t(T.save), confirm = { saving = true },
+        dismissLabel = copy.t(T.cancel), dismiss = { pendingAction = null },
+        alternateLabel = copy.t(T.continue_without_saving), alternate = {
             val action = pendingAction; pendingAction = null; action?.invoke()
         })
     library.entries.firstOrNull { it.id == deleteId }?.let { entry ->
-        ParkingChoiceDialog(title = copy.t("Delete parking?", "Удалить парковку?"),
-            message = copy.t("“${entry.name}” will be removed from saved parkings.", "«${entry.name}» исчезнет из сохранённых парковок."),
-            confirmLabel = copy.t("Delete", "Удалить"), confirm = {
+        ParkingChoiceDialog(title = copy.t(T.delete_parking),
+            message = copy.t(T.will_be_removed_from_saved_parkings, entry.name),
+            confirmLabel = copy.t(T.delete), confirm = {
                 Analytics.event("saved_parking", "action" to "delete", "library_count" to library.entries.size)
                 val updated = library.remove(entry.id); writePreference("customLibrary", updated.encode()); library = updated
                 if (savedId == entry.id) { savedId = null; persistWorking() }
                 deleteId = null
-            }, dismissLabel = copy.t("Cancel", "Отмена"), dismiss = { deleteId = null })
+            }, dismissLabel = copy.t(T.cancel), dismiss = { deleteId = null })
     }
 }
 @Composable fun MapButton(label: String, description: String, click: () -> Unit) {
@@ -322,29 +324,29 @@ import kotlin.math.*
 }
 @Composable private fun DimensionsDialog(d: ParkingDraft, selected: Int, copy: Copy, change: (ParkingDraft) -> Unit, close: () -> Unit) {
     val b = d.barriers.getOrNull(selected)
-    AlertDialog(onDismissRequest = close, title = { Text(copy.t("Set approximate dimensions", "Задай примерные размеры")) },
+    AlertDialog(onDismissRequest = close, title = { Text(copy.t(T.set_approximate_dimensions)) },
         text = { Column(Modifier.verticalScroll(rememberScrollState())) {
             if (selected == -1) {
-                Measure(copy.t("Car length", "Длина авто"), d.vehicle.length, 3.6f..5.5f) {
+                Measure(copy, copy.t(T.car_length), d.vehicle.length, 3.6f..5.5f) {
                     val v = d.vehicle.copy(length=it, wheelbase = (it * .6f).coerceIn(2.1f,3.3f))
                     change(d.copy(vehicle=v, targetLength=max(d.targetLength,it+.4f))) }
-                Measure(copy.t("Car width", "Ширина авто"), d.vehicle.width, 1.5f..2.3f) { change(d.copy(vehicle=d.vehicle.copy(width=it), targetWidth=max(d.targetWidth,it+.3f))) }
-                Measure(copy.t("Wheelbase", "Колёсная база"), d.vehicle.wheelbase, 2.1f..min(3.3f,d.vehicle.length-d.vehicle.rearOverhang-.2f)) { change(d.copy(vehicle=d.vehicle.copy(wheelbase=it))) }
-                Measure(copy.t("Rear-axle turning radius", "Радиус траектории задней оси"), d.vehicle.radius, 3.3f..8f) {
+                Measure(copy, copy.t(T.car_width), d.vehicle.width, 1.5f..2.3f) { change(d.copy(vehicle=d.vehicle.copy(width=it), targetWidth=max(d.targetWidth,it+.3f))) }
+                Measure(copy, copy.t(T.wheelbase), d.vehicle.wheelbase, 2.1f..min(3.3f,d.vehicle.length-d.vehicle.rearOverhang-.2f)) { change(d.copy(vehicle=d.vehicle.copy(wheelbase=it))) }
+                Measure(copy, copy.t(T.rear_axle_turning_radius), d.vehicle.radius, 3.3f..8f) {
                     change(d.copy(vehicle=d.vehicle.copy(maxRoadWheelAngle=atan(d.vehicle.wheelbase/it)*180f/PI.toFloat()))) }
-                Measure(copy.t("Handwheel: center to full lock", "Руль: от центра до упора"), d.vehicle.maxHandwheelAngle, 360f..720f, "°") {
+                Measure(copy, copy.t(T.handwheel_center_to_full_lock), d.vehicle.maxHandwheelAngle, 360f..720f, "°") {
                     change(d.copy(vehicle=d.vehicle.copy(maxHandwheelAngle=it))) }
-                Text(copy.t("Turning-circle figures in car specifications may use the outer wheel or body. This field is the rear axle's path radius.", "В характеристиках авто радиус разворота может измеряться по внешнему колесу или кузову. Здесь нужен радиус траектории задней оси."), fontSize=11.sp,lineHeight=16.sp,color=Muted)
+                Text(copy.t(T.turning_circle_figures_in_car_specifications_may_use_the), fontSize=11.sp,lineHeight=16.sp,color=Muted)
             } else if (selected == -2) {
-                Measure(copy.t("Space width", "Ширина места"), d.targetWidth, d.vehicle.width+.1f..5f) { change(d.copy(targetWidth=it)) }
-                Measure(copy.t("Space length", "Длина места"), d.targetLength, d.vehicle.length+.2f..10f) { change(d.copy(targetLength=it)) }
+                Measure(copy, copy.t(T.space_width), d.targetWidth, d.vehicle.width+.1f..5f) { change(d.copy(targetWidth=it)) }
+                Measure(copy, copy.t(T.space_length), d.targetLength, d.vehicle.length+.2f..10f) { change(d.copy(targetLength=it)) }
             } else if (b != null) {
-                Measure(copy.t("Object width", "Ширина объекта"), b.width, .2f..5f) { value -> change(d.copy(barriers=d.barriers.mapIndexed { i,x -> if(i==selected)x.copy(width=value) else x })) }
-                Measure(copy.t("Object length", "Длина объекта"), b.height, .2f..15f) { value -> change(d.copy(barriers=d.barriers.mapIndexed { i,x -> if(i==selected)x.copy(height=value) else x })) }
+                Measure(copy, copy.t(T.object_width), b.width, .2f..5f) { value -> change(d.copy(barriers=d.barriers.mapIndexed { i,x -> if(i==selected)x.copy(width=value) else x })) }
+                Measure(copy, copy.t(T.object_length), b.height, .2f..15f) { value -> change(d.copy(barriers=d.barriers.mapIndexed { i,x -> if(i==selected)x.copy(height=value) else x })) }
             }
-        } }, confirmButton = { TextButton(onClick=close) { Text(copy.t("Done", "Готово")) } })
+        } }, confirmButton = { TextButton(onClick=close) { Text(copy.t(T.done)) } })
 }
-@Composable private fun Measure(label: String, value: Float, range: ClosedFloatingPointRange<Float>, units: String = "м", update: (Float)->Unit) {
-    Text("$label · ${(value*10).roundToInt()/10f} $units", fontSize=12.sp, fontWeight=FontWeight.Bold)
+@Composable private fun Measure(copy: Copy, label: String, value: Float, range: ClosedFloatingPointRange<Float>, units: String = copy.t(T.m), update: (Float)->Unit) {
+    Text("$label · ${copy.n(value,1)} $units", fontSize=12.sp, fontWeight=FontWeight.Bold)
     Slider(value.coerceIn(range), onValueChange={update((it*10).roundToInt()/10f)}, valueRange=range)
 }

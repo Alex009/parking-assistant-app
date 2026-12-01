@@ -42,7 +42,7 @@ Android и iOS отправляют одинаковые продуктовые 
 | `share_requested`, `share`, `share_error` | `content_type=result_image/parking_link`. Для `share`: `method=system/clipboard`, `status=sheet_opened/copied` |
 | `parking_import_preview` | По одному событию каждого состояния за диалог; `status=empty/valid/invalid/unsupported`, `entry_point=manual/app_link` |
 | `parking_import` | Подтверждённое добавление или открытие уже сохранённого варианта: `action=added/existing` |
-| `language_change` | Выбранный `app_language` |
+| `app_language` (user property) | Язык интерфейса из системной конфигурации; поддерживаются все 12 локалей, иначе `en`. Событие ручного выбора языка больше не создаётся |
 
 Названия действий в payload используют snake_case: например, `hints_open`, `guidance_on`, `demo_complete`, `map_gesture`, `move_object`. Сырые нажатия педалей, каждый кадр и изменения угла руля не отправляются. Первое взаимодействие с рулём и жестами карты учитывается один раз на попытку.
 

@@ -1,22 +1,24 @@
 package ru.alex009.apps.parking.assistant
 
+import ru.alex009.apps.parking.assistant.TextKey as T
+
 import kotlin.math.*
 
 const val CITY_WIDTH = 360f
 const val CITY_HEIGHT = 1140f
 
-enum class CityTheme(val en: String, val ru: String) {
-    OLD_TOWN("The old town", "Старый город"),
-    RIVERSIDE("Along the river", "Вдоль реки"),
-    GARDENS("Garden streets", "Зелёные пригороды"),
-    MARKET("The market quarter", "Торговый квартал"),
-    HARBOR("The harbor", "У морского порта"),
-    NIGHT("City lights", "Огни большого города"),
-    CAMPUS("The campus", "Университетский район"),
-    ALPINE("Mountain town", "Горный городок"),
-    WORKSHOPS("The workshop district", "Район мастерских"),
-    AUTUMN("Autumn boulevards", "Осенние бульвары");
-    fun title(copy: Copy) = copy.t(en, ru)
+enum class CityTheme(val titleKey: T) {
+    OLD_TOWN(T.the_old_town),
+    RIVERSIDE(T.along_the_river),
+    GARDENS(T.garden_streets),
+    MARKET(T.the_market_quarter),
+    HARBOR(T.the_harbor),
+    NIGHT(T.city_lights),
+    CAMPUS(T.the_campus),
+    ALPINE(T.mountain_town),
+    WORKSHOPS(T.the_workshop_district),
+    AUTUMN(T.autumn_boulevards);
+    fun title(copy: Copy) = copy.t(titleKey)
 }
 fun cityTheme(chapter: Int) = CityTheme.entries[(chapter + chapter / CityTheme.entries.size * 3) % CityTheme.entries.size]
 

@@ -1,5 +1,7 @@
 package ru.alex009.apps.parking.assistant
 
+import ru.alex009.apps.parking.assistant.TextKey as T
+
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -22,24 +24,23 @@ import androidx.compose.ui.window.Dialog
         Surface(shape = Rounded) {
             Column(Modifier.padding(24.dp)) {
                 Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-                    Text(copy.t("Share parking", "Поделиться парковкой"), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text(copy.t(T.share_parking), fontSize = 20.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(12.dp)); Text(entry.name, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(8.dp))
-                    Text(copy.t("Send this link to a friend with Parking Coach. They can preview and save your layout.",
-                        "Отправь ссылку другу с Parking Coach. Он сможет посмотреть схему и сохранить её у себя."), fontSize = 14.sp, lineHeight = 21.sp)
+                    Text(copy.t(T.send_this_link_to_a_friend_with_parking_coach), fontSize = 14.sp, lineHeight = 21.sp)
                     Spacer(Modifier.height(12.dp))
                     SelectionContainer { Text(link, Modifier.testTag("parking-share-link"), fontSize = 11.sp, lineHeight = 16.sp, color = Muted) }
                 }
                 Spacer(Modifier.height(20.dp))
-                Primary(copy.t("Share", "Поделиться"), onClick = {
+                Primary(copy.t(T.share), onClick = {
                     Analytics.event("share_requested", "content_type" to "parking_link")
                     try { shareParkingLink(link); Analytics.event("share", "content_type" to "parking_link", "method" to "system", "status" to "sheet_opened") }
                     catch (_: Exception) { Analytics.event("share_error", "content_type" to "parking_link") }
                 })
                 TextButton(onClick = { clipboard.setText(AnnotatedString(link)); copied = true; Analytics.event("share", "content_type" to "parking_link", "method" to "clipboard", "status" to "copied") }, modifier = Modifier.fillMaxWidth()) {
-                    Text(copy.t(if (copied) "Link copied" else "Copy link", if (copied) "Ссылка скопирована" else "Копировать ссылку"))
+                    Text(copy.t(if (copied) T.link_copied else T.copy_link))
                 }
-                TextButton(onClick = close, modifier = Modifier.fillMaxWidth()) { Text(copy.t("Done", "Готово")) }
+                TextButton(onClick = close, modifier = Modifier.fillMaxWidth()) { Text(copy.t(T.done)) }
             }
         }
     }
@@ -62,12 +63,12 @@ import androidx.compose.ui.window.Dialog
         Surface(shape = Rounded) {
             Column(Modifier.padding(24.dp)) {
                 Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-                    Text(copy.t("Add shared parking", "Добавить парковку"), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text(copy.t(T.add_shared_parking), fontSize = 20.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(12.dp))
                     OutlinedTextField(link, onValueChange = { link = it.take(ParkingLinks.MAX_LENGTH + 1) }, singleLine = true,
-                        label = { Text(copy.t("Link", "Ссылка")) }, modifier = Modifier.fillMaxWidth().testTag("parking-import-link"))
+                        label = { Text(copy.t(T.link)) }, modifier = Modifier.fillMaxWidth().testTag("parking-import-link"))
                     TextButton(onClick = { link = clipboard.getText()?.text.orEmpty().take(ParkingLinks.MAX_LENGTH + 1) }) {
-                        Text(copy.t("Paste link", "Вставить ссылку"))
+                        Text(copy.t(T.paste_link))
                     }
                     if (parking != null) {
                         Text(parking.name, fontSize = 16.sp, fontWeight = FontWeight.Bold)
@@ -75,20 +76,17 @@ import androidx.compose.ui.window.Dialog
                         ParkingMap(parking.draft.lesson(), parking.draft.initial, 0f, false, miniature = true,
                             modifier = Modifier.fillMaxWidth().height(132.dp))
                         Spacer(Modifier.height(12.dp))
-                        Text(copy.t(if (existing == null) "This layout will be added to your saved parkings." else "This parking is already saved.",
-                            if (existing == null) "Схема будет добавлена в твои сохранённые парковки." else "Эта парковка уже есть в сохранённых."), fontSize = 13.sp, lineHeight = 19.sp)
-                    } else if (link.isNotBlank()) Text(copy.t(
-                        if (decoded == ParkingLinkResult.Unsupported) "This link needs a newer Parking Coach. Update the app to open it." else "The link is incomplete or damaged. Ask your friend to copy it again.",
-                        if (decoded == ParkingLinkResult.Unsupported) "Для этой ссылки нужна новая версия Parking Coach. Обнови приложение." else "Ссылка неполная или повреждена. Попроси друга скопировать её ещё раз."),
+                        Text(copy.t(if (existing == null) T.this_layout_will_be_added_to_your_saved_parkings else T.this_parking_is_already_saved), fontSize = 13.sp, lineHeight = 19.sp)
+                    } else if (link.isNotBlank()) Text(copy.t(if (decoded == ParkingLinkResult.Unsupported) T.this_link_needs_a_newer_parking_coach_update_the else T.the_link_is_incomplete_or_damaged_ask_your_friend),
                         color = MaterialTheme.colors.error, fontSize = 13.sp, lineHeight = 19.sp)
                 }
                 Spacer(Modifier.height(20.dp))
                 Button(onClick = { parking?.let(add) }, enabled = parking != null, shape = SmallRounded,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("parking-import-add")) {
-                    ActionLabel(copy.t(if (existing == null) "Add to saved" else "Show saved", if (existing == null) "Добавить к себе" else "К сохранённым"),
-                        copy.t(if (existing == null) "Add" else "Open", if (existing == null) "Добавить" else "Открыть"))
+                    ActionLabel(copy.t(if (existing == null) T.add_to_saved else T.show_saved),
+                        copy.t(if (existing == null) T.add else T.open))
                 }
-                TextButton(onClick = close, modifier = Modifier.fillMaxWidth()) { Text(copy.t("Cancel", "Отмена")) }
+                TextButton(onClick = close, modifier = Modifier.fillMaxWidth()) { Text(copy.t(T.cancel)) }
             }
         }
     }

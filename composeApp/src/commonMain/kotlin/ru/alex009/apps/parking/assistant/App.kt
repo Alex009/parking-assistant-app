@@ -1,5 +1,7 @@
 package ru.alex009.apps.parking.assistant
 
+import ru.alex009.apps.parking.assistant.TextKey as T
+
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.*
@@ -33,9 +35,9 @@ private val AppColors = lightColors(primary = Mint, primaryVariant = Ink, second
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun App(startLesson: String? = null, startLanguage: String? = null, startPage: String? = null) {
-    var language by remember { mutableStateOf(startLanguage ?: readPreference("language") ?: systemLanguage()) }
-    val copy = Copy(language)
+fun App(startLesson: String? = null, startPage: String? = null) {
+    val copy = rememberSystemCopy()
+    val language = copy.language
     var progress by remember { mutableStateOf(LearningProgress.decode(readPreference("progress"))) }
     var page by remember { mutableStateOf(startPage ?: "learn") }
     var libraryRevision by remember { mutableStateOf(0) }
@@ -62,6 +64,7 @@ fun App(startLesson: String? = null, startLanguage: String? = null, startPage: S
     if (showCity) AnalyticsScreen("city_atlas")
     if (settings) AnalyticsScreen("settings")
     if (confirmReset) AnalyticsScreen("reset_progress")
+    CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides if(copy.rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {
     MaterialTheme(colors = AppColors) {
         Surface(Modifier.fillMaxSize(), color = Paper) {
             Box(Modifier.fillMaxSize().safeDrawingPadding()) {
@@ -119,36 +122,29 @@ fun App(startLesson: String? = null, startLanguage: String? = null, startPage: S
                         Surface(Modifier.widthIn(max = 560.dp), shape = Rounded) {
                             Column(Modifier.padding(24.dp)) {
                                 Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-                                    Text(copy.t("Settings", "Настройки"), Modifier.testTag("settings-heading"), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                                    Text(copy.t(T.settings), Modifier.testTag("settings-heading"), fontSize = 20.sp, fontWeight = FontWeight.Bold)
                                     Spacer(Modifier.height(20.dp))
-                                    Text("Language / Язык", color = Muted)
-                                    FlowRow(Modifier.padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement=Arrangement.spacedBy(8.dp)) {
-                                        listOf("en" to "English", "ru" to "Русский").forEach { (code, name) ->
-                                            OutlinedButton(onClick = { Analytics.event("language_change", "app_language" to code); language = code; writePreference("language", code) }) { Text(if (language == code) "✓ $name" else name) }
-                                        }
-                                    }
                                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                        ActionLabel(copy.t("Usage analytics", "Аналитика использования"), copy.t("Analytics", "Аналитика"), Modifier.weight(1f), fontSize = 16.sp)
+                                        ActionLabel(copy.t(T.usage_analytics), copy.t(T.analytics), Modifier.weight(1f), fontSize = 16.sp)
                                         Switch(checked = analyticsEnabled, onCheckedChange = {
                                             Analytics.setEnabled(it); analyticsEnabled = it
-                                        }, modifier = Modifier.testTag("analytics-toggle").semantics { contentDescription = copy.t("Usage analytics", "Аналитика использования") })
+                                        }, modifier = Modifier.testTag("analytics-toggle").semantics { contentDescription = copy.t(T.usage_analytics) })
                                     }
-                                    Text(copy.t("Firebase helps improve lessons: screens, feature use and attempt statistics. No parking names or layouts are sent. You can turn collection off here.",
-                                        "Firebase помогает улучшать уроки: экраны, использование функций и статистика попыток. Названия и схемы парковок не передаются. Сбор можно выключить здесь."),
+                                    Text(copy.t(T.firebase_helps_improve_lessons_screens_feature_use_and_attempt),
                                         fontSize = 12.sp, lineHeight = 18.sp, color = Muted)
                                     Spacer(Modifier.height(12.dp)); Text("parking-assistant@icerock.dev", fontSize = 12.sp, color = Muted)
-                                    TextButton(onClick = { confirmReset = true }) { Text(copy.t("Reset progress…", "Сбросить прогресс…")) }
+                                    TextButton(onClick = { confirmReset = true }) { Text(copy.t(T.reset_progress)) }
                                 }
                                 Spacer(Modifier.height(12.dp))
-                                TextButton(onClick = { settings = false }, modifier = Modifier.fillMaxWidth()) { Text(copy.t("Done", "Готово")) }
+                                TextButton(onClick = { settings = false }, modifier = Modifier.fillMaxWidth()) { Text(copy.t(T.done)) }
                             }
                         }
                     }
                 }
-                if (confirmReset) AlertDialog(onDismissRequest = { confirmReset = false }, title = { Text(copy.t("Start fresh?", "Начать сначала?")) },
-                    text = { Text(copy.t("This removes your lesson results and practice history on this device.", "Результаты уроков и история практики на этом устройстве будут удалены.")) },
-                    confirmButton = { TextButton(onClick = { Analytics.feature("progress", "reset"); progress = LearningProgress(); writePreference("progress", progress.encode()); confirmReset = false }) { Text(copy.t("Reset", "Сбросить")) } },
-                    dismissButton = { TextButton(onClick = { confirmReset = false }) { Text(copy.t("Cancel", "Отмена")) } })
+                if (confirmReset) AlertDialog(onDismissRequest = { confirmReset = false }, title = { Text(copy.t(T.start_fresh)) },
+                    text = { Text(copy.t(T.this_removes_your_lesson_results_and_practice_history_on)) },
+                    confirmButton = { TextButton(onClick = { Analytics.feature("progress", "reset"); progress = LearningProgress(); writePreference("progress", progress.encode()); confirmReset = false }) { Text(copy.t(T.reset)) } },
+                    dismissButton = { TextButton(onClick = { confirmReset = false }) { Text(copy.t(T.cancel)) } })
                 ParkingLinkInbox.pending?.let { incoming -> key(incoming.sequence) {
                     val library = remember(incoming.sequence) { ParkingLibrary.decode(readPreference("customLibrary")) }
                     ParkingImportDialog(incoming, library, copy, close = { ParkingLinkInbox.dismiss(incoming.sequence) }) { parking ->
@@ -163,6 +159,7 @@ fun App(startLesson: String? = null, startLanguage: String? = null, startPage: S
         }
     }
 }
+}
 @Composable private fun Header(copy: Copy, onCity: (() -> Unit)?, onSettings: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(40.dp).clip(RoundedCornerShape(13.dp)).background(Ink), contentAlignment = Alignment.Center) {
@@ -176,8 +173,8 @@ fun App(startLesson: String? = null, startLanguage: String? = null, startPage: S
         Column(Modifier.weight(1f).padding(start = 10.dp)) {
             ActionLabel("Parking Coach", "Parking", fontSize=17.sp)
         }
-        if(onCity != null) IconButton(onClick = onCity) { Icon(Icons.Default.Place, copy.t("My city", "Мой город"), tint = Mint) }
-        IconButton(onClick = onSettings) { Icon(Icons.Default.Settings, copy.t("Settings and language", "Настройки и язык"), tint = Muted) }
+        if(onCity != null) IconButton(onClick = onCity) { Icon(Icons.Default.Place, copy.t(T.my_city), tint = Mint) }
+        IconButton(onClick = onSettings, modifier = Modifier.testTag("app-settings")) { Icon(Icons.Default.Settings, copy.t(T.settings_and_language), tint = Muted) }
     }
 }
 @Composable fun Eyebrow(text: String, color: Color = Mint) {

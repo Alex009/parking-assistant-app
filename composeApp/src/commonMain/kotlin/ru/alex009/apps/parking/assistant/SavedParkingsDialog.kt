@@ -1,5 +1,7 @@
 package ru.alex009.apps.parking.assistant
 
+import ru.alex009.apps.parking.assistant.TextKey as T
+
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -24,10 +26,9 @@ import androidx.compose.ui.window.Dialog
     Dialog(onDismissRequest = close) {
         Surface(shape = Rounded) {
             Column(Modifier.padding(20.dp)) {
-                Text(copy.t("Saved parkings", "Сохранённые парковки"), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Text(copy.t(T.saved_parkings), fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(16.dp))
-                if (library.entries.isEmpty()) Text(copy.t("Save your layouts here to practice them again.",
-                    "Сохраняй свои схемы, чтобы возвращаться к ним и тренироваться снова."),
+                if (library.entries.isEmpty()) Text(copy.t(T.save_your_layouts_here_to_practice_them_again),
                     Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(vertical = 16.dp), color = Muted)
                 else LazyColumn(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(library.entries, key = { it.id }) { entry ->
@@ -38,36 +39,36 @@ import androidx.compose.ui.window.Dialog
                                         modifier = Modifier.size(80.dp, 72.dp))
                                     Column(Modifier.weight(1f)) {
                                         Text(entry.name, fontSize = 14.sp, lineHeight = 19.sp, fontWeight = FontWeight.Bold)
-                                        Text(copy.t("Obstacles: ${entry.draft.barriers.size}", "Препятствий: ${entry.draft.barriers.size}"), fontSize = 11.sp, color = Muted)
+                                        Text(copy.t(T.obstacles, entry.draft.barriers.size), fontSize = 11.sp, color = Muted)
                                     }
                                 }
                                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                     TextButton(onClick = { edit(entry.id) }, modifier = Modifier.testTag("saved-edit-${entry.id}").semantics {
-                                        contentDescription = copy.t("Open ${entry.name}", "Открыть ${entry.name}")
-                                    }) { Text(copy.t("Open", "Открыть"), fontSize = 12.sp) }
+                                        contentDescription = copy.t(T.open_2, entry.name)
+                                    }) { Text(copy.t(T.open), fontSize = 12.sp) }
                                     TextButton(onClick = { practice(entry.id) }, enabled = entry.draft.problem() == null, modifier = Modifier.testTag("saved-practice-${entry.id}").semantics {
-                                        contentDescription = copy.t("Practice ${entry.name}", "Практика: ${entry.name}")
+                                        contentDescription = copy.t(T.practice_2, entry.name)
                                     }) {
-                                        Text(copy.t("Practice", "Практика"), fontSize = 12.sp)
+                                        Text(copy.t(T.practice), fontSize = 12.sp)
                                     }
                                     TextButton(onClick = { share(entry.id) }, modifier = Modifier.testTag("saved-share-${entry.id}")) {
-                                        Text(copy.t("Share", "Поделиться"), fontSize = 12.sp)
+                                        Text(copy.t(T.share), fontSize = 12.sp)
                                     }
                                     IconButton(onClick = { delete(entry.id) }, modifier = Modifier.testTag("saved-delete-${entry.id}")) {
-                                        Icon(Icons.Default.Delete, copy.t("Delete ${entry.name}", "Удалить ${entry.name}"), Modifier.size(20.dp), tint = Muted)
+                                        Icon(Icons.Default.Delete, copy.t(T.delete_2, entry.name), Modifier.size(20.dp), tint = Muted)
                                     }
                                 }
-                                if (entry.draft.problem() != null) Text(copy.t("Adjust the layout before practicing.", "Поправь схему перед практикой."),
+                                if (entry.draft.problem() != null) Text(copy.t(T.adjust_the_layout_before_practicing),
                                     fontSize = 11.sp, lineHeight = 15.sp, color = Muted)
                             }
                         }
                     }
                 }
                 Spacer(Modifier.height(16.dp))
-                Primary(copy.t("New parking", "Новая парковка"), compactText = copy.t("Create", "Создать"),
-                    modifier = Modifier.testTag("saved-new").semantics { contentDescription = copy.t("New parking", "Новая парковка") }, onClick = create)
-                TextButton(onClick = importLink, modifier = Modifier.fillMaxWidth()) { Text(copy.t("Add from link", "Добавить по ссылке")) }
-                TextButton(onClick = close, modifier = Modifier.fillMaxWidth()) { Text(copy.t("Back to editor", "К редактору")) }
+                Primary(copy.t(T.new_parking), compactText = copy.t(T.create),
+                    modifier = Modifier.testTag("saved-new").semantics { contentDescription = copy.t(T.new_parking) }, onClick = create)
+                TextButton(onClick = importLink, modifier = Modifier.fillMaxWidth()) { Text(copy.t(T.add_from_link)) }
+                TextButton(onClick = close, modifier = Modifier.fillMaxWidth()) { Text(copy.t(T.back_to_editor)) }
             }
         }
     }
@@ -81,22 +82,22 @@ import androidx.compose.ui.window.Dialog
         Surface(shape = Rounded) {
             Column(Modifier.padding(24.dp)) {
                 Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-                    Text(copy.t("Save parking", "Сохранить парковку"), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text(copy.t(T.save_parking), fontSize = 20.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(16.dp))
                     OutlinedTextField(name, onValueChange = { if (it.length <= 80) name = it },
-                        label = { Text(copy.t("Name", "Название")) }, singleLine = true,
+                        label = { Text(copy.t(T.field_name)) }, singleLine = true,
                         modifier = Modifier.fillMaxWidth().testTag("parking-name"))
                     if (canSaveCopy) Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(copy.t("Save as a separate variant", "Сохранить отдельным вариантом"), Modifier.weight(1f), fontSize = 13.sp)
+                        Text(copy.t(T.save_as_a_separate_variant), Modifier.weight(1f), fontSize = 13.sp)
                         Checkbox(separate, onCheckedChange = { separate = it }, modifier = Modifier.semantics {
-                            contentDescription = copy.t("Save as a separate variant", "Сохранить отдельным вариантом")
+                            contentDescription = copy.t(T.save_as_a_separate_variant)
                         })
                     }
                 }
                 Spacer(Modifier.height(20.dp))
                 Button(onClick = { save(name.trim(), separate) }, enabled = name.isNotBlank(), shape = SmallRounded,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { ActionLabel(copy.t("Save", "Сохранить")) }
-                TextButton(onClick = dismiss, modifier = Modifier.fillMaxWidth()) { Text(copy.t("Cancel", "Отмена")) }
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { ActionLabel(copy.t(T.save)) }
+                TextButton(onClick = dismiss, modifier = Modifier.fillMaxWidth()) { Text(copy.t(T.cancel)) }
             }
         }
     }

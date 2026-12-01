@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>contact_reason</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%2$@ касание. Припаркуйся без касаний, чтобы получить все 3 звезды.</string>
+			<key>few</key>
+			<string>%2$@ касания. Припаркуйся без касаний, чтобы получить все 3 звезды.</string>
+			<key>many</key>
+			<string>%2$@ касаний. Припаркуйся без касаний, чтобы получить все 3 звезды.</string>
+			<key>other</key>
+			<string>%2$@ касания. Припаркуйся без касаний, чтобы получить все 3 звезды.</string>
+		</dict>
+	</dict>
+	<key>parks_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>успешная парковка</string>
+			<key>few</key>
+			<string>успешные парковки</string>
+			<key>many</key>
+			<string>успешных парковок</string>
+			<key>other</key>
+			<string>успешных парковок</string>
+		</dict>
+	</dict>
+	<key>attempts_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>успешная попытка</string>
+			<key>few</key>
+			<string>успешные попытки</string>
+			<key>many</key>
+			<string>успешных попыток</string>
+			<key>other</key>
+			<string>успешных попыток</string>
+		</dict>
+	</dict>
+	<key>route_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>задача пути пройдена</string>
+			<key>few</key>
+			<string>задачи пути пройдены</string>
+			<key>many</key>
+			<string>задач пути пройдено</string>
+			<key>other</key>
+			<string>задач пути пройдено</string>
+		</dict>
+	</dict>
+	<key>lessons_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>урок пройден</string>
+			<key>few</key>
+			<string>урока пройдено</string>
+			<key>many</key>
+			<string>уроков пройдено</string>
+			<key>other</key>
+			<string>уроков пройдено</string>
+		</dict>
+	</dict>
+	<key>stars_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>звезда</string>
+			<key>few</key>
+			<string>звезды</string>
+			<key>many</key>
+			<string>звёзд</string>
+			<key>other</key>
+			<string>звёзд</string>
+		</dict>
+	</dict>
+	<key>stops_label</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>остановка</string>
+			<key>few</key>
+			<string>остановки</string>
+			<key>many</key>
+			<string>остановок</string>
+			<key>other</key>
+			<string>остановок</string>
+		</dict>
+	</dict>
+	<key>wheel_turns</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%2$@ %3$@° · %4$@ об. + %5$@°</string>
+			<key>few</key>
+			<string>%2$@ %3$@° · %4$@ об. + %5$@°</string>
+			<key>many</key>
+			<string>%2$@ %3$@° · %4$@ об. + %5$@°</string>
+			<key>other</key>
+			<string>%2$@ %3$@° · %4$@ об. + %5$@°</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

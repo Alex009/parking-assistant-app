@@ -63,10 +63,7 @@ suspend fun planParking(draft: ParkingDraft, maxExpansions: Int = 18000, maxSeco
                 else grouped += action.steering to action.travel
             }
             return PlanResult.Found(grouped.map { (s, d) ->
-                val en = if (d < 0) "Reverse" else "Forward"; val ru = if (d < 0) "Назад" else "Вперёд"
-                val degrees = (abs(s) * car.maxHandwheelAngle).roundToInt()
-                Maneuver(s, d, "$en · ${if (s == 0f) "wheel centered" else if (s < 0) "wheel $degrees° left" else "wheel $degrees° right"}",
-                    "$ru · ${if (s == 0f) "руль прямо" else if (s < 0) "руль $degrees° влево" else "руль $degrees° вправо"}")
+                Maneuver(s, d, PlannedInstruction(d < 0, (s * car.maxHandwheelAngle).roundToInt()))
             }, explored)
         }
         for (direction in listOf(-1f, 1f)) for (s in listOf(-1f, -.5f, 0f, .5f, 1f)) {
@@ -88,9 +85,8 @@ suspend fun planParking(draft: ParkingDraft, maxExpansions: Int = 18000, maxSeco
 /** Cheap analytic candidates cover the common parallel/bay cases before general search. */
 private fun analyticParking(d: ParkingDraft): List<Maneuver>? {
     val car=d.vehicle
-    fun move(s:Float, distance:Float)=Maneuver(s,distance,
-        "${if(distance<0) "Reverse" else "Forward"} · ${if(abs(s)<.001f) "wheel straight" else "wheel ${(abs(s)*car.maxHandwheelAngle).roundToInt()}° ${if(s<0) "left" else "right"}"}",
-        "${if(distance<0) "Назад" else "Вперёд"} · ${if(abs(s)<.001f) "колёса прямо" else "руль ${(abs(s)*car.maxHandwheelAngle).roundToInt()}° ${if(s<0) "влево" else "вправо"}"}")
+    fun move(s:Float, distance:Float)=Maneuver(s, distance,
+        PlannedInstruction(distance < 0, (s * car.maxHandwheelAngle).roundToInt()))
     fun valid(steps:List<Maneuver>):Boolean {
         val l=d.lesson(steps); var p=d.initial
         for(step in steps) {

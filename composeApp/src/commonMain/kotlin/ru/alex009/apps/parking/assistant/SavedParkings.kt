@@ -2,7 +2,7 @@ package ru.alex009.apps.parking.assistant
 
 data class SavedParking(val id: Long, val name: String, val draft: ParkingDraft) {
     fun lesson(steps: List<Maneuver> = emptyList()): Lesson = draft.lesson(steps).copy(
-        id = "custom-$id", en = name, ru = name)
+        id = "custom-$id", title = LiteralText(name))
 }
 
 /** Explicitly saved layouts are independent of the automatically retained working draft. */

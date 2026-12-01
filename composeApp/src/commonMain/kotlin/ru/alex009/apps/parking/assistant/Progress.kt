@@ -41,20 +41,3 @@ data class LearningProgress(
         } catch (_: Exception) { LearningProgress() }
     }
 }
-
-data class Copy(val language: String) {
-    val ru get() = language == "ru"
-    fun t(en: String, ru: String) = if (this.ru) ru else en
-    fun title(lesson: Lesson) = t(lesson.en, lesson.ru)
-    fun detail(lesson: Lesson) = t(lesson.detailEn, lesson.detailRu)
-    fun step(step: Maneuver) = t(step.en, step.ru)
-    fun starRules() = t("3 stars — no contacts\n2 stars — one contact\n1 star — two or more contacts",
-        "3 звезды — без касаний\n2 звезды — одно касание\n1 звезда — два касания и больше")
-    fun starHelp() = t("Hints, pace and direction changes do not lower your rating.",
-        "Подсказки, скорость и смены направления не снижают оценку.")
-    fun starReason(contacts: Int) = when (contacts) {
-        0 -> t("No contacts. Great parking!", "Без касаний. Отличная парковка!")
-        1 -> t("One contact. Park without contacts to earn all 3 stars.", "Одно касание. Припаркуйся без касаний, чтобы получить все 3 звезды.")
-        else -> t("$contacts contacts. Park without contacts to earn all 3 stars.", "Касаний: $contacts. Припаркуйся без касаний, чтобы получить все 3 звезды.")
-    }
-}

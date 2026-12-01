@@ -1,5 +1,7 @@
 package ru.alex009.apps.parking.assistant
 
+import ru.alex009.apps.parking.assistant.TextKey as T
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.*
 import androidx.compose.material.*
@@ -16,22 +18,25 @@ import androidx.compose.ui.unit.*
 
 @Composable fun AppNavigation(copy: Copy, page: String, select: (String) -> Unit) {
     val ids=listOf("learn","custom","progress")
-    val names=listOf(copy.t("Learn","Уроки"),copy.t("My parking","Моя парковка"),copy.t("Progress","Прогресс"))
-    val shortNames=listOf(names[0],copy.t("Parking","Парковка"),names[2])
+    val names=listOf(copy.t(T.learn),copy.t(T.my_parking),copy.t(T.progress))
+    val shortNames=listOf(names[0],copy.t(T.parking),names[2])
+    val compactNames=listOf(copy.t(T.learn_short),shortNames[1],copy.t(T.progress_short))
     val icons=listOf(Icons.Default.Home,Icons.Default.Edit,Icons.Default.Star)
     val density=LocalDensity.current
     val measurer=rememberTextMeasurer()
-    val style=MaterialTheme.typography.caption.copy(fontSize=12.sp,lineHeight=14.sp)
+    val style=MaterialTheme.typography.caption.copy(fontSize=12.sp,lineHeight=16.sp)
     Surface(color=Color.White,elevation=0.dp) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val available=with(density) { maxWidth.roundToPx() }.toFloat()
             fun widths(labels:List<String>)=labels.map { measurer.measure(AnnotatedString(it),style,softWrap=false).size.width.toFloat() }
             val fullWidths=widths(names)
             val room=with(density) { 24.dp.toPx() }
-            val labels=if(fullWidths.sum()+room<=available) names else shortNames
+            val labels=listOf(names,shortNames,compactNames).firstOrNull { widths(it).sum()+room<=available } ?: compactNames
             val measured=if(labels==names) fullWidths else widths(labels)
             val space=(available-measured.sum()).coerceAtLeast(0f)/3
-            val height=maxOf(64f,40f+16f*density.fontScale).dp
+            val labelHeight=labels.maxOf { measurer.measure(AnnotatedString(it),style,softWrap=false).size.height }
+            // Fallback fonts (notably Arabic) can be taller than the requested line height.
+            val height=maxOf(64.dp,40.dp+with(density) { labelHeight.toDp() })
             Row(Modifier.fillMaxWidth().height(height).selectableGroup()) {
                 ids.forEachIndexed { index,id ->
                     val tint=if(page==id) Mint else Muted
@@ -41,7 +46,7 @@ import androidx.compose.ui.unit.*
                         .padding(vertical=6.dp),verticalArrangement=Arrangement.Center,horizontalAlignment=Alignment.CenterHorizontally) {
                         Icon(icons[index],null,Modifier.size(24.dp),tint=tint)
                         Spacer(Modifier.height(4.dp))
-                        Text(labels[index],Modifier.testTag("nav-$id"),style=style,color=tint,maxLines=1,softWrap=false)
+                        Text(labels[index],Modifier.fillMaxWidth().testTag("nav-$id"),style=style,color=tint,maxLines=1,softWrap=false,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
                     }
                 }
             }

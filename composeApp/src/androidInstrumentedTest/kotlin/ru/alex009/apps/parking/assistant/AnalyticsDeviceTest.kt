@@ -29,13 +29,13 @@ class AnalyticsDeviceTest {
                 }
                 override fun property(name: String, value: String) = native.property(name, value)
             })
-            activity.setContent { App(startLanguage = "en") }
+            activity.setContent { App() }
         }
         val ui = LinkTestUi(activity); ui.idle()
-        ui.tap("Settings and language"); ui.tap("analytics-toggle")
+        ui.tap("app-settings"); ui.tap("analytics-toggle")
         assertEquals("false", prefs.getString("analyticsEnabled", null)); assertFalse(Analytics.enabled)
         val count = recorded.size
-        ui.tap("Done"); ui.tap("nav-progress"); ui.tap("Settings and language")
+        ui.tap("Done"); ui.tap("nav-progress"); ui.tap("app-settings")
         assertEquals("Events leaked while opted out", count, recorded.size)
         ui.tap("analytics-toggle"); assertTrue(Analytics.enabled); assertEquals("true", prefs.getString("analyticsEnabled", null))
         ui.tap("Done"); ui.tap("nav-custom"); ui.tap("Save")
@@ -51,7 +51,7 @@ class AnalyticsDeviceTest {
             session.analytics = DrivingAnalytics(session, "journey").also { it.start() }
             session.direction = -1; repeat(180) { session.tick(.03f) {} }; session.direction = 0; session.tick(.02f) {}
             assertTrue(session.complete)
-            activity.setContent { ParkingResultDialog(session, Copy("en"), {}, {}) }
+            activity.setContent { ParkingResultDialog(session, localizedCopy("en"), {}, {}) }
         }
         ui.idle(); ui.tap("result-share")
         val deadline = android.os.SystemClock.elapsedRealtime() + 10000

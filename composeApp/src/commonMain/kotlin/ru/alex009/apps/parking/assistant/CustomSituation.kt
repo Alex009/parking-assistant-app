@@ -1,13 +1,12 @@
 package ru.alex009.apps.parking.assistant
 
+import ru.alex009.apps.parking.assistant.TextKey as T
+
 import kotlin.math.*
 
 data class ParkingDraft(val vehicle: Vehicle, val initial: Pose, val target: Pose,
     val targetWidth: Float, val targetLength: Float, val barriers: List<Barrier>) {
-    fun lesson(steps: List<Maneuver> = emptyList()): Lesson = Lesson("custom", 0, "My parking", "Моя парковка",
-        "A rehearsal of your layout, using approximate measurements.", "Репетиция твоей ситуации по приблизительным размерам.",
-        initial, ParkingGoal(target, targetWidth, targetLength, vehicle), barriers, steps,
-        -15f, -15f, 15f, 15f, vehicle, custom = true).fitBounds(2.5f)
+    fun lesson(steps: List<Maneuver> = emptyList()): Lesson = Lesson("custom", 0, T.my_parking, T.a_rehearsal_of_your_layout_using_approximate_measurements, initial, ParkingGoal(target, targetWidth, targetLength, vehicle), barriers, steps, -15f, -15f, 15f, 15f, vehicle, custom = true).fitBounds(2.5f)
     fun problem(): String? = when {
         lesson().contact(initial) -> "start-contact"
         barriers.any { overlaps(footprint(target, vehicle), it.polygon) } -> "goal-contact"

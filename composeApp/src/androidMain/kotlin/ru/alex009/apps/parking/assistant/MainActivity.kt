@@ -11,6 +11,13 @@ import androidx.compose.ui.tooling.preview.Preview
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Debug tests exercise native resource configurations; release always follows the OS.
+        if (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0) {
+            intent.getStringExtra("language")?.let { tag ->
+                val configuration = android.content.res.Configuration(resources.configuration).apply { setLocale(java.util.Locale.forLanguageTag(tag)) }
+                @Suppress("DEPRECATION") resources.updateConfiguration(configuration, resources.displayMetrics)
+            }
+        }
         appContext = applicationContext
         Analytics.bootstrap(FirebaseAnalyticsSink())
         receiveLink(intent)
@@ -19,7 +26,6 @@ class MainActivity : ComponentActivity() {
         setContent {
             App(
                 startLesson = if (capture) intent.getStringExtra("lesson") else null,
-                startLanguage = if (capture) intent.getStringExtra("language") else null,
                 startPage = if (capture) intent.getStringExtra("page") else null,
             )
         }

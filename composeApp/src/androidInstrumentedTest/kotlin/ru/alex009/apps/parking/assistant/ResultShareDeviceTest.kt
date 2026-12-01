@@ -38,12 +38,12 @@ class ResultShareDeviceTest {
         lateinit var measurer: TextMeasurer
         instrumentation.runOnMainSync { activity.setContent { MaterialTheme {
             measurer = rememberTextMeasurer()
-            ParkingResultDialog(shown, Copy("ru"), {}, {})
+            ParkingResultDialog(shown, localizedCopy("ru"), {}, {})
         } } }
         val ui = LinkTestUi(activity); ui.idle()
         val uris = mutableSetOf<Uri>(); val hashes = mutableSetOf<Long>()
         for (language in listOf("ru", "en")) for (contacts in 0..2) {
-            val session = finished(contacts); val snapshot = session.resultSnapshot(); val copy = Copy(language)
+            val session = finished(contacts); val snapshot = session.resultSnapshot(); val copy = localizedCopy(language)
             lateinit var bitmap: androidx.compose.ui.graphics.ImageBitmap
             instrumentation.runOnMainSync { bitmap = renderParkingResult(snapshot, copy, measurer) }
             assertEquals(RESULT_IMAGE_WIDTH, bitmap.width); assertEquals(RESULT_IMAGE_HEIGHT, bitmap.height)
@@ -77,9 +77,9 @@ class ResultShareDeviceTest {
             assertArrayEquals("Receiver must still be able to read the frozen result", bytes, context.contentResolver.openInputStream(uri)!!.use { it.readBytes() })
             decoded.recycle()
         }
-        val longName = shown.resultSnapshot().let { it.copy(lesson = it.lesson.copy(ru = "Ш".repeat(80))) }
+        val longName = shown.resultSnapshot().let { it.copy(lesson = it.lesson.copy(title = LiteralText("Ш".repeat(80)))) }
         lateinit var longImage: androidx.compose.ui.graphics.ImageBitmap
-        instrumentation.runOnMainSync { longImage = renderParkingResult(longName, Copy("ru"), measurer) }
+        instrumentation.runOnMainSync { longImage = renderParkingResult(longName, localizedCopy("ru"), measurer) }
         context.cacheDir.resolve("result-card-long.png").outputStream().use { longImage.asAndroidBitmap().compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
         ui.tap("result-share")
         // The script verifies the native chooser. No recipient is selected and no message is sent.

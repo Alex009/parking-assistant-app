@@ -1,0 +1,942 @@
+{
+  "languages": [
+    "en",
+    "ru",
+    "es",
+    "fr",
+    "de",
+    "pt",
+    "zh",
+    "ja",
+    "ko",
+    "hi",
+    "ar",
+    "id"
+  ],
+  "defaultLanguage": "en",
+  "nativeAndroidPassed": true,
+  "systemLocaleChangePassed": true,
+  "legacyLanguagePreferenceIgnored": true,
+  "manualLanguageSelectorAbsent": true,
+  "layouts": [
+    {
+      "configuration": "phone",
+      "language": "en",
+      "page": "learn",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-en-learn.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "en",
+      "page": "custom",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-en-custom.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "en",
+      "page": "progress",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-en-progress.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "en",
+      "page": "driving",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-en-driving.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "en",
+      "page": "completion",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-en-completion.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "en",
+      "page": "settings",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-en-settings.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ru",
+      "page": "learn",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-ru-learn.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ru",
+      "page": "custom",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-ru-custom.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ru",
+      "page": "progress",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-ru-progress.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ru",
+      "page": "driving",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-ru-driving.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ru",
+      "page": "completion",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-ru-completion.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ru",
+      "page": "settings",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-ru-settings.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "es",
+      "page": "learn",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-es-learn.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "es",
+      "page": "custom",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-es-custom.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "es",
+      "page": "progress",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-es-progress.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "es",
+      "page": "driving",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-es-driving.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "es",
+      "page": "completion",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-es-completion.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "es",
+      "page": "settings",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-es-settings.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "fr",
+      "page": "learn",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-fr-learn.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "fr",
+      "page": "custom",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-fr-custom.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "fr",
+      "page": "progress",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-fr-progress.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "fr",
+      "page": "driving",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-fr-driving.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "fr",
+      "page": "completion",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-fr-completion.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "fr",
+      "page": "settings",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-fr-settings.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "de",
+      "page": "learn",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-de-learn.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "de",
+      "page": "custom",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-de-custom.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "de",
+      "page": "progress",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-de-progress.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "de",
+      "page": "driving",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-de-driving.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "de",
+      "page": "completion",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-de-completion.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "de",
+      "page": "settings",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-de-settings.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "pt",
+      "page": "learn",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-pt-learn.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "pt",
+      "page": "custom",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-pt-custom.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "pt",
+      "page": "progress",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-pt-progress.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "pt",
+      "page": "driving",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-pt-driving.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "pt",
+      "page": "completion",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-pt-completion.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "pt",
+      "page": "settings",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-pt-settings.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "zh",
+      "page": "learn",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-zh-learn.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "zh",
+      "page": "custom",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-zh-custom.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "zh",
+      "page": "progress",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-zh-progress.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "zh",
+      "page": "driving",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-zh-driving.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "zh",
+      "page": "completion",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-zh-completion.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "zh",
+      "page": "settings",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-zh-settings.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ja",
+      "page": "learn",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-ja-learn.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ja",
+      "page": "custom",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-ja-custom.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ja",
+      "page": "progress",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-ja-progress.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ja",
+      "page": "driving",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-ja-driving.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ja",
+      "page": "completion",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-ja-completion.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ja",
+      "page": "settings",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-ja-settings.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ko",
+      "page": "learn",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-ko-learn.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ko",
+      "page": "custom",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-ko-custom.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ko",
+      "page": "progress",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-ko-progress.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ko",
+      "page": "driving",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-ko-driving.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ko",
+      "page": "completion",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-ko-completion.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ko",
+      "page": "settings",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-ko-settings.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "hi",
+      "page": "learn",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-hi-learn.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "hi",
+      "page": "custom",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-hi-custom.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "hi",
+      "page": "progress",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-hi-progress.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "hi",
+      "page": "driving",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-hi-driving.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "hi",
+      "page": "completion",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-hi-completion.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "hi",
+      "page": "settings",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-hi-settings.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ar",
+      "page": "learn",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/phone-ar-learn.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ar",
+      "page": "custom",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/phone-ar-custom.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ar",
+      "page": "progress",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/phone-ar-progress.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ar",
+      "page": "driving",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/phone-ar-driving.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ar",
+      "page": "completion",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/phone-ar-completion.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ar",
+      "page": "settings",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/phone-ar-settings.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "id",
+      "page": "learn",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-id-learn.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "id",
+      "page": "custom",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-id-custom.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "id",
+      "page": "progress",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-id-progress.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "id",
+      "page": "driving",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-id-driving.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "id",
+      "page": "completion",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-id-completion.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "id",
+      "page": "settings",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-id-settings.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ar",
+      "page": "hints",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/phone-ar-hints.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "de",
+      "page": "hints",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-de-hints.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "ja",
+      "page": "hints",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-ja-hints.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "hi",
+      "page": "hints",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/phone-hi-hints.png"
+    },
+    {
+      "configuration": "large-font",
+      "language": "ar",
+      "page": "learn",
+      "passed": true,
+      "fontScale": 2,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/large-font-ar-learn.png"
+    },
+    {
+      "configuration": "large-font",
+      "language": "ar",
+      "page": "driving",
+      "passed": true,
+      "fontScale": 2,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/large-font-ar-driving.png"
+    },
+    {
+      "configuration": "large-font",
+      "language": "ar",
+      "page": "completion",
+      "passed": true,
+      "fontScale": 2,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/large-font-ar-completion.png"
+    },
+    {
+      "configuration": "large-font",
+      "language": "ar",
+      "page": "settings",
+      "passed": true,
+      "fontScale": 2,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/large-font-ar-settings.png"
+    },
+    {
+      "configuration": "large-font",
+      "language": "de",
+      "page": "learn",
+      "passed": true,
+      "fontScale": 2,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/large-font-de-learn.png"
+    },
+    {
+      "configuration": "large-font",
+      "language": "de",
+      "page": "driving",
+      "passed": true,
+      "fontScale": 2,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/large-font-de-driving.png"
+    },
+    {
+      "configuration": "large-font",
+      "language": "de",
+      "page": "completion",
+      "passed": true,
+      "fontScale": 2,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/large-font-de-completion.png"
+    },
+    {
+      "configuration": "large-font",
+      "language": "de",
+      "page": "settings",
+      "passed": true,
+      "fontScale": 2,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/large-font-de-settings.png"
+    },
+    {
+      "configuration": "large-font",
+      "language": "fr",
+      "page": "learn",
+      "passed": true,
+      "fontScale": 2,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/large-font-fr-learn.png"
+    },
+    {
+      "configuration": "large-font",
+      "language": "fr",
+      "page": "driving",
+      "passed": true,
+      "fontScale": 2,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/large-font-fr-driving.png"
+    },
+    {
+      "configuration": "large-font",
+      "language": "fr",
+      "page": "completion",
+      "passed": true,
+      "fontScale": 2,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/large-font-fr-completion.png"
+    },
+    {
+      "configuration": "large-font",
+      "language": "fr",
+      "page": "settings",
+      "passed": true,
+      "fontScale": 2,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/large-font-fr-settings.png"
+    },
+    {
+      "configuration": "large-font",
+      "language": "hi",
+      "page": "learn",
+      "passed": true,
+      "fontScale": 2,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/large-font-hi-learn.png"
+    },
+    {
+      "configuration": "large-font",
+      "language": "hi",
+      "page": "driving",
+      "passed": true,
+      "fontScale": 2,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/large-font-hi-driving.png"
+    },
+    {
+      "configuration": "large-font",
+      "language": "hi",
+      "page": "completion",
+      "passed": true,
+      "fontScale": 2,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/large-font-hi-completion.png"
+    },
+    {
+      "configuration": "large-font",
+      "language": "hi",
+      "page": "settings",
+      "passed": true,
+      "fontScale": 2,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/large-font-hi-settings.png"
+    },
+    {
+      "configuration": "landscape",
+      "language": "ar",
+      "page": "driving",
+      "passed": true,
+      "fontScale": 1.3,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/landscape-ar-driving.png"
+    },
+    {
+      "configuration": "landscape",
+      "language": "ar",
+      "page": "completion",
+      "passed": true,
+      "fontScale": 1.3,
+      "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+      "screenshot": "store/raw/localization/landscape-ar-completion.png"
+    },
+    {
+      "configuration": "landscape",
+      "language": "de",
+      "page": "driving",
+      "passed": true,
+      "fontScale": 1.3,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/landscape-de-driving.png"
+    },
+    {
+      "configuration": "landscape",
+      "language": "de",
+      "page": "completion",
+      "passed": true,
+      "fontScale": 1.3,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/landscape-de-completion.png"
+    },
+    {
+      "configuration": "landscape",
+      "language": "zh",
+      "page": "driving",
+      "passed": true,
+      "fontScale": 1.3,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/landscape-zh-driving.png"
+    },
+    {
+      "configuration": "landscape",
+      "language": "zh",
+      "page": "completion",
+      "passed": true,
+      "fontScale": 1.3,
+      "apkSha256": "ec46885bb9691db8ba3d0f78655dd23526f2423f6ba77aea7dbccfa8f46a90be",
+      "screenshot": "store/raw/localization/landscape-zh-completion.png"
+    },
+    {
+      "configuration": "phone",
+      "language": "tr",
+      "page": "learn",
+      "passed": true,
+      "fontScale": 1,
+      "apkSha256": "caf9fb918180cace179208e665a4219adc727d4c80a073a5674c912883403c33",
+      "screenshot": "store/raw/localization/phone-tr-learn.png"
+    }
+  ],
+  "verifiedOn": "2026-12-01",
+  "stringsPerLanguage": 298,
+  "pluralKeysPerLanguage": 8,
+  "commonUnitTests": {
+    "tests": 52,
+    "failures": 0,
+    "errors": 0
+  },
+  "nativeAndroid": {
+    "passed": true,
+    "apkSha256": "b7ce1d8c4d7a34e92dd9463e46c0cec9c2cd4cf6792191ed7bb8b3321146a11b",
+    "ratioVisualOrderPassed": true,
+    "resultCardsRendered": 12
+  },
+  "nativeIos": {
+    "passed": true,
+    "systemArabic": "ar",
+    "unsupportedPrimaryWithRussianSecondary": "en",
+    "stringsPerLanguage": 298,
+    "pluralKeysPerLanguage": 8,
+    "fullSimulatorBuildPassed": true
+  },
+  "physicalAndroid": {
+    "model": "LG K200",
+    "installed": true,
+    "existingDataRetained": true,
+    "mainActivityResumed": true
+  }
+}

@@ -14,4 +14,4 @@ actual fun localDay(offset: Int): String {
     val day = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, offset) }
     return SimpleDateFormat("yyyy-MM-dd", Locale.US).format(day.time)
 }
-actual fun systemLanguage(): String = if (Locale.getDefault().language == "ru") "ru" else "en"
+actual fun systemLanguage(): String = supportedLanguage(Locale.getDefault().toLanguageTag())

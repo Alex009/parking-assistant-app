@@ -40,7 +40,7 @@ class SavedParkingTests {
     @Test fun savedPracticeUsesTheNamedLayoutWithoutAwardingCampaignProgress() {
         val saved = ParkingLibrary().save("Мой гараж", ParkingDraft.preset(1)).entries.single()
         val lesson = saved.lesson()
-        assertTrue(lesson.custom); assertEquals("Мой гараж", Copy("ru").title(lesson)); assertEquals("Мой гараж", Copy("en").title(lesson))
+        assertTrue(lesson.custom); assertEquals(LiteralText("Мой гараж"), lesson.title)
         assertEquals(saved.draft.initial, lesson.initial); assertEquals(saved.draft.vehicle, lesson.vehicle)
         assertEquals(saved.draft.barriers, lesson.barriers); assertTrue(LearningProgress().record(lesson, 3, "2026-12-01").best.isEmpty())
     }

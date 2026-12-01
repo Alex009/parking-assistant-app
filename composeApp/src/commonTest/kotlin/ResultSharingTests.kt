@@ -26,15 +26,6 @@ class ResultSharingTests {
         assertTrue(s.lesson.goal.contains(s.pose)); assertFalse(s.complete)
         assertFailsWith<IllegalArgumentException> { s.resultSnapshot() }
     }
-    @Test fun downloadLinkAndScoreAreIncludedInBothLanguages() {
-        val result = finished().resultSnapshot()
-        for (copy in listOf(Copy("ru"), Copy("en"))) {
-            val text = result.caption(copy)
-            assertTrue(text.contains(APP_DOWNLOAD_URL)); assertTrue(text.contains(copy.title(result.lesson)))
-            assertTrue(text.contains(if(copy.ru) "3 из 3" else "3/3"))
-        }
-        assertEquals("https://play.google.com/store/apps/details?id=dev.icerock.parking.assistant", APP_DOWNLOAD_URL)
-    }
     @Test fun theImageFitsTheActualDrivenPathIncludingDetours() {
         val result = finished().resultSnapshot().copy(trail = listOf(Pose(-30f, -20f), Pose(25f, 35f)))
         val scene = result.scene()

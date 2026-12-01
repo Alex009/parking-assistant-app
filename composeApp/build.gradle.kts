@@ -68,6 +68,8 @@ android {
         versionName = "0.4.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+    // Keep every translation available when the system language changes offline.
+    bundle { language { enableSplit = false } }
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"

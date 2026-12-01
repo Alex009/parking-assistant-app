@@ -64,7 +64,7 @@ class TextFitDeviceTest {
                 scenario.onActivity { activity ->
                     activity.setContent {
                         MaterialTheme(colors = lightColors(primary = Mint, onSurface = Ink)) {
-                            ParkingResultDialog(fixture, Copy(language), {}, {})
+                            ParkingResultDialog(fixture, localizedCopy(language), {}, {})
                         }
                     }
                 }
@@ -95,13 +95,14 @@ class TextFitDeviceTest {
                 assertTrue("Missing action: $label",clicked)
                 InstrumentationRegistry.getInstrumentation().waitForIdleSync();SystemClock.sleep(300)
             }
+            val localCopy = localizedCopy(language)
             when(page) {
                 "navigation" -> listOf("nav-custom","nav-progress","nav-learn").forEach {tap(it)}
-                "settings" -> tap(if(ru) "Настройки и язык" else "Settings and language")
-                "dimensions" -> tap(if(ru) "Размеры" else "Dimensions")
-                "demo" -> { tap(if(ru) "Управление и подсказки" else "Driving options and hints");tap(if(ru) "Показать манёвр" else "Show maneuver") }
-                "hints" -> tap(if(ru) "Подсказки шагов" else "Step hints")
-                "driving-options" -> tap(if(ru) "Управление и подсказки" else "Driving options and hints")
+                "settings" -> tap(if(ru) "app-settings" else "app-settings")
+                "dimensions" -> tap(localCopy.t(TextKey.dimensions))
+                "demo" -> { tap(localCopy.t(TextKey.driving_options_and_hints));tap(localCopy.t(TextKey.show_maneuver)) }
+                "hints" -> tap(localCopy.t(TextKey.step_hints))
+                "driving-options" -> tap(localCopy.t(TextKey.driving_options_and_hints))
                 "parking-library","parking-library-empty" -> tap(if(ru) "Сохранённые парковки" else "Saved parkings")
                 "parking-save" -> tap(if(ru) "Сохранить" else "Save")
                 "parking-unsaved" -> {tap(if(ru) "Сохранённые парковки" else "Saved parkings");tap(if(ru) "Новая парковка" else "New parking")}
@@ -131,10 +132,12 @@ class TextFitDeviceTest {
                         val tooWide=(0 until result.lineCount).any { result.getLineRight(it)-result.getLineLeft(it)>result.size.width+1f }
                         val clipped=result.multiParagraph.didExceedMaxLines || result.multiParagraph.height>result.size.height+1f ||
                             (0 until result.lineCount).any { result.isLineEllipsized(it) }
-                        if(tooWide || clipped) problems += "Overflow: $text (${result.size}, ${result.lineCount} lines)"
+                        if(tooWide || clipped) problems += "Overflow: $text (${result.size}, ${result.lineCount} lines, " +
+                            "paragraphHeight=${result.multiParagraph.height}, maxLines=${result.multiParagraph.didExceedMaxLines}, " +
+                            "lineWidths=${(0 until result.lineCount).map { result.getLineRight(it)-result.getLineLeft(it) }})"
                         if(page=="settings" && node.config.getOrNull(SemanticsProperties.TestTag)=="settings-heading" && node.boundsInWindow.height+1f<result.size.height)
                             problems += "Clipped settings heading"
-                        if(page=="completion" && text==(if(ru) "Получилось!" else "You parked it!") && node.boundsInWindow.height+1f<result.size.height)
+                        if(page=="completion" && node.config.getOrNull(SemanticsProperties.TestTag)=="result-heading" && node.boundsInWindow.height+1f<result.size.height)
                             problems += "Clipped result heading"
                         if(page=="completion" && node.config.getOrNull(SemanticsProperties.TestTag)=="result-score" && node.boundsInWindow.height+1f<result.size.height)
                             problems += "Clipped result score"

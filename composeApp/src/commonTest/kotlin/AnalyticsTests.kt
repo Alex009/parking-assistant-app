@@ -60,7 +60,7 @@ class AnalyticsTests {
         s.reset(); finish(s); assertEquals(1, sink.events.count { it.name == "level_end" })
     }
     @Test fun customAndDailyContextsNeverContainUserContentOrChangingDates() {
-        val draft = ParkingDraft.preset(0).lesson().copy(id = "custom-123456", en = "Private parking", ru = "Секретное место")
+        val draft = ParkingDraft.preset(0).lesson().copy(id = "custom-123456", title = LiteralText("Private parking"))
         val c = draft.analyticsContext()
         assertEquals("custom", c.strings["level_name"])
         assertFalse(c.toString().contains("123456")); assertFalse(c.toString().contains("Private"))
