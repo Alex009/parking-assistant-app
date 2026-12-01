@@ -2,7 +2,7 @@
 "a_fresh_starting_point_can_you_park_without_hints" = "A fresh starting point. Can you park without hints?";
 "a_little_more_precision" = "A little more precision";
 "a_new_layout_watch_the_corners_and_take_your" = "A new layout. Watch the corners and take your time.";
-"a_rehearsal_of_your_layout_using_approximate_measurements" = "A rehearsal of your layout, using approximate measurements.";
+"a_rehearsal_of_your_layout_using_approximate_measurements" = "Practice parking in your layout, using approximate measurements.";
 "a_tighter_space" = "A tighter space";
 "action_continue" = "Continue";
 "add" = "Add";
@@ -131,7 +131,7 @@
 "link_copied" = "Link copied";
 "m" = "m";
 "make_room_to_turn_then_straighten_up" = "Make room to turn, then straighten up.";
-"manual" = "Manual";
+"manual" = "Start";
 "mountain_town" = "Mountain town";
 "move_forward_with_the_wheels_straight" = "Move forward with the wheels straight";
 "move_the_car_or_the_target_to_try_a" = "Move the car or the target to try a maneuver.";
@@ -144,7 +144,7 @@
 "next_stop" = "Next stop";
 "next_ten_new_parking_challenges" = "Next: %1$@. Ten new parking challenges.";
 "no_contacts_great_parking" = "No contacts. Great parking!";
-"no_path_found_in_this_search_try_adjusting_the" = "No path found in this search. Try adjusting the layout, or rehearse manually.";
+"no_path_found_in_this_search_try_adjusting_the" = "No path found. Adjust the layout or try parking yourself.";
 "normal_pace" = "Normal pace";
 "object_angle" = "Object angle";
 "object_direction" = "Object direction";
@@ -189,7 +189,7 @@
 "rear_left" = "Rear left";
 "rear_right" = "Rear right";
 "recreate_my_parking_situation" = "Recreate my parking situation";
-"rehearse" = "Rehearse";
+"rehearse" = "Practice";
 "release_to_finish" = "Release to finish ✓";
 "remove_selected_obstacle" = "Remove selected obstacle";
 "repeat_a_maneuver_without_hints_you_can_always_turn" = "Repeat a maneuver without hints. You can always turn them back on.";

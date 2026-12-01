@@ -160,11 +160,11 @@
     <string name="saved_parkings">Saved parkings</string>
     <string name="new_parking">New parking</string>
     <string name="parking_layout">Parking layout</string>
-    <string name="manual">Manual</string>
-    <string name="rehearse">Rehearse</string>
+    <string name="manual">Start</string>
+    <string name="rehearse">Practice</string>
     <string name="plan">Plan</string>
     <string name="find_path">Find path</string>
-    <string name="no_path_found_in_this_search_try_adjusting_the">No path found in this search. Try adjusting the layout, or rehearse manually.</string>
+    <string name="no_path_found_in_this_search_try_adjusting_the">No path found. Adjust the layout or try parking yourself.</string>
     <string name="wall">+ Wall</string>
     <string name="post">+ Post</string>
     <string name="car_2">+ Car</string>
@@ -249,7 +249,7 @@
     <string name="reverse_wheel_right_until_you_face_the_bay">Reverse, wheel right, until you face the bay</string>
     <string name="reverse_wheel_left_until_you_face_the_bay">Reverse, wheel left, until you face the bay</string>
     <string name="keep_the_wheels_straight_and_hold_the_pedal_in">Keep the wheels straight and hold the pedal in R</string>
-    <string name="a_rehearsal_of_your_layout_using_approximate_measurements">A rehearsal of your layout, using approximate measurements.</string>
+    <string name="a_rehearsal_of_your_layout_using_approximate_measurements">Practice parking in your layout, using approximate measurements.</string>
     <string name="drive_forward_steering_left_watch_the_front_corner">Drive forward, steering left. Watch the front corner.</string>
     <string name="drive_forward_steering_right_to_straighten">Drive forward, steering right to straighten.</string>
     <string name="drive_forward_steering_right_watch_the_front_corner">Drive forward, steering right. Watch the front corner.</string>
