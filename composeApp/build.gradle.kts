@@ -9,6 +9,14 @@ plugins {
     alias(libs.plugins.composeCompiler)
 }
 
+// Diagnostic output is opt-in and stays under build/, outside the source tree.
+composeCompiler {
+    if (providers.gradleProperty("composeReports").orNull == "true") {
+        reportsDestination.set(layout.buildDirectory.dir("compose-reports"))
+        metricsDestination.set(layout.buildDirectory.dir("compose-reports"))
+    }
+}
+
 kotlin {
     androidTarget {
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
@@ -31,6 +39,7 @@ kotlin {
     sourceSets {
 
         androidMain.dependencies {
+            implementation(libs.androidx.profileinstaller)
             implementation(project.dependencies.platform(libs.firebase.bom))
             implementation(libs.firebase.analytics)
             implementation(compose.preview)
@@ -47,8 +56,9 @@ kotlin {
             implementation(libs.androidx.lifecycle.runtime.compose)
         }
         androidInstrumentedTest.dependencies {
+            implementation(libs.androidx.compose.ui.test)
             implementation(libs.androidx.test.junit)
-            implementation("androidx.test:runner:1.6.2")
+            implementation(libs.androidx.test.runner)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -77,7 +87,15 @@ android {
     }
     buildTypes {
         getByName("release") {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
+        create("benchmark") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".benchmark"
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
         }
     }
     val storePassword = providers.environmentVariable("PARKING_STORE_PASSWORD").orNull
@@ -95,6 +113,14 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+}
+
+// Reuse the provided client configuration in the isolated benchmark app.
+// Collection is deactivated in its manifest; no test events reach production reports.
+androidComponents.onVariants(androidComponents.selector().withBuildType("benchmark")) {
+    tasks.named<com.google.gms.googleservices.GoogleServicesTask>("processBenchmarkGoogleServices") {
+        applicationId.set("dev.icerock.parking.assistant")
     }
 }
 

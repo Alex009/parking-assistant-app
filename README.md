@@ -37,6 +37,7 @@ See [release instructions](docs/release.md) for signing. Do not replace or commi
 - [Text fitting and responsive layout](docs/ui-layout.md)
 - [Firebase analytics and retention reports](docs/analytics.md)
 - [System localization](docs/localization.md)
+- [UI benchmarks and Compose performance](docs/performance.md)
 
 ## Architecture
 

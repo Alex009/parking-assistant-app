@@ -33,20 +33,13 @@ private fun palette(theme: CityTheme): CityPalette {
     }
 }
 
-internal fun Modifier.cachedCityLayer(): Modifier = graphicsLayer {
-    // Bound the cache area on large screens. Oversized maps keep vector
-    // rendering rather than requesting textures beyond older GPUs' limits.
-    compositingStrategy = if (size.width <= 4096f && size.height <= 4096f && size.width * size.height <= 2_097_152f)
-        CompositingStrategy.Offscreen else CompositingStrategy.Auto
-}
-
 /** Same seeded illustration is used at full size and in the user's city atlas. */
 @Composable fun CityScenery(district: CityDistrict, modifier: Modifier = Modifier, scores: List<Int> = emptyList(), carProgress: () -> Float? = { null }) {
     val scenery = remember(district, scores) {
         // Retain the vector commands and let the renderer cache this static layer.
         // Replaying all paths still overloads older GPUs even without recomposition.
         // Size/district/score changes redraw the vectors at the current resolution.
-        Modifier.cachedCityLayer().drawBehind {
+        Modifier.cachedDrawingLayer().drawBehind {
             val factor = size.width / CITY_WIDTH
             clipRect { scale(factor, factor, Offset.Zero) { drawCity(district, scores) } }
         }

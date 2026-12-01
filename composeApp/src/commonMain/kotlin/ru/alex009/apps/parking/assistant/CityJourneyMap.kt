@@ -16,6 +16,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.window.*
@@ -32,7 +33,7 @@ import androidx.compose.ui.window.*
     val position = animateFloatAsState(if(arrived) target else starting, tween(1300,easing=FastOutSlowInEasing), label="city-car")
     // Cache the complete map while scrolling, including the rounded stop controls
     // and gradient. The car can still invalidate drawing without recomposition.
-    BoxWithConstraints(modifier.fillMaxWidth().cachedCityLayer()
+    BoxWithConstraints(modifier.fillMaxWidth().cachedDrawingLayer()
         .clip(RoundedCornerShape(24.dp)).background(Color(0xFFE6E3CE))) {
         val stopSize=cityStopSize(copy)
         val half=stopSize.value/2
@@ -86,7 +87,7 @@ import androidx.compose.ui.window.*
                     }
                     IconButton(onClick=close) { Icon(Icons.Default.Close,copy.t(T.close_city)) }
                 }
-                LazyVerticalGrid(columns=GridCells.Adaptive(145.dp),modifier=Modifier.weight(1f),contentPadding=PaddingValues(16.dp),
+                LazyVerticalGrid(columns=GridCells.Adaptive(145.dp),modifier=Modifier.weight(1f).testTag("city-atlas"),contentPadding=PaddingValues(16.dp),
                     horizontalArrangement=Arrangement.spacedBy(12.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
                     items((0..p.chapter).reversed().toList(),key={it}) { chapter ->
                         val district=remember(chapter) { generateCityDistrict(chapter) }

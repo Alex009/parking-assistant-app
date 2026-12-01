@@ -1,0 +1,102 @@
+{
+  "verifiedOn": "2026-12-01",
+  "unitTests": {
+    "passed": 52,
+    "failures": 0
+  },
+  "composeUiTests": {
+    "passed": 4,
+    "visualComparisonStates": 12
+  },
+  "featureUiTests": {
+    "passed": 4,
+    "features": [
+      "saved_parkings",
+      "result_sharing",
+      "parking_links",
+      "localization"
+    ]
+  },
+  "compositionProbe": {
+    "poseUpdates": 60,
+    "compositionChanges": 0,
+    "changedPixelSamples": 5847
+  },
+  "editorProbe": {
+    "cameraCompositionChanges": 2
+  },
+  "layouts": [
+    {
+      "configuration": "large-font",
+      "language": "en",
+      "page": "driving",
+      "passed": true
+    },
+    {
+      "configuration": "large-font",
+      "language": "en",
+      "page": "demo",
+      "passed": true
+    },
+    {
+      "configuration": "large-font",
+      "language": "ru",
+      "page": "driving",
+      "passed": true
+    },
+    {
+      "configuration": "large-font",
+      "language": "ru",
+      "page": "demo",
+      "passed": true
+    },
+    {
+      "configuration": "large-font",
+      "language": "ar",
+      "page": "driving",
+      "passed": true
+    },
+    {
+      "configuration": "large-font",
+      "language": "ar",
+      "page": "demo",
+      "passed": true
+    },
+    {
+      "configuration": "landscape",
+      "language": "ru",
+      "page": "driving",
+      "passed": true
+    },
+    {
+      "configuration": "landscape",
+      "language": "ru",
+      "page": "completion",
+      "passed": true
+    },
+    {
+      "configuration": "landscape",
+      "language": "ar",
+      "page": "driving",
+      "passed": true
+    },
+    {
+      "configuration": "landscape",
+      "language": "ar",
+      "page": "completion",
+      "passed": true
+    }
+  ],
+  "debugApkSha256": "f9dd16b373d641b961bc161d6af8380c536e469982e3df0461bfe1384270f273",
+  "androidReleaseApkAndAabBuilt": true,
+  "iosSimulatorAppBuilt": true,
+  "androidLintErrors": 0,
+  "benchmarkActivityAbsentFromProductionManifest": true,
+  "physicalReleaseInstall": {
+    "model": "LG K200",
+    "existingDataRetained": true,
+    "mainActivityResumed": true,
+    "debuggable": false,
+    "reviewApkSha256": "7ca5766448cb5db0a89f7c0365623cc3de90479986249e2f9c6500e1a4e6c645"
+  }
+}

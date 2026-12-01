@@ -41,7 +41,9 @@ fun App(startLesson: String? = null, startPage: String? = null) {
     var progress by remember { mutableStateOf(LearningProgress.decode(readPreference("progress"))) }
     var page by remember { mutableStateOf(startPage ?: "learn") }
     var libraryRevision by remember { mutableStateOf(0) }
-    var selected by remember { mutableStateOf((campaignIndex(startLesson.orEmpty())?.let { campaignLesson(it) } ?: lessons().find { it.id == startLesson })?.let { it to true }) }
+    var selected by remember { mutableStateOf(startLesson?.let { id ->
+        (campaignIndex(id)?.let { campaignLesson(it) } ?: lessons().find { it.id == id })?.let { it to true }
+    }) }
     var selectedSource by remember { mutableStateOf("launch") }
     var analyticsEnabled by remember { mutableStateOf(Analytics.enabled) }
     fun openTracked(lesson: Lesson, hints: Boolean, source: String) {
@@ -173,7 +175,7 @@ fun App(startLesson: String? = null, startPage: String? = null) {
         Column(Modifier.weight(1f).padding(start = 10.dp)) {
             ActionLabel("Parking Coach", "Parking", fontSize=17.sp)
         }
-        if(onCity != null) IconButton(onClick = onCity) { Icon(Icons.Default.Place, copy.t(T.my_city), tint = Mint) }
+        if(onCity != null) IconButton(onClick = onCity, modifier = Modifier.testTag("open-city")) { Icon(Icons.Default.Place, copy.t(T.my_city), tint = Mint) }
         IconButton(onClick = onSettings, modifier = Modifier.testTag("app-settings")) { Icon(Icons.Default.Settings, copy.t(T.settings_and_language), tint = Muted) }
     }
 }

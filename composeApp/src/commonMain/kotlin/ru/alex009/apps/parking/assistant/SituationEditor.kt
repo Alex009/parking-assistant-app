@@ -38,7 +38,9 @@ import kotlin.math.*
     val unsavedChanges = if (saved != null) saved.draft != draft else draft != freshDraft
     val lesson = remember(draft, saved) { saved?.copy(draft = draft)?.lesson() ?: draft.lesson() }
     var frame by remember { mutableStateOf(lesson) }
-    val canvasLesson = lesson.copy(minX=frame.minX, minY=frame.minY, maxX=frame.maxX, maxY=frame.maxY)
+    val canvasLesson = remember(lesson, frame) {
+        lesson.copy(minX=frame.minX, minY=frame.minY, maxX=frame.maxX, maxY=frame.maxY)
+    }
     var camera by remember { mutableStateOf(MapCamera.fit(lesson)) }
     var selected by remember { mutableStateOf(-1) }
     var rotation by remember { mutableStateOf(false) }
@@ -69,7 +71,6 @@ import kotlin.math.*
     if (pendingAction != null && !saving) AnalyticsScreen("unsaved_changes")
     LaunchedEffect(showSaved) { if (showSaved) Analytics.feature("saved_parkings", "open") }
     val current by rememberUpdatedState(draft)
-    val currentCamera by rememberUpdatedState(camera)
     val currentLesson by rememberUpdatedState(canvasLesson)
     fun persistWorking() {
         writePreference("customDraft", draft.encode())
@@ -109,13 +110,13 @@ import kotlin.math.*
         Box(modifier.padding(horizontal=10.dp).clip(Rounded).onSizeChanged { mapSize=it }) {
             var dragged by remember { mutableStateOf<Int?>(null) }
             fun hit(at:Offset):Int? {
-                val p=mapTransform(currentLesson,mapSize.width.toFloat(),mapSize.height.toFloat(),currentCamera).world(at.x,at.y)
+                val p=mapTransform(currentLesson,mapSize.width.toFloat(),mapSize.height.toFloat(),camera).world(at.x,at.y)
                 if(inside(p,footprint(current.initial,current.vehicle))) return -1
                 current.barriers.indices.reversed().firstOrNull { inside(p,current.barriers[it].polygon) }?.let {return it}
                 if(inside(p,currentLesson.goal.polygon())) return -2
                 return null
             }
-            ParkingMap(canvasLesson,draft.initial,0f,false,selected=selected,camera=camera,
+            ParkingMap(canvasLesson,draft.initial,0f,false,selected=selected,cameraProvider={camera},
                 modifier=Modifier.fillMaxSize().semantics {
                     contentDescription=copy.t(T.editable_parking_layout_select_objects_on_the_map_or)
                     customActions=current.barriers.mapIndexed { i,b -> CustomAccessibilityAction(copy.t(T.select_obstacle, i+1)) {selected=i;true} }
@@ -123,12 +124,12 @@ import kotlin.math.*
                 .pointerInput(Unit) {
                     detectDragGestures(onDragStart={dragged=hit(it);dragged?.let {item->selected=item}},onDragEnd={dragged=null},onDragCancel={dragged=null}) {event,amount->
                         event.consume()
-                        val t=mapTransform(currentLesson,mapSize.width.toFloat(),mapSize.height.toFloat(),currentCamera)
+                        val t=mapTransform(currentLesson,mapSize.width.toFloat(),mapSize.height.toFloat(),camera)
                         val dx=amount.x/t.scale;val dy=amount.y/t.scale;val d=current
                         when(val item=dragged) {
                             -1->update(d.copy(initial=d.initial.copy(x=(d.initial.x+dx).coerceIn(-60f,60f),y=(d.initial.y+dy).coerceIn(-60f,60f))))
                             -2->update(d.copy(target=d.target.copy(x=(d.target.x+dx).coerceIn(-60f,60f),y=(d.target.y+dy).coerceIn(-60f,60f))))
-                            null->camera=currentCamera.copy(x=currentCamera.x-dx,y=currentCamera.y-dy)
+                            null->camera=camera.copy(x=camera.x-dx,y=camera.y-dy)
                             else->if(item in d.barriers.indices)update(d.copy(barriers=d.barriers.mapIndexed {i,x->if(i==item)x.copy(x=(x.x+dx).coerceIn(-60f,60f),y=(x.y+dy).coerceIn(-60f,60f))else x}))
                         }
                     }

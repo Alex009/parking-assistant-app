@@ -1,0 +1,214 @@
+{
+  "protocol": 1,
+  "context": {
+    "build": {
+      "brand": "lge",
+      "device": "k6b",
+      "fingerprint": "lge/k6b_global_com/k6b:6.0.1/MXB48T/1633311003a26:user/release-keys",
+      "id": "MXB48T",
+      "model": "LG-K200",
+      "type": "user",
+      "version": {
+        "codename": "REL",
+        "sdk": 23
+      }
+    },
+    "cpuCoreCount": 4,
+    "cpuLocked": true,
+    "cpuMaxFreqHz": 1267200000,
+    "memTotalBytes": 1476575232,
+    "sustainedPerformanceModeEnabled": false,
+    "artMainlineVersion": -1,
+    "osCodenameAbbreviated": "M",
+    "compilationMode": "speed",
+    "payload": {}
+  },
+  "screen": {
+    "size": "Physical size: 720x1280",
+    "density": "Physical density: 320",
+    "fontScale": "0.85"
+  },
+  "apkSha256": "ab9c2f8934324d31f6d038fd56d62b77c95ec0044f319a41ca3d055583278ecf",
+  "runnerApkSha256": "9a303c754d9761f4cb561712f4717519e3c67bd27ce56ea923831662ffd4b15e",
+  "uiTestsPassed": 6,
+  "summary": {
+    "coldStartup": {
+      "iterations": 3,
+      "metrics": {
+        "timeToInitialDisplayMs": {
+          "minimum": 1898.660578,
+          "maximum": 1898.660578,
+          "median": 1898.660578,
+          "coefficientOfVariation": 0.0,
+          "validSamples": 1
+        }
+      },
+      "thermalThrottleSleepSeconds": 0
+    },
+    "demonstration": {
+      "iterations": 3,
+      "metrics": {
+        "frameCount": {
+          "minimum": 197.0,
+          "maximum": 205.0,
+          "median": 202.0,
+          "coefficientOfVariation": 0.020073436511559836,
+          "validSamples": 3
+        },
+        "frameDurationCpuMs": {
+          "P50": 18.279739,
+          "P90": 25.300816800000003,
+          "P95": 30.80415845000001,
+          "P99": 70.83432576000014,
+          "validSamples": 604
+        }
+      },
+      "thermalThrottleSleepSeconds": 0
+    },
+    "editorPanAndZoom": {
+      "iterations": 3,
+      "metrics": {
+        "frameCount": {
+          "minimum": 103.0,
+          "maximum": 105.0,
+          "median": 104.0,
+          "coefficientOfVariation": 0.009615384615384616,
+          "validSamples": 3
+        },
+        "frameDurationCpuMs": {
+          "P50": 27.3818755,
+          "P90": 38.75947160000002,
+          "P95": 41.986041799999995,
+          "P99": 46.98948534999998,
+          "validSamples": 312
+        }
+      },
+      "thermalThrottleSleepSeconds": 0
+    },
+    "drivingWithGuidance": {
+      "iterations": 3,
+      "metrics": {
+        "frameCount": {
+          "minimum": 221.0,
+          "maximum": 228.0,
+          "median": 222.0,
+          "coefficientOfVariation": 0.016926701477795153,
+          "validSamples": 3
+        },
+        "frameDurationCpuMs": {
+          "P50": 17.146063,
+          "P90": 28.057531,
+          "P95": 33.664453,
+          "P99": 42.3840369,
+          "validSamples": 671
+        }
+      },
+      "thermalThrottleSleepSeconds": 0
+    },
+    "journeyScroll": {
+      "iterations": 3,
+      "metrics": {
+        "frameCount": {
+          "minimum": 162.0,
+          "maximum": 167.0,
+          "median": 164.0,
+          "coefficientOfVariation": 0.01531406579162424,
+          "validSamples": 3
+        },
+        "frameDurationCpuMs": {
+          "P50": 13.91526,
+          "P90": 18.5981458,
+          "P95": 21.050071399999997,
+          "P99": 24.94521036,
+          "validSamples": 493
+        }
+      },
+      "thermalThrottleSleepSeconds": 0
+    },
+    "atlasScroll": {
+      "iterations": 3,
+      "metrics": {
+        "frameCount": {
+          "minimum": 153.0,
+          "maximum": 164.0,
+          "median": 155.0,
+          "coefficientOfVariation": 0.037242364049252,
+          "validSamples": 3
+        },
+        "frameDurationCpuMs": {
+          "P50": 16.2459065,
+          "P90": 24.6115789,
+          "P95": 30.48305234999998,
+          "P99": 294.81076040000005,
+          "validSamples": 472
+        }
+      },
+      "thermalThrottleSleepSeconds": 0
+    }
+  },
+  "rawArtifacts": "store/raw/performance/optimized",
+  "batteryBefore": "Current Battery Service state:\r\n  AC powered: true\r\n  USB powered: false\r\n  Wireless powered: false\r\n  Max charging current: 1500000\r\n  status: 5\r\n  health: 2\r\n  present: true\r\n  level: 100\r\n  scale: 100\r\n  voltage: 4116\r\n  temperature: 350\r\n  technology:",
+  "batteryAfter": "Current Battery Service state:\r\n  AC powered: true\r\n  USB powered: false\r\n  Wireless powered: false\r\n  Max charging current: 1500000\r\n  status: 5\r\n  health: 2\r\n  present: true\r\n  level: 100\r\n  scale: 100\r\n  voltage: 4335\r\n  temperature: 346\r\n  technology:",
+  "comparison": {
+    "coldStartup": {
+      "metric": "timeToInitialDisplayMs",
+      "percentile": "median",
+      "before": 1914.2585775,
+      "after": 1898.660578,
+      "changePercent": -0.8148324204126478,
+      "regressionLimit": 2542.823221875,
+      "passed": null,
+      "enoughSamplesForGate": false
+    },
+    "demonstration": {
+      "metric": "frameDurationCpuMs",
+      "percentile": "P95",
+      "before": 71.11273234999996,
+      "after": 30.80415845000001,
+      "changePercent": -56.68263975797011,
+      "regressionLimit": 90.89091543749996,
+      "passed": true,
+      "enoughSamplesForGate": true
+    },
+    "editorPanAndZoom": {
+      "metric": "frameDurationCpuMs",
+      "percentile": "P95",
+      "before": 93.65531239999999,
+      "after": 41.986041799999995,
+      "changePercent": -55.16961000495259,
+      "regressionLimit": 119.06914049999997,
+      "passed": true,
+      "enoughSamplesForGate": true
+    },
+    "drivingWithGuidance": {
+      "metric": "frameDurationCpuMs",
+      "percentile": "P95",
+      "before": 46.9335666,
+      "after": 33.664453,
+      "changePercent": -28.272118573660666,
+      "regressionLimit": 60.66695825,
+      "passed": true,
+      "enoughSamplesForGate": true
+    },
+    "journeyScroll": {
+      "metric": "frameDurationCpuMs",
+      "percentile": "P95",
+      "before": 20.083446549999998,
+      "after": 21.050071399999997,
+      "changePercent": 4.813042659752043,
+      "regressionLimit": 27.104308187499996,
+      "passed": true,
+      "enoughSamplesForGate": true
+    },
+    "atlasScroll": {
+      "metric": "frameDurationCpuMs",
+      "percentile": "P95",
+      "before": 36.58838,
+      "after": 30.48305234999998,
+      "changePercent": -16.686520829837292,
+      "regressionLimit": 47.735475,
+      "passed": true,
+      "enoughSamplesForGate": true
+    }
+  }
+}

@@ -69,14 +69,14 @@ import kotlinx.coroutines.*
         MapPanel(lesson, session, copy, modifier, onHints = ::openHints) {
             Box(Modifier.align(Alignment.TopEnd).padding(8.dp)) {
                 Surface(color = Ink.copy(alpha = .94f), shape = CircleShape) {
-                    IconButton(onClick={options=true}) {Icon(Icons.Default.MoreVert,copy.t(T.driving_options_and_hints),tint=Color.White)}
+                    IconButton(onClick={options=true}, modifier=Modifier.testTag("driving-options")) {Icon(Icons.Default.MoreVert,copy.t(T.driving_options_and_hints),tint=Color.White)}
                 }
                 DropdownMenu(expanded=options,onDismissRequest={options=false}) {
                     Text(copy.title(lesson), Modifier.widthIn(max = 260.dp).padding(16.dp), fontWeight = FontWeight.Bold)
                     DropdownMenuItem(onClick={options=false;onBack()}) {Text(copy.t(if (lesson.custom) T.back_to_editor else T.back_to_lessons))}
                     Divider()
                     DropdownMenuItem(onClick={options=false;openHints()}) {Text(copy.t(T.step_hints))}
-                    DropdownMenuItem(onClick={options=false;if(lesson.steps.isNotEmpty())session.demo()else onEdit?.invoke()}) {Text(copy.t(if (lesson.steps.isNotEmpty()) T.show_maneuver else T.edit_layout))}
+                    DropdownMenuItem(onClick={options=false;if(lesson.steps.isNotEmpty())session.demo()else onEdit?.invoke()}, modifier=Modifier.testTag("show-demonstration")) {Text(copy.t(if (lesson.steps.isNotEmpty()) T.show_maneuver else T.edit_layout))}
                     DropdownMenuItem(onClick={options=false;session.hints=!session.hints;telemetry.action(if(session.hints) "guidance_on" else "guidance_off")}) {Text(copy.t(if (session.hints) T.turn_hints_off else T.turn_hints_on))}
                     DropdownMenuItem(onClick={options=false;session.undo()},enabled=session.distance>0||session.contact||session.boundary) {Text(copy.t(T.rewind))}
                     DropdownMenuItem(onClick={options=false;session.slow=!session.slow;telemetry.action(if(session.slow) "precision_on" else "precision_off")}) {Text(copy.t(if (session.slow) T.normal_pace else T.precision_pace))}
@@ -198,24 +198,27 @@ import kotlinx.coroutines.*
     }
 }
 
-@Composable private fun MapPanel(lesson: Lesson, s: DriveSession, copy: Copy, modifier: Modifier,
+@Composable internal fun MapPanel(lesson: Lesson, s: DriveSession, copy: Copy, modifier: Modifier,
     onHints: () -> Unit, menu: @Composable BoxScope.() -> Unit) {
     var camera by remember(lesson.id) { mutableStateOf(MapCamera.fit(lesson)) }
     var pixels by remember { mutableStateOf(IntSize(1, 1)) }
     var turningPointVisible by remember { mutableStateOf(false) }
+    val releaseToFinish by remember(s) { derivedStateOf {
+        s.lesson.goal.contains(s.pose) && !s.demonstration && s.distance > .5f
+    } }
     LaunchedEffect(s.checkpoint) {
         turningPointVisible = s.checkpoint
         if (s.checkpoint) { delay(4000); turningPointVisible = false }
     }
     Box(modifier.clipToBounds().onSizeChanged { pixels = it }) {
-        ParkingMap(lesson, s.pose, s.steering, s.hints || s.demonstration, s.trail, s.contact,
-            camera = camera, modifier = Modifier.fillMaxSize().pointerInput(lesson.id) {
+        DrivingMap(lesson, s, s.hints || s.demonstration,
+            camera = { camera }, modifier = Modifier.fillMaxSize().pointerInput(lesson.id) {
                 detectTransformGestures { _, pan, zoom, _ ->
                     val t = mapTransform(lesson, pixels.width.toFloat(), pixels.height.toFloat(), camera)
                     s.analytics?.firstAction("map_gesture")
                     camera = camera.copy(x = camera.x - pan.x / t.scale, y = camera.y - pan.y / t.scale, zoom = (camera.zoom * zoom).coerceIn(.4f, 4f))
                 }
-            }, impact = s.impact?.point, description = copy.t(T.parking_map_your_car_is_mint_green_park_fully))
+            }, description = copy.t(T.parking_map_your_car_is_mint_green_park_fully))
         Surface(Modifier.align(Alignment.TopStart).padding(8.dp), color = Ink.copy(alpha = .94f), shape = CircleShape) {
             IconButton(onClick = onHints) {
                 Icon(Icons.Default.Info, copy.t(T.step_hints), tint = if (s.checkpoint) BrightMint else Color.White)
@@ -237,7 +240,7 @@ import kotlinx.coroutines.*
             shape = SmallRounded, colors = ButtonDefaults.textButtonColors(backgroundColor = Ink, contentColor = BrightMint)) {
             Text(copy.t(T.turning_point_step_hint), fontSize = 12.sp,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-        } else if (lesson.goal.contains(s.pose) && !s.demonstration && s.distance > .5f) Text(copy.t(T.release_to_finish), color = Ink, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+        } else if (releaseToFinish) Text(copy.t(T.release_to_finish), color = Ink, fontSize = 12.sp, fontWeight = FontWeight.Bold,
             modifier = Modifier.align(Alignment.BottomCenter).padding(start = 12.dp, end = 64.dp, bottom = 42.dp).clip(SmallRounded).background(BrightMint).padding(10.dp))
         menu()
     }

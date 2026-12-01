@@ -1,0 +1,152 @@
+{
+  "protocol": 1,
+  "context": {
+    "build": {
+      "brand": "lge",
+      "device": "k6b",
+      "fingerprint": "lge/k6b_global_com/k6b:6.0.1/MXB48T/1633311003a26:user/release-keys",
+      "id": "MXB48T",
+      "model": "LG-K200",
+      "type": "user",
+      "version": {
+        "codename": "REL",
+        "sdk": 23
+      }
+    },
+    "cpuCoreCount": 4,
+    "cpuLocked": true,
+    "cpuMaxFreqHz": 1267200000,
+    "memTotalBytes": 1476575232,
+    "sustainedPerformanceModeEnabled": false,
+    "artMainlineVersion": -1,
+    "osCodenameAbbreviated": "M",
+    "compilationMode": "speed",
+    "payload": {}
+  },
+  "screen": {
+    "size": "Physical size: 720x1280",
+    "density": "Physical density: 320",
+    "fontScale": "0.85"
+  },
+  "apkSha256": "525dc54492e7549f9359470e6f699b85193934a72acbd08f98834bab24eb82bf",
+  "runnerApkSha256": "9a303c754d9761f4cb561712f4717519e3c67bd27ce56ea923831662ffd4b15e",
+  "uiTestsPassed": 6,
+  "summary": {
+    "coldStartup": {
+      "iterations": 3,
+      "metrics": {
+        "timeToInitialDisplayMs": {
+          "minimum": 1907.344974,
+          "maximum": 1921.172181,
+          "median": 1914.2585775,
+          "coefficientOfVariation": 0.0051076233636832,
+          "validSamples": 2
+        }
+      },
+      "thermalThrottleSleepSeconds": 0
+    },
+    "demonstration": {
+      "iterations": 3,
+      "metrics": {
+        "frameCount": {
+          "minimum": 125.0,
+          "maximum": 130.0,
+          "median": 129.0,
+          "coefficientOfVariation": 0.020669932117692115,
+          "validSamples": 3
+        },
+        "frameDurationCpuMs": {
+          "P50": 52.232344,
+          "P90": 65.4421337,
+          "P95": 71.11273234999996,
+          "P99": 121.9876922600001,
+          "validSamples": 384
+        }
+      },
+      "thermalThrottleSleepSeconds": 0
+    },
+    "editorPanAndZoom": {
+      "iterations": 3,
+      "metrics": {
+        "frameCount": {
+          "minimum": 104.0,
+          "maximum": 105.0,
+          "median": 104.0,
+          "coefficientOfVariation": 0.0055337086503797995,
+          "validSamples": 3
+        },
+        "frameDurationCpuMs": {
+          "P50": 73.862709,
+          "P90": 87.9809846,
+          "P95": 93.65531239999999,
+          "P99": 102.55494999999999,
+          "validSamples": 313
+        }
+      },
+      "thermalThrottleSleepSeconds": 0
+    },
+    "drivingWithGuidance": {
+      "iterations": 3,
+      "metrics": {
+        "frameCount": {
+          "minimum": 292.0,
+          "maximum": 296.0,
+          "median": 295.0,
+          "coefficientOfVariation": 0.007072477914380972,
+          "validSamples": 3
+        },
+        "frameDurationCpuMs": {
+          "P50": 36.930406,
+          "P90": 43.980998400000004,
+          "P95": 46.9335666,
+          "P99": 56.77943261999998,
+          "validSamples": 883
+        }
+      },
+      "thermalThrottleSleepSeconds": 0
+    },
+    "journeyScroll": {
+      "iterations": 3,
+      "metrics": {
+        "frameCount": {
+          "minimum": 150.0,
+          "maximum": 156.0,
+          "median": 152.0,
+          "coefficientOfVariation": 0.02001124757622638,
+          "validSamples": 3
+        },
+        "frameDurationCpuMs": {
+          "P50": 14.3138025,
+          "P90": 17.4810931,
+          "P95": 20.083446549999998,
+          "P99": 22.892780980000005,
+          "validSamples": 458
+        }
+      },
+      "thermalThrottleSleepSeconds": 0
+    },
+    "atlasScroll": {
+      "iterations": 3,
+      "metrics": {
+        "frameCount": {
+          "minimum": 155.0,
+          "maximum": 163.0,
+          "median": 158.0,
+          "coefficientOfVariation": 0.025471335405424667,
+          "validSamples": 3
+        },
+        "frameDurationCpuMs": {
+          "P50": 16.0096615,
+          "P90": 24.884948,
+          "P95": 36.58838,
+          "P99": 307.1971565,
+          "validSamples": 476
+        }
+      },
+      "thermalThrottleSleepSeconds": 0
+    }
+  },
+  "rawArtifacts": "store/raw/performance/clean-reference",
+  "batteryBefore": "Current Battery Service state:\r\n  AC powered: true\r\n  USB powered: false\r\n  Wireless powered: false\r\n  Max charging current: 1500000\r\n  status: 5\r\n  health: 2\r\n  present: true\r\n  level: 100\r\n  scale: 100\r\n  voltage: 4342\r\n  temperature: 340\r\n  technology:",
+  "batteryAfter": "Current Battery Service state:\r\n  AC powered: true\r\n  USB powered: false\r\n  Wireless powered: false\r\n  Max charging current: 1500000\r\n  status: 5\r\n  health: 2\r\n  present: true\r\n  level: 100\r\n  scale: 100\r\n  voltage: 4116\r\n  temperature: 350\r\n  technology:"
+}

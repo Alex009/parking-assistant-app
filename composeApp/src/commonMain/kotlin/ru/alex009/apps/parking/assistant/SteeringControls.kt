@@ -1,6 +1,7 @@
 package ru.alex009.apps.parking.assistant
 
 import ru.alex009.apps.parking.assistant.TextKey as T
+import androidx.compose.ui.platform.testTag
 
 import androidx.compose.foundation.*
 import androidx.compose.animation.core.animateFloatAsState
@@ -29,10 +30,9 @@ fun wheelDragDelta(previous: Point, next: Point, cx: Float, cy: Float): Float {
     return angleDifference(atan2(next.y - cy, next.x - cx), atan2(previous.y - cy, previous.x - cx)) * 180f / PI.toFloat()
 }
 @Composable fun SteeringWheel(steering: Float, copy: Copy, size: Dp, handwheel: Float = 540f, enabled: Boolean = true, onSteer: (Float) -> Unit) {
-    val animated by animateFloatAsState(steering, animationSpec=tween(if(enabled) 0 else 350))
-    val displayed = if(enabled) steering else animated
+    val animated = animateFloatAsState(steering, animationSpec=tween(if(enabled) 0 else 350))
     val current by rememberUpdatedState(steering); val change by rememberUpdatedState(onSteer)
-    Canvas(Modifier.size(size).semantics {
+    Canvas(Modifier.size(size).testTag("steering-wheel").semantics {
         contentDescription = if(!enabled) copy.t(T.demonstrated_steering_wheel) else copy.t(T.steering_wheel_drag_around_the_rim_center_is_zero)
         stateDescription = copy.t(T.label_1,(steering * handwheel).roundToInt())
         if(enabled) {
@@ -42,20 +42,24 @@ fun wheelDragDelta(previous: Point, next: Point, cx: Float, cy: Float): Float {
             CustomAccessibilityAction(copy.t(T.turn_right)) { change((current + 1f / 6).coerceAtMost(1f)); true },
             CustomAccessibilityAction(copy.t(T.center_wheel)) { change(0f); true })
         }
-    }.pointerInput(enabled) {
+    }.pointerInput(enabled, handwheel) {
         if(!enabled) return@pointerInput
         var previous = Point(0f, 0f)
-        detectDragGestures(onDragStart = { previous = Point(it.x, it.y) }) { event, _ ->
+        var dragValue = 0f
+        detectDragGestures(onDragStart = { previous = Point(it.x, it.y); dragValue = current }) { event, _ ->
             event.consume(); val next = Point(event.position.x, event.position.y)
             val delta = wheelDragDelta(previous, next, this.size.width / 2f, this.size.height / 2f)
-            change((current + delta / handwheel).coerceIn(-1f, 1f)); previous = next
+            // Several pointer samples may arrive before the next composition.
+            // Accumulate the gesture locally rather than losing all but the last sample.
+            dragValue = (dragValue + delta / handwheel).coerceIn(-1f, 1f)
+            change(dragValue); previous = next
         }
     }) {
         val c = center; val r = min(this.size.width, this.size.height) * .41f
         drawCircle(Paper, r * 1.17f, c)
         // Fixed marker + rotating yellow stripe make zero position unambiguous.
         drawLine(Mint, Offset(c.x, c.y - r * 1.15f), Offset(c.x, c.y - r * 1.02f), 3.dp.toPx(), StrokeCap.Round)
-        rotate(displayed * handwheel, c) {
+        rotate((if(enabled) steering else animated.value) * handwheel, c) {
             drawCircle(Ink, r, c, style = Stroke(width = r * .16f))
             for (angle in listOf(0f, 120f, 240f)) rotate(angle, c) {
                 drawLine(Ink, c, Offset(c.x, c.y + r * .92f), r * .13f, StrokeCap.Round)
@@ -69,13 +73,16 @@ fun wheelDragDelta(previous: Point, next: Point, cx: Float, cy: Float): Float {
     val largeText=LocalDensity.current.fontScale>=1.5f
     Column(Modifier.fillMaxWidth().background(Color.White).padding(horizontal = 12.dp, vertical = 8.dp)) {
         if (s.demonstration) {
-            Slider(s.demoIndex, onValueChange = { s.demoPlaying = false; s.seek(it) }, onValueChangeFinished = { s.analytics?.action("demo_seek") }, valueRange = 0f..s.lesson.route.lastIndex.toFloat(), modifier = Modifier.semantics { contentDescription = copy.t(T.demonstration_timeline) })
+            val demoGear by remember(s) { derivedStateOf {
+                if(s.lesson.steps[s.lesson.route[s.demoIndex.toInt()].stage].distance<0) "R" else "D"
+            } }
+            DemonstrationTimeline(s, copy)
             if(largeText) {
                 Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)) {
                     SteeringWheel(s.steering,copy,120.dp,s.lesson.vehicle.maxHandwheelAngle,enabled=false) { }
                     Column(Modifier.weight(1f)) {
                         Text(steeringPosition(s.steering,copy,s.lesson.vehicle.maxHandwheelAngle),fontSize=11.sp,lineHeight=15.sp,fontWeight=FontWeight.Bold)
-                        Text(copy.t(T.gear, if(s.lesson.steps[s.lesson.route[s.demoIndex.toInt()].stage].distance<0) "R" else "D"),fontSize=11.sp,lineHeight=15.sp)
+                        Text(copy.t(T.gear, demoGear),fontSize=11.sp,lineHeight=15.sp)
                     }
                 }
                 TextButton(onClick={if(s.demoIndex>=s.lesson.route.lastIndex)s.seek(0f);s.demoPlaying=!s.demoPlaying;s.analytics?.action(if(s.demoPlaying) "demo_play" else "demo_pause")},Modifier.fillMaxWidth()) {
@@ -88,7 +95,7 @@ fun wheelDragDelta(previous: Point, next: Point, cx: Float, cy: Float): Float {
                     Text(steeringPosition(s.steering,copy,s.lesson.vehicle.maxHandwheelAngle),fontSize=11.sp,lineHeight=15.sp,color=Ink,fontWeight=FontWeight.Bold)
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         TextButton(onClick={if(s.demoIndex>=s.lesson.route.lastIndex)s.seek(0f);s.demoPlaying=!s.demoPlaying;s.analytics?.action(if(s.demoPlaying) "demo_play" else "demo_pause")}) {Text(copy.t(if (s.demoPlaying) T.pause else T.play),fontSize=12.sp)}
-                        Text(copy.t(T.gear, if(s.lesson.steps[s.lesson.route[s.demoIndex.toInt()].stage].distance<0) "R" else "D"),fontSize=11.sp,color=Muted)
+                        Text(copy.t(T.gear, demoGear),fontSize=11.sp,color=Muted)
                     }
                     Primary(copy.t(T.your_turn), compactText = copy.t(T.drive)) { s.reset() }
                 }
@@ -128,6 +135,12 @@ fun wheelDragDelta(previous: Point, next: Point, cx: Float, cy: Float): Float {
         }
     }
 }
+@Composable private fun DemonstrationTimeline(s: DriveSession, copy: Copy) {
+    Slider(s.demoIndex, onValueChange = { s.demoPlaying = false; s.seek(it) },
+        onValueChangeFinished = { s.analytics?.action("demo_seek") },
+        valueRange = 0f..s.lesson.route.lastIndex.toFloat(),
+        modifier = Modifier.testTag("demo-timeline").semantics { contentDescription = copy.t(T.demonstration_timeline) })
+}
 @Composable private fun Pedals(s: DriveSession, copy: Copy, height: Dp) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Pedal(copy.t(T.stop), false, s, Modifier.weight(1f).height(height))
@@ -152,7 +165,7 @@ fun steeringPosition(s: Float, copy: Copy, handwheel: Float = 540f): String {
     DisposableEffect(Unit) { onDispose { s.direction = 0; s.braking = false } }
     Button(onClick = { if (!accelerator) s.direction = 0 }, interactionSource = interactions,
         enabled = !accelerator || (!s.contact && !s.boundary && !s.complete),
-        modifier = modifier.semantics {
+        modifier = modifier.testTag(if (accelerator) "pedal-go" else "pedal-stop").semantics {
             contentDescription = label
             if (accelerator) customActions = listOf(CustomAccessibilityAction(label) { s.nudge(s.gear); true })
         }, colors = ButtonDefaults.buttonColors(backgroundColor = if (accelerator) Mint else Ink, contentColor = Color.White),

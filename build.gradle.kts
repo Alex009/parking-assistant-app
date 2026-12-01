@@ -1,4 +1,6 @@
 plugins {
+    alias(libs.plugins.androidTest) apply false
+    alias(libs.plugins.kotlinAndroid) apply false
     alias(libs.plugins.googleServices) apply false
     // this is necessary to avoid the plugins to be loaded multiple times
     // in each subproject's classloader

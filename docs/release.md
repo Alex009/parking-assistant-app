@@ -2,7 +2,7 @@
 
 ## Prepared outputs
 
-The Android application ID is unchanged. The app is entirely free and has no ads, purchases, remote telemetry or account requirements. Android minSdk is 23 (Android 6.0/6.0.1); compile/target SDK is 36. The existing upload keystore in the repository is unchanged.
+The Android application ID is unchanged. The app is entirely free and has no ads, purchases or account requirements; optional Firebase usage analytics can be disabled in Settings. Android minSdk is 23 (Android 6.0/6.0.1); compile/target SDK is 36. The existing upload keystore in the repository is unchanged.
 
 `release/parking-coach-0.4.0-review.apk` is a development-signed APK for a separate test device or emulator. It cannot update an installed production-signed copy; do not uninstall a real user's app just to test it.
 
@@ -38,6 +38,8 @@ The privacy policy source is `store/privacy-policy.html`. Host it at a public HT
 The listing describes the generated city with ten visual district themes, a moving car, a persistent city atlas, the ten-stop procedural journey, local layout editor with bounded route search, and visible multi-turn wheel/pedals. The app's application ID and installed-user update path are preserved. The simulator does not claim to find parking spaces or to replace practical driving instruction.
 
 ## Validation evidence
+
+Release builds now enable R8 optimization and resource shrinking. The isolated `benchmark` variant inherits those settings and uses a separate application ID; its fixture Activity is absent from the production manifest. Run the physical-device UI performance checks in [performance.md](performance.md) before changing rendering paths or benchmark baselines.
 
 See `docs/verification.md`, `docs/android-smoke-v4.json` and `docs/asset-validation.json`. Review on a physical device and use Play's pre-launch report before promoting a signed release. Population retention improvements are hypotheses until actual post-release measurement; no uplift has been claimed.
 
