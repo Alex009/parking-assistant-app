@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PKG = 'dev.icerock.parking.assistant'
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--serial', default='emulator-5554')
+parser.add_argument('--locale', choices=['en-US', 'ru-RU'])
+parser.add_argument('--panel', choices=['01-trajectories', '02-steps', '03-rewind', '04-your-spot'])
 args = parser.parse_args()
 if not args.serial.startswith('emulator-'):
     parser.error('Only a dedicated test emulator is supported; its app data is cleared.')
@@ -49,6 +51,8 @@ def start(language, page=None, lesson=None):
 
 
 def capture(locale, name):
+    if args.panel and args.panel != name:
+        return
     target = ROOT/'store/sources/0.4.0/android'/locale
     target.mkdir(parents=True, exist_ok=True)
     time.sleep(.4)
@@ -66,6 +70,8 @@ adb('shell', 'am', 'broadcast', '-a', 'com.android.systemui.demo', '-e', 'comman
 adb('shell', 'am', 'broadcast', '-a', 'com.android.systemui.demo', '-e', 'command', 'battery', '-e', 'level', '100', '-e', 'plugged', 'false')
 adb('shell', 'am', 'broadcast', '-a', 'com.android.systemui.demo', '-e', 'command', 'network', '-e', 'wifi', 'show', '-e', 'level', '4')
 for language, locale in [('en', 'en-US'), ('ru', 'ru-RU')]:
+    if args.locale and args.locale != locale:
+        continue
     adb('shell', 'pm', 'clear', PKG)
     adb('shell', 'run-as', PKG, 'mkdir', '-p', 'shared_prefs')
     adb('shell', 'run-as', PKG, 'sh', '-c', "'cat > shared_prefs/parking_coach.xml'",
@@ -81,16 +87,25 @@ for language, locale in [('en', 'en-US'), ('ru', 'ru-RU')]:
         a, b, c, d = bounds('GO' if language == 'en' else 'ГАЗ')
         adb('shell', 'input', 'swipe', str((a+c)//2), str((b+d)//2), str((a+c)//2), str((b+d)//2), str(milliseconds))
 
-    start(language, lesson='parallel')
-    full_right(); drive(2000)
-    assert not any(n.get('content-desc') in ('Demonstration timeline', 'Ход демонстрации') for n in nodes()), 'Normal training must have no demo timeline'
-    capture(locale, '01-trajectories')
-    drive(4000)
-    tap('Step hints' if language == 'en' else 'Подсказки шагов')
-    capture(locale, '02-steps')
-    start(language, lesson='first-move')
-    full_right(); drive(10000)
-    rewind = 'Rewind' if language == 'en' else 'Откатить попытку'
-    bounds(rewind); capture(locale, '03-rewind'); tap(rewind)
-    start(language, page='custom'); capture(locale, '04-your-spot')
-    print('Captured four normal-practice screens:', locale, flush=True)
+    if args.panel in (None, '01-trajectories', '02-steps'):
+        start(language, lesson='parallel')
+        full_right(); drive(2000)
+        assert not any(n.get('content-desc') in ('Demonstration timeline', 'Ход демонстрации') for n in nodes()), 'Normal training must have no demo timeline'
+        capture(locale, '01-trajectories')
+        if args.panel != '01-trajectories':
+            drive(2000)
+            # Keep the native checkpoint hint visible without opening its dialog.
+            # One UI dump avoids spending the hint's four-second lifetime on checks.
+            visible = nodes()
+            hint = 'Turning point · step hint' if language == 'en' else 'Точка поворота · подсказка шага'
+            assert any(n.get('text') == hint for n in visible), 'Steering-change checkpoint must be visible'
+            assert not any(n.get('text') in ('Back to driving', 'К движению') for n in visible), 'Step capture must have no hint dialog'
+            capture(locale, '02-steps')
+    if args.panel in (None, '03-rewind'):
+        start(language, lesson='first-move')
+        full_right(); drive(10000)
+        rewind = 'Rewind' if language == 'en' else 'Откатить попытку'
+        bounds(rewind); capture(locale, '03-rewind'); tap(rewind)
+    if args.panel in (None, '04-your-spot'):
+        start(language, page='custom'); capture(locale, '04-your-spot')
+    print('Captured normal-practice screens:', locale, args.panel or 'all four', flush=True)

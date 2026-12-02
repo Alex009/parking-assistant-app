@@ -12,7 +12,8 @@
     ],
     "densityDpi": 420,
     "fontScale": 1,
-    "captureScript": "scripts/capture_store_android.py"
+    "captureScript": "scripts/capture_store_android.py",
+    "stepsCapture": "Native steering-change checkpoint during normal practice; parking scene and inline step hint visible, with no menus or dialogs."
   },
   "iphone": {
     "device": "iPhone 17 Pro Max simulator",

@@ -3,7 +3,18 @@
   "android": {
     "command": "python3 scripts/capture_store_android.py",
     "result": "Passed",
-    "captures": 8
+    "captures": 8,
+    "targetedRecapture": {
+      "checkedOn": "2026-12-02",
+      "command": "python3 scripts/capture_store_android.py --serial emulator-5554 --locale ru-RU --panel 02-steps",
+      "result": "Passed",
+      "captures": 1,
+      "checks": [
+        "Native steering-change checkpoint hint is visible",
+        "Hint dialog is closed",
+        "Captured PNG visually reviewed: parking scene, steering wheel and pedals are visible without menus or dialogs"
+      ]
+    }
   },
   "nativeResumption": [
     {
