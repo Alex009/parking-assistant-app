@@ -6,6 +6,7 @@ import json
 import os
 import subprocess
 from pathlib import Path
+from render_feature_graphics import render_selected_feature
 
 ROOT = Path(__file__).resolve().parents[1]
 TMP = ROOT/'.local/store-render'
@@ -102,15 +103,8 @@ def main():
     for locale in COPY:
         images = ROOT/'store/listings'/locale/'images'
         magick(ROOT/'store/graphics/icon-512.png', '-alpha', 'off', '-strip', png(images/'icon.png'))
-        # Feature graphic: a genuine crop of the normal-training map, no invented paths.
-        source = ROOT/'store/sources/0.4.0/android'/locale/'01-trajectories.png'
-        crop = TMP/f'feature-map-{locale}.png'
-        magick(source, '-crop', '900x1200+100+260', '+repage', '-resize', '430x410', crop)
-        cw, ch = dimensions(crop)
-        lines = ('Увидь траектории.', 'Пойми парковку.') if locale == 'ru-RU' else ('See the trajectories.', 'Understand parking.')
-        magick('-size', '1024x500', 'xc:#172F40', '-font', BOLD, '-fill', '#F3F6F8', '-pointsize', '20', '-annotate', '+48+76', 'PARKING COACH',
-            '-pointsize', min(fit(t, 43, 560) for t in lines), '-annotate', '+48+220', lines[0], '-fill', '#5CE0BB', '-annotate', '+48+280', lines[1],
-            crop, '-geometry', f'+{1000-cw}+{(500-ch)//2}', '-compose', 'Over', '-composite', '-alpha', 'off', '-strip', png(images/'featureGraphic.png'))
+        # Selected native-art composition; shared with its standalone renderer.
+        render_selected_feature(locale, images/'featureGraphic.png')
     icon = ROOT/'store/app-store/icon-1024.png'
     icon.parent.mkdir(parents=True, exist_ok=True)
     magick(ROOT/'iosApp/iosApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png', '-alpha', 'off', '-strip', png(icon))

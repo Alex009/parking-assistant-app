@@ -1,0 +1,81 @@
+{
+  "method": "deterministic SVG adapter of application geometry; no image generation",
+  "selectedVariant": "02-step-by-step",
+  "sourceSha256": {
+    "composeApp/src/commonMain/kotlin/ru/alex009/apps/parking/assistant/ParkingMap.kt": "392a54cf6f0740d65befea229fd830aa7e376dcb052b1abda9f8c555da8d4a99",
+    "composeApp/src/commonMain/kotlin/ru/alex009/apps/parking/assistant/Driving.kt": "d7f5934faff5e838e812ce91366f604391c8ab428af3ca0ff15c08011bb876cd"
+  },
+  "palette": {
+    "Ink": "#172F40",
+    "Muted": "#617584",
+    "Mint": "#087F6D",
+    "BrightMint": "#5CE0BB",
+    "Paper": "#F3F6F8",
+    "MapBackground": "#142E3E",
+    "Gold": "#FFCE7A"
+  },
+  "vehicle": {
+    "width": 1.8,
+    "length": 4.4,
+    "wheelbase": 2.6,
+    "rearOverhang": 0.8,
+    "maxRoadWheelAngle": 35.0,
+    "maxHandwheelAngle": 540.0
+  },
+  "assets": [
+    {
+      "asset": "store/graphics/feature-native/ru-RU/01-when-to-steer.png",
+      "pose": [
+        0.5756745729977493,
+        -0.7051855607093971,
+        -0.5516487100053503
+      ],
+      "headline": "Когда крутить руль?"
+    },
+    {
+      "asset": "store/graphics/feature-native/ru-RU/02-step-by-step.png",
+      "pose": [
+        1.1124333467445455,
+        -0.025618164274040036,
+        -0.7853981633974493
+      ],
+      "headline": "Парковка по шагам."
+    },
+    {
+      "asset": "store/graphics/feature-native/ru-RU/03-rewind.png",
+      "pose": [
+        0.8996202445353834,
+        -0.376862388818163,
+        -0.710979961874477
+      ],
+      "headline": "Ошибся? Откати."
+    },
+    {
+      "asset": "store/graphics/feature-native/en-US/01-when-to-steer.png",
+      "pose": [
+        0.5756745729977493,
+        -0.7051855607093971,
+        -0.5516487100053503
+      ],
+      "headline": "When should you turn?"
+    },
+    {
+      "asset": "store/graphics/feature-native/en-US/02-step-by-step.png",
+      "pose": [
+        1.1124333467445455,
+        -0.025618164274040036,
+        -0.7853981633974493
+      ],
+      "headline": "Parking step by step."
+    },
+    {
+      "asset": "store/graphics/feature-native/en-US/03-rewind.png",
+      "pose": [
+        0.8996202445353834,
+        -0.376862388818163,
+        -0.710979961874477
+      ],
+      "headline": "Made a mistake? Rewind."
+    }
+  ]
+}
