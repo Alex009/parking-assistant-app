@@ -1,0 +1,29 @@
+VARIANT 1
+Use case: ads-marketing
+Asset type: Russian Google Play feature graphic concept, a single wide horizontal banner, aspect ratio exactly 1024:500, ideally 1536x750 or 2048x1000.
+Primary request: A beautiful, compelling fresh version of an old parking education app banner. The reference image is ONLY a style/subject reference: a large blue car seen from above maneuvering beside parked cars, warm dashed path and asphalt. Reimagine it with much better craft, strong visual storytelling and readable typography.
+Scene: clean realistic dark asphalt, a roadside parallel parking space with two stationary silver cars, white curb markings and a small strip of pale pavement on the far right. A vivid cobalt blue compact sedan, true overhead view, at a diagonal actively reversing toward the space. One warm amber dashed curved maneuver path behind the car, simple plausible S-shaped parking composition.
+Style: premium editorial automotive 3D illustration, tactile and crisp yet restrained, realistic car proportions, soft physical shadows and lighting, no glossy sci-fi.
+Composition: large car and parking scene across right 58 percent, generous dark negative space on left 42 percent. The visual car must be large enough to recognize in a thumbnail. The headline balances the car. Keep generous 7% margin for all text. No objects overlapping letters.
+Text (verbatim): small understated brand label "ПАРКОВКА"; very large bold white headline in two lines "Когда крутить" / "руль?".
+Constraints: exact Russian spelling. Only this text. One blue moving car, two silver parked cars. No phones, app screenshot frames, fabricated UI, buttons, badges, stars or claims about real-world driving. No old Parking Assistant title. Opaque background. Produce only the finished wide banner with no outer mockup, no captions.
+
+VARIANT 2
+Use case: ads-marketing
+Asset type: Russian Google Play feature graphic concept, a single wide horizontal banner, exact aspect ratio 1024:500, ideally 1536x750 or 2048x1000.
+Primary request: An arresting app store banner for a parking learning simulator. Lead with the challenge of fitting a car into a plausible tight parking space, with a large beautiful car, minimal visual noise, and instantly readable Russian typography.
+Scene: warm light concrete parking lot seen at a clean near-top-down angle. A large cobalt-blue compact car angled toward one empty parallel parking bay between two graphite parked sedans beside a curb. The empty bay is clearly delineated by a restrained turquoise dashed outline, wide and long enough for the car, tight but realistic. Blue car has not parked yet; its diagonal orientation communicates the challenge. One short subtle amber curved directional guide into the bay. No impact or damaged cars.
+Style: premium art-directed automotive miniature / tactile 3D illustration, stylish clean daylight with soft shadows, blue hero car, warm off-white backdrop, rich dark navy typography. More airy and playful than a dark conventional driving game poster.
+Composition: headline on left 42%, large car and clearly visible empty bay on right 58%. The bay is the focal invitation. No decorative background city or tiny clutter. Text within generous 7% margins.
+Text (verbatim): small brand label "ПАРКОВКА"; large bold dark navy headline, two lines "А сюда" / "заедешь?".
+Constraints: only this text, exact Cyrillic. No phone or screenshot UI, play buttons, awards, statistics, photoreal people, racing, logos, stars, app store badges or promises about real-world driving. Opaque finished single horizontal banner, not a collage, no outer border.
+
+VARIANT 3
+Use case: ads-marketing
+Asset type: Russian Google Play feature graphic concept, single horizontal banner, exact 1024:500 aspect ratio, ideally 1536x750 or 2048x1000.
+Primary request: A sophisticated banner for a parking learning app centered on the freedom to rewind a mistaken maneuver and try again. Make it visually engaging, simple and instantly legible at thumbnail scale.
+Scene: true overhead dark navy asphalt with sparse white parking bay markings on the right, one bright turquoise-blue compact car angled near a parked silver car with a clear safe gap. Two faint translucent silhouettes of the SAME moving blue car show its earlier positions along one gently curved amber path. These silhouettes should be tasteful and secondary. A single bold amber counterclockwise rewind arrow curves above the moving car, making time reversal understandable. This is a conceptual illustration of the app's rewind feature, not actual UI. No collisions or crash effects.
+Style: premium contemporary automotive 3D illustration, crisp dimensional car design, soft shadows, restrained luminous accents, midnight navy + cyan blue + warm amber, no cyberpunk.
+Composition: left 43% reserved for large white headline, right 57% dominated by car and one rewind gesture. Strong hierarchy and few objects, generous 7% text safety margin.
+Text (verbatim): small brand label "ПАРКОВКА"; large bold white headline in two lines "Ошибся?" / "Отмотай." The word "Отмотай." can be amber.
+Constraints: exact Russian spelling. Only this text. No fabricated interface widgets, device mockups, awards, store badges, numerical ratings, real-world safety promises, people or watermarks. Finished single opaque wide banner only.
