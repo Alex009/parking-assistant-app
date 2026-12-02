@@ -1,5 +1,9 @@
 # iOS preparation and verification
 
+Builds, `.xcresult` bundles and diagnostic captures in `.local/` are temporary
+run artifacts. Reproduce checks with the test sources and commands below;
+do not commit reports or captures from individual runs.
+
 Open `iosApp/iosApp.xcodeproj`, select the shared **ParkingCoach** scheme, then an iPhone or iPad destination. The deployment target is iOS 15.3. Xcode's build phase uses `scripts/build.sh`, including its Java 17 fallback and project-local Gradle/Kotlin Native caches.
 
 Gradle's heap limit is 4 GB for Kotlin/Native Release linking. The first 2 GB build lost its daemon during linking; the complete arm64 framework build succeeded with 4 GB. Subsequent archives reuse that framework when its inputs are unchanged.

@@ -16,7 +16,7 @@ python3 scripts/benchmark_ui.py --serial DEVICE --label current \
 
 The runner retains native JSON, logs and Perfetto traces in ignored `store/raw/performance/<label>/`. Reports retain device/OS identity, resolution/density/font scale, valid sample counts, compilation mode, APK/runner hashes, battery state and thermal sleeps. Both reference and candidate use `CompilationMode.Full`. No emulator, profileable or debuggable errors are suppressed.
 
-The retained baseline APK is `.local/performance-before.apk`, built with the same benchmark harness and R8 settings before the rendering changes. Its exact hash is in `performance-before.json`; raw binaries/traces are kept locally rather than committed to source control.
+The baseline APK was built with the same benchmark harness and R8 settings before the rendering changes. Its exact hash and measurements are preserved in [performance-before.json](performance-before.json). Temporary APKs and raw traces under `.local/` were removed during cleanup on 2 December 2026; rebuild comparison binaries from the relevant source revision when rerunning the benchmark.
 
 Regression gates require matching workload protocol, device fingerprint and screen configuration. Frame CPU p95 has baseline × 1.25 + 2 ms headroom; startup median has baseline × 1.25 + 150 ms, and needs at least three valid samples. These are device-specific noise allowances. Change `protocol` when gestures, fixtures, timing windows or compilation mode change. Rebaseline when hardware, OS or benchmark dependencies change.
 
