@@ -1,1 +1,1 @@
-See corner trajectories, understand steering and practice parking step by step.
+Master parking: steer, see turn radius, and practice in diverse scenarios.
