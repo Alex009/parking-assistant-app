@@ -1,0 +1,37 @@
+{
+  "checkedOn": "2026-12-02",
+  "adaptiveBoundsDp": [
+    29.51,
+    28.81,
+    48.15,
+    49.76
+  ],
+  "passed": [
+    "store/graphics/icon-512.png: PNG 512×512",
+    "store/graphics/icon-512.png: 24-bit RGB, no alpha",
+    "store/graphics/icon-512.png: below 8 MB",
+    "store/app-store/icon-1024.png: PNG 1024×1024",
+    "store/app-store/icon-1024.png: 24-bit RGB, no alpha",
+    "store/app-store/icon-1024.png: below 8 MB",
+    "iosApp/iosApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png: PNG 1024×1024",
+    "iosApp/iosApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png: 24-bit RGB, no alpha",
+    "iosApp/iosApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png: below 8 MB",
+    "store/listings/ru-RU/images/icon.png: PNG 512×512",
+    "store/listings/ru-RU/images/icon.png: 24-bit RGB, no alpha",
+    "store/listings/ru-RU/images/icon.png: below 8 MB",
+    "store/listings/en-US/images/icon.png: PNG 512×512",
+    "store/listings/en-US/images/icon.png: 24-bit RGB, no alpha",
+    "store/listings/en-US/images/icon.png: below 8 MB",
+    "ru-RU: store icon matches canonical image",
+    "en-US: store icon matches canonical image",
+    "iOS app and App Store icons match",
+    "Android legacy vector and canonical mark match at 1024px",
+    "Legacy mark retains P counter with nonzero fill fallback",
+    "Adaptive mark: 48.15×49.76 dp (48–66 dp)",
+    "Adaptive mark stays in central 66×66 dp safe zone",
+    "Adaptive foreground radius 32.72 dp fits 33 dp circular safe radius",
+    "Monochrome mark keeps transparent P counter and vehicle windows",
+    "Android themed icon uses dedicated monochrome resource"
+  ],
+  "failed": []
+}

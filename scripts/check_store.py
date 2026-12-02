@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--google-play-only', action='store_true')
+parser.add_argument('--report', type=Path, help='Write a check report outside the tracked release report')
 args = parser.parse_args()
 checks, errors = [], []
 
@@ -66,7 +67,8 @@ for entry in manifest:
         check((w, h) == (1080, 1920) and w*16 == h*9, entry['asset']+': recommended Play 9:16 format')
         check((rw, rh) == (1080, 2400), entry['asset']+': modern 20:9 Android capture')
 report = {'release': '0.4.0 (7)', 'checkedOn': '2026-12-02', 'passed': checks, 'failed': errors}
-(ROOT/'store'/('validation-google-play.json' if args.google_play_only else 'validation.json')).write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n')
+destination = args.report or ROOT/'store'/('validation-google-play.json' if args.google_play_only else 'validation.json')
+destination.write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n')
 print(f'{len(checks)} store checks passed; {len(errors)} failed')
 for error in errors: print('FAIL:', error)
 sys.exit(bool(errors))
